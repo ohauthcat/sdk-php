@@ -13,7 +13,7 @@
     "homepage": "https://ohauthcat.com",
     "support": {
         "docs": "https://docs.ohauthcat.com",
-        "source": "https://github.com/oh-auth-cat/sdk-php"
+        "source": "https://github.com/ohauthcat/sdk-php"
     },
     "authors": [
         {

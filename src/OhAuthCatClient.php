@@ -13,7 +13,7 @@ use OhAuthCat\Generated\Routes;
  */
 final class OhAuthCatClient extends Resources
 {
-    public const VERSION = '0.0.2';
+    public const VERSION = '0.0.3';
 
     public readonly string $apiBaseUrl;
     public readonly string $authBaseUrl;
@@ -33,7 +33,7 @@ final class OhAuthCatClient extends Resources
         string $authBaseUrl = 'https://auth.ohauthcat.com',
         public readonly ?string $apiVersion = null,
         public readonly float $timeout = 30.0,
-        public readonly int $maxRetries = 2,
+        public readonly int $maxRetries = 3,
         public readonly int $maxPages = 1000,
         ?HttpTransport $transport = null,
         ?callable $sleeper = null,
@@ -269,6 +269,11 @@ final class OhAuthCatClient extends Resources
             try {
                 $response = $this->transport->send($route->method, $url, $headers, $payload, $timeout);
             } catch (TransportException $e) {
+                // With standby enabled, edge failures go to the standby switch instead, so retries never stack.
+                if (!$this->standby->enabled && $route->name !== 'exchangeSsoCode' && $attempt < $retries && ($retryable || $e->neverSent)) {
+                    ($this->sleeper)((float) self::retryDelay(null, $attempt));
+                    continue;
+                }
                 throw $e->timedOut
                     ? new ConnectionException('The request timed out', 'request_timeout')
                     : new ConnectionException('The request could not be sent', 'transport_error');
@@ -277,7 +282,8 @@ final class OhAuthCatClient extends Resources
             if (!$snap['onStandby'] && ($status === 429 || $status === 503)) {
                 $this->standby->success($snap['revision']);
             }
-            if (($status === 429 || $status === 503) && $retryable && $attempt < $retries) {
+            $edgeStatus = $status >= 520 && $status <= 539;
+            if ($retryable && $attempt < $retries && self::retryableStatus($status, $response->body) && !($edgeStatus && $this->standby->enabled)) {
                 $delay = self::retryDelay($response->header('Retry-After'), $attempt);
                 if ($delay !== null) {
                     ($this->sleeper)($delay);
@@ -330,24 +336,38 @@ final class OhAuthCatClient extends Resources
         }
     }
 
-    /** Retry-After seconds or HTTP date, else jittered exponential backoff; null when too long. */
+    /** Longest single wait between attempts in seconds, including a server's Retry-After. */
+    public const MAX_RETRY_WAIT = 30.0;
+
+    /** Transient statuses worth another attempt; callers only retry safe methods and keyed writes. */
+    public static function retryableStatus(int $status, ?string $body): bool
+    {
+        if ($status === 409) {
+            $decoded = json_decode($body ?? '', true);
+            return \is_array($decoded) && \is_array($decoded['error'] ?? null)
+                && ($decoded['error']['code'] ?? null) === 'idempotency_key_in_progress';
+        }
+        return \in_array($status, [408, 429, 500, 502, 503, 504, 520, 522, 524], true);
+    }
+
+    /** Retry-After seconds or HTTP date (capped at 30 s), else jittered exponential backoff from 300 ms. */
     public static function retryDelay(?string $header, int $attempt): ?float
     {
         if ($header !== null) {
             $value = trim($header);
             if (preg_match('/\A\d+(\.\d+)?\z/', $value) === 1) {
                 $seconds = (float) $value;
-                return $seconds > 60 ? null : $seconds;
+                return min($seconds, self::MAX_RETRY_WAIT);
             }
             $date = \DateTimeImmutable::createFromFormat(\DateTimeInterface::RFC7231, $value);
             if ($date !== false) {
                 $seconds = (float) ($date->getTimestamp() - time());
                 if ($seconds >= 0) {
-                    return $seconds > 60 ? null : $seconds;
+                    return min($seconds, self::MAX_RETRY_WAIT);
                 }
             }
         }
-        $limit = min(10.0, (float) (1 << max(0, min($attempt, 4))));
+        $limit = 0.3 * (1 << max(0, min($attempt, 6)));
         return $limit / 2 + (random_int(0, 1000) / 1000) * $limit / 2;
     }
 

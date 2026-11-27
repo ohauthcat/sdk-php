@@ -6,7 +6,7 @@ PHP 8.2+, no Composer runtime dependencies (uses ext-curl when available, PHP st
 ## Install
 
 ```sh
-composer require ohauthcat/ohauthcat-php:0.0.2
+composer require ohauthcat/ohauthcat-php:0.0.3
 ```
 
 
@@ -86,5 +86,8 @@ $link->getUrl();
   then pass `transport: new OhAuthCat\Psr18Transport($client, $factory, $factory)`. Set timeouts on the
   client itself. Any other client can implement `OhAuthCat\HttpTransport`.
 - Writes carry an `Idempotency-Key` (generated, or `new RequestOptions(idempotencyKey: ...)`). GETs
-  and keyed writes retry on 429/503 with backoff; the SSO code exchange is never retried.
+  and keyed writes retry transient failures (network errors, 408, 409 `idempotency_key_in_progress`, 429,
+  500, 502, 503, 504, 520, 522, 524) up to 4 attempts by default (`maxRetries`), with 300 ms exponential
+  backoff, jitter and Retry-After capped at 30 s; other writes retry only connection failures that never
+  reached the server; the SSO code exchange is never retried.
 

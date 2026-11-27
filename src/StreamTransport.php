@@ -47,8 +47,9 @@ final class StreamTransport implements HttpTransport
         }
         $result = curl_exec($handle);
         if ($result === false) {
-            $timedOut = curl_errno($handle) === CURLE_OPERATION_TIMEDOUT;
-            throw new TransportException('request failed', $timedOut);
+            $errno = curl_errno($handle);
+            $neverSent = \in_array($errno, [CURLE_COULDNT_RESOLVE_HOST, CURLE_COULDNT_RESOLVE_PROXY, CURLE_COULDNT_CONNECT], true);
+            throw new TransportException('request failed', $errno === CURLE_OPERATION_TIMEDOUT, $neverSent);
         }
         $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
         return new HttpResponse($status, $received, \is_string($result) ? $result : '');
