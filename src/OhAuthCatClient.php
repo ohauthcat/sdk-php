@@ -13,7 +13,7 @@ use OhAuthCat\Generated\Routes;
  */
 final class OhAuthCatClient extends Resources
 {
-    public const VERSION = '0.0.3';
+    public const VERSION = '0.0.4';
 
     public readonly string $apiBaseUrl;
     public readonly string $authBaseUrl;
