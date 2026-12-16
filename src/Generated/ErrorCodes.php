@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core c9fe6d0b5dde). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -27,6 +27,9 @@ final class ErrorCodes
     public const SAML_IDP_INITIATED_DISABLED = "saml_idp_initiated_disabled";
     public const SAML_DECRYPTION_FAILED = "saml_decryption_failed";
     public const SAML_NAMEID_MISSING = "saml_nameid_missing";
+    public const SAML_AUTHN_STATEMENT_MISSING = "saml_authn_statement_missing";
+    public const SAML_SUBJECT_CONFIRMATION_MISSING = "saml_subject_confirmation_missing";
+    public const SAML_ENCRYPTED_NAMEID_UNSUPPORTED = "saml_encrypted_nameid_unsupported";
     public const SAML_EMAIL_MISSING = "saml_email_missing";
     public const OIDC_EMAIL_MISSING = "oidc_email_missing";
     public const OIDC_DISCOVERY_UNREACHABLE = "oidc_discovery_unreachable";
@@ -63,6 +66,9 @@ final class ErrorCodes
     public const SCIM_TEMPORARILY_UNAVAILABLE = "scim_temporarily_unavailable";
     public const SCIM_CONFLICT = "scim_conflict";
     public const SCIM_PRECONDITION_FAILED = "scim_precondition_failed";
+    public const SCIM_METHOD_NOT_ALLOWED = "scim_method_not_allowed";
+    public const SCIM_FILTER_NOT_SUPPORTED = "scim_filter_not_supported";
+    public const SCIM_NOT_IMPLEMENTED = "scim_not_implemented";
     public const AUTHENTICATION_REQUIRED = "authentication_required";
     public const API_KEY_INVALID = "api_key_invalid";
     public const ACCESS_TOKEN_INVALID = "access_token_invalid";
@@ -71,6 +77,7 @@ final class ErrorCodes
     public const OTP_INVALID = "otp_invalid";
     public const RECOVERY_CODE_INVALID = "recovery_code_invalid";
     public const INVITE_INVALID = "invite_invalid";
+    public const WEBAUTHN_CREDENTIAL_UNKNOWN = "webauthn_credential_unknown";
     public const WEBAUTHN_INVALID = "webauthn_invalid";
     public const TOTP_INVALID = "totp_invalid";
     public const OAUTH_SIGN_IN_FAILED = "oauth_sign_in_failed";
@@ -123,6 +130,9 @@ final class ErrorCodes
     public const IP_NOT_ALLOWED = "ip_not_allowed";
     public const RESOURCE_NOT_FOUND = "resource_not_found";
     public const ROUTE_NOT_FOUND = "route_not_found";
+    public const METHOD_NOT_ALLOWED = "method_not_allowed";
+    public const UNSUPPORTED_MEDIA_TYPE = "unsupported_media_type";
+    public const CUSTOM_HOSTNAME_RECENTLY_RELEASED = "custom_hostname_recently_released";
     public const RESOURCE_ALREADY_EXISTS = "resource_already_exists";
     public const PARAMETER_INVALID = "parameter_invalid";
     public const PARAMETER_MISSING = "parameter_missing";
@@ -178,9 +188,12 @@ final class ErrorCodes
     public const MCP_KEY_TOO_BROAD = "mcp_key_too_broad";
     public const MCP_ORIGIN_REFUSED = "mcp_origin_refused";
     public const BILLING_PROVIDER_UNAVAILABLE = "billing_provider_unavailable";
+    public const BILLING_CHECKOUT_PAUSED = "billing_checkout_paused";
     public const BILLING_WEBHOOK_SIGNATURE_INVALID = "billing_webhook_signature_invalid";
     public const BILLING_SUBSCRIPTION_REQUIRED = "billing_subscription_required";
     public const BILLING_HANDOVER_UNSUPPORTED = "billing_handover_unsupported";
+    public const BILLING_UNAVAILABLE_IN_SANDBOX = "billing_unavailable_in_sandbox";
+    public const BILLING_PROFILE_REQUIRED = "billing_profile_required";
     public const GSTIN_INVALID = "gstin_invalid";
     public const STAFF_APPROVAL_REQUIRED = "staff_approval_required";
     public const STAFF_APPROVAL_SELF = "staff_approval_self";
@@ -224,6 +237,7 @@ final class ErrorCodes
     public const DIRECTORY_SOURCE_OAUTH_DOMAIN_UNVERIFIED = "directory_source_oauth_domain_unverified";
     public const DIRECTORY_SOURCE_OAUTH_CONFIRM_REQUIRED = "directory_source_oauth_confirm_required";
     public const PIPE_PROVIDER_HAS_CONNECTIONS = "pipe_provider_has_connections";
+    public const PIPE_PROVIDER_IN_USE = "pipe_provider_in_use";
     public const PIPE_CONNECT_BROWSER_MISMATCH = "pipe_connect_browser_mismatch";
     public const PASSWORD_TOO_SHORT = "password_too_short";
     public const PASSWORD_TOO_LONG = "password_too_long";

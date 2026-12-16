@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core c9fe6d0b5dde). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -16,9 +16,9 @@ final class ConnectionsResource
     }
 
     /** POST /v1/connections/{conn}/activate */
-    public function activateConnection(string $conn, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\Connection
+    public function activateConnection(string $conn, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\Connection
     {
-        return \OhAuthCat\Models\Connection::fromJson($this->client->request("activateConnection", [$conn], $query, null, $options));
+        return \OhAuthCat\Models\Connection::fromJson($this->client->request("activateConnection", [$conn], $query, $body, $options));
     }
 
     /** POST /v1/connections/{conn}/client_keys/activate */

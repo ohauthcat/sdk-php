@@ -42,6 +42,17 @@ abstract class Model implements \JsonSerializable
         return $this->json === [] ? new \stdClass() : $this->json;
     }
 
+    /**
+     * var_dump() and print_r() list only the field names, so a write-only value such as a
+     * user-create password never reaches a log through a debug dump.
+     *
+     * @return array<string, list<string>>
+     */
+    public function __debugInfo(): array
+    {
+        return ['fields' => array_keys($this->json)];
+    }
+
     protected function get(string $field): mixed
     {
         return self::decode($this->json[$field] ?? null, static::FIELDS[$field]);

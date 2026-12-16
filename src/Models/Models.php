@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core c9fe6d0b5dde). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -71,6 +71,8 @@ final class Registry
         "BillingPrice" => BillingPrice::class,
         "BillingProfile" => BillingProfile::class,
         "BillingProfileInput" => BillingProfileInput::class,
+        "BillingRazorpayContactFlags" => BillingRazorpayContactFlags::class,
+        "BillingRazorpayPrefill" => BillingRazorpayPrefill::class,
         "BillingRazorpaySession" => BillingRazorpaySession::class,
         "BillingUsage" => BillingUsage::class,
         "BotDetection" => BotDetection::class,
@@ -109,6 +111,7 @@ final class Registry
         "CompatNudge" => CompatNudge::class,
         "CompatStatus" => CompatStatus::class,
         "Connection" => Connection::class,
+        "ConnectionActivate" => ConnectionActivate::class,
         "ConnectionClientKey" => ConnectionClientKey::class,
         "ConnectionClientKeys" => ConnectionClientKeys::class,
         "ConnectionCreate" => ConnectionCreate::class,
@@ -128,6 +131,7 @@ final class Registry
         "ConnectionTest" => ConnectionTest::class,
         "ConnectionTestStart" => ConnectionTestStart::class,
         "ConnectionUpdate" => ConnectionUpdate::class,
+        "ConnectionUpdateSamlManual" => ConnectionUpdateSamlManual::class,
         "CustomAttributeMap" => CustomAttributeMap::class,
         "CustomAttributeMapping" => CustomAttributeMapping::class,
         "CustomAttributeWarning" => CustomAttributeWarning::class,
@@ -171,6 +175,8 @@ final class Registry
         "DevInit" => DevInit::class,
         "DevInitCreate" => DevInitCreate::class,
         "Directory" => Directory::class,
+        "DirectoryAuthFailures" => DirectoryAuthFailures::class,
+        "DirectoryAuthFailuresEventData" => DirectoryAuthFailuresEventData::class,
         "DirectoryCreate" => DirectoryCreate::class,
         "DirectoryCredentials" => DirectoryCredentials::class,
         "DirectoryGroup" => DirectoryGroup::class,
@@ -426,6 +432,7 @@ final class Registry
         "PortalProfile" => PortalProfile::class,
         "PortalProfileConfig" => PortalProfileConfig::class,
         "PortalProfileList" => PortalProfileList::class,
+        "PortalScimWrite" => PortalScimWrite::class,
         "PortalSessionCreate" => PortalSessionCreate::class,
         "PortalSetupCompletion" => PortalSetupCompletion::class,
         "PortalSetupFinish" => PortalSetupFinish::class,
@@ -2143,6 +2150,7 @@ final class AuditLog extends Model
         "actor_label" => "s",
         "created_at" => "s",
         "id" => "s",
+        "metadata" => "Ds",
         "object" => "s",
         "target" => "s",
         "target_label" => "s",
@@ -2207,6 +2215,18 @@ final class AuditLog extends Model
     public function setId(?string $value): static
     {
         return $this->set("id", $value);
+    }
+
+    /** @return array<string, string>|null */
+    public function getMetadata(): ?array
+    {
+        return $this->get("metadata");
+    }
+
+    /** @param array<string, string>|null $value */
+    public function setMetadata(?array $value): static
+    {
+        return $this->set("metadata", $value);
     }
 
     /** @return string|null */
@@ -4239,14 +4259,19 @@ final class BillingPlan extends Model
     public const NAME = "BillingPlan";
     public const FIELDS = [
         "addons" => "Ls",
+        "billing_available_in_sandbox" => "b",
+        "can_continue" => "b",
         "cancel_at_period_end" => "b",
+        "checkout_open" => "b",
         "currency" => "?s",
         "grace_until" => "?s",
         "interval" => "s",
+        "pay_url" => "s",
         "plan" => "s",
         "provider" => "?s",
         "renews_at" => "?s",
         "status" => "s",
+        "term_end" => "s",
     ];
     public const REQUIRED = ["plan"];
 
@@ -4263,6 +4288,30 @@ final class BillingPlan extends Model
     }
 
     /** @return bool|null */
+    public function getBillingAvailableInSandbox(): ?bool
+    {
+        return $this->get("billing_available_in_sandbox");
+    }
+
+    /** @param bool|null $value */
+    public function setBillingAvailableInSandbox(?bool $value): static
+    {
+        return $this->set("billing_available_in_sandbox", $value);
+    }
+
+    /** @return bool|null */
+    public function getCanContinue(): ?bool
+    {
+        return $this->get("can_continue");
+    }
+
+    /** @param bool|null $value */
+    public function setCanContinue(?bool $value): static
+    {
+        return $this->set("can_continue", $value);
+    }
+
+    /** @return bool|null */
     public function getCancelAtPeriodEnd(): ?bool
     {
         return $this->get("cancel_at_period_end");
@@ -4272,6 +4321,18 @@ final class BillingPlan extends Model
     public function setCancelAtPeriodEnd(?bool $value): static
     {
         return $this->set("cancel_at_period_end", $value);
+    }
+
+    /** @return bool|null */
+    public function getCheckoutOpen(): ?bool
+    {
+        return $this->get("checkout_open");
+    }
+
+    /** @param bool|null $value */
+    public function setCheckoutOpen(?bool $value): static
+    {
+        return $this->set("checkout_open", $value);
     }
 
     /** @return string|null */
@@ -4308,6 +4369,18 @@ final class BillingPlan extends Model
     public function setInterval(?string $value): static
     {
         return $this->set("interval", $value);
+    }
+
+    /** @return string|null */
+    public function getPayUrl(): ?string
+    {
+        return $this->get("pay_url");
+    }
+
+    /** @param string|null $value */
+    public function setPayUrl(?string $value): static
+    {
+        return $this->set("pay_url", $value);
     }
 
     /** @return string|null */
@@ -4356,6 +4429,18 @@ final class BillingPlan extends Model
     public function setStatus(?string $value): static
     {
         return $this->set("status", $value);
+    }
+
+    /** @return string|null */
+    public function getTermEnd(): ?string
+    {
+        return $this->get("term_end");
+    }
+
+    /** @param string|null $value */
+    public function setTermEnd(?string $value): static
+    {
+        return $this->set("term_end", $value);
     }
 }
 
@@ -4459,12 +4544,14 @@ final class BillingProfile extends Model
     public const FIELDS = [
         "address_line1" => "?s",
         "address_line2" => "?s",
+        "billing_email" => "?s",
         "city" => "?s",
         "country" => "?s",
         "gstin" => "?s",
         "legal_name" => "?s",
         "postal_code" => "?s",
         "state_code" => "?s",
+        "suggested_country" => "?s",
         "updated_at" => "?s",
     ];
     public const REQUIRED = ["legal_name", "country", "state_code", "gstin"];
@@ -4491,6 +4578,18 @@ final class BillingProfile extends Model
     public function setAddressLine2(?string $value): static
     {
         return $this->set("address_line2", $value);
+    }
+
+    /** @return string|null */
+    public function getBillingEmail(): ?string
+    {
+        return $this->get("billing_email");
+    }
+
+    /** @param string|null $value */
+    public function setBillingEmail(?string $value): static
+    {
+        return $this->set("billing_email", $value);
     }
 
     /** @return string|null */
@@ -4566,6 +4665,18 @@ final class BillingProfile extends Model
     }
 
     /** @return string|null */
+    public function getSuggestedCountry(): ?string
+    {
+        return $this->get("suggested_country");
+    }
+
+    /** @param string|null $value */
+    public function setSuggestedCountry(?string $value): static
+    {
+        return $this->set("suggested_country", $value);
+    }
+
+    /** @return string|null */
     public function getUpdatedAt(): ?string
     {
         return $this->get("updated_at");
@@ -4584,6 +4695,7 @@ final class BillingProfileInput extends Model
     public const FIELDS = [
         "address_line1" => "s",
         "address_line2" => "s",
+        "billing_email" => "s",
         "city" => "s",
         "country" => "s",
         "gstin" => "s",
@@ -4618,6 +4730,18 @@ final class BillingProfileInput extends Model
     }
 
     /** @return string|null */
+    public function getBillingEmail(): ?string
+    {
+        return $this->get("billing_email");
+    }
+
+    /** @param string|null $value */
+    public function setBillingEmail(?string $value): static
+    {
+        return $this->set("billing_email", $value);
+    }
+
+    /** @return string|null */
     public function getCity(): ?string
     {
         return $this->get("city");
@@ -4690,16 +4814,125 @@ final class BillingProfileInput extends Model
     }
 }
 
+final class BillingRazorpayContactFlags extends Model
+{
+    public const NAME = "BillingRazorpayContactFlags";
+    public const FIELDS = [
+        "contact" => "b",
+        "email" => "b",
+    ];
+    public const REQUIRED = ["email", "contact"];
+
+    /** @return bool|null */
+    public function getContact(): ?bool
+    {
+        return $this->get("contact");
+    }
+
+    /** @param bool|null $value */
+    public function setContact(?bool $value): static
+    {
+        return $this->set("contact", $value);
+    }
+
+    /** @return bool|null */
+    public function getEmail(): ?bool
+    {
+        return $this->get("email");
+    }
+
+    /** @param bool|null $value */
+    public function setEmail(?bool $value): static
+    {
+        return $this->set("email", $value);
+    }
+}
+
+final class BillingRazorpayPrefill extends Model
+{
+    public const NAME = "BillingRazorpayPrefill";
+    public const FIELDS = [
+        "contact" => "s",
+        "email" => "s",
+        "name" => "s",
+    ];
+    public const REQUIRED = ["email", "contact"];
+
+    /** @return string|null */
+    public function getContact(): ?string
+    {
+        return $this->get("contact");
+    }
+
+    /** @param string|null $value */
+    public function setContact(?string $value): static
+    {
+        return $this->set("contact", $value);
+    }
+
+    /** @return string|null */
+    public function getEmail(): ?string
+    {
+        return $this->get("email");
+    }
+
+    /** @param string|null $value */
+    public function setEmail(?string $value): static
+    {
+        return $this->set("email", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+}
+
 final class BillingRazorpaySession extends Model
 {
     public const NAME = "BillingRazorpaySession";
     public const FIELDS = [
+        "hidden" => "MBillingRazorpayContactFlags",
+        "hide_methods" => "Ls",
         "key_id" => "s",
+        "prefill" => "MBillingRazorpayPrefill",
         "provider" => "s",
+        "readonly" => "MBillingRazorpayContactFlags",
         "return_url" => "s",
         "subscription_id" => "s",
     ];
     public const REQUIRED = ["provider", "subscription_id", "key_id", "return_url"];
+
+    /** @return BillingRazorpayContactFlags|null */
+    public function getHidden(): ?BillingRazorpayContactFlags
+    {
+        return $this->get("hidden");
+    }
+
+    /** @param BillingRazorpayContactFlags|null $value */
+    public function setHidden(?BillingRazorpayContactFlags $value): static
+    {
+        return $this->set("hidden", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getHideMethods(): ?array
+    {
+        return $this->get("hide_methods");
+    }
+
+    /** @param list<string>|null $value */
+    public function setHideMethods(?array $value): static
+    {
+        return $this->set("hide_methods", $value);
+    }
 
     /** @return string|null */
     public function getKeyId(): ?string
@@ -4713,6 +4946,18 @@ final class BillingRazorpaySession extends Model
         return $this->set("key_id", $value);
     }
 
+    /** @return BillingRazorpayPrefill|null */
+    public function getPrefill(): ?BillingRazorpayPrefill
+    {
+        return $this->get("prefill");
+    }
+
+    /** @param BillingRazorpayPrefill|null $value */
+    public function setPrefill(?BillingRazorpayPrefill $value): static
+    {
+        return $this->set("prefill", $value);
+    }
+
     /** @return string|null */
     public function getProvider(): ?string
     {
@@ -4723,6 +4968,18 @@ final class BillingRazorpaySession extends Model
     public function setProvider(?string $value): static
     {
         return $this->set("provider", $value);
+    }
+
+    /** @return BillingRazorpayContactFlags|null */
+    public function getReadonlyValue(): ?BillingRazorpayContactFlags
+    {
+        return $this->get("readonly");
+    }
+
+    /** @param BillingRazorpayContactFlags|null $value */
+    public function setReadonlyValue(?BillingRazorpayContactFlags $value): static
+    {
+        return $this->set("readonly", $value);
     }
 
     /** @return string|null */
@@ -7528,6 +7785,7 @@ final class Connection extends Model
         "oidc_issuer" => "?s",
         "oidc_managed" => "MConnectionManagedOIDC",
         "organization_id" => "s",
+        "other_active_connections" => "i",
         "routing_domains" => "Ls",
         "sp_entity_id" => "s",
         "sp_metadata_url" => "s",
@@ -7734,6 +7992,18 @@ final class Connection extends Model
         return $this->set("organization_id", $value);
     }
 
+    /** @return int|null */
+    public function getOtherActiveConnections(): ?int
+    {
+        return $this->get("other_active_connections");
+    }
+
+    /** @param int|null $value */
+    public function setOtherActiveConnections(?int $value): static
+    {
+        return $this->set("other_active_connections", $value);
+    }
+
     /** @return list<string>|null */
     public function getRoutingDomains(): ?array
     {
@@ -7864,6 +8134,27 @@ final class Connection extends Model
     public function setUpdatedAt(?string $value): static
     {
         return $this->set("updated_at", $value);
+    }
+}
+
+final class ConnectionActivate extends Model
+{
+    public const NAME = "ConnectionActivate";
+    public const FIELDS = [
+        "replace_active" => "b",
+    ];
+    public const REQUIRED = [];
+
+    /** @return bool|null */
+    public function getReplaceActive(): ?bool
+    {
+        return $this->get("replace_active");
+    }
+
+    /** @param bool|null $value */
+    public function setReplaceActive(?bool $value): static
+    {
+        return $this->set("replace_active", $value);
     }
 }
 
@@ -9060,7 +9351,9 @@ final class ConnectionUpdate extends Model
         "name" => "s",
         "oidc_client_id" => "s",
         "oidc_client_secret" => "s",
+        "oidc_discovery_url" => "s",
         "routing_domains" => "Ls",
+        "saml_manual" => "MConnectionUpdateSamlManual",
         "saml_metadata_url" => "s",
         "saml_metadata_xml" => "s",
         "sp_entity_id" => "s",
@@ -9128,6 +9421,18 @@ final class ConnectionUpdate extends Model
         return $this->set("oidc_client_secret", $value);
     }
 
+    /** @return string|null */
+    public function getOidcDiscoveryUrl(): ?string
+    {
+        return $this->get("oidc_discovery_url");
+    }
+
+    /** @param string|null $value */
+    public function setOidcDiscoveryUrl(?string $value): static
+    {
+        return $this->set("oidc_discovery_url", $value);
+    }
+
     /** @return list<string>|null */
     public function getRoutingDomains(): ?array
     {
@@ -9138,6 +9443,18 @@ final class ConnectionUpdate extends Model
     public function setRoutingDomains(?array $value): static
     {
         return $this->set("routing_domains", $value);
+    }
+
+    /** @return ConnectionUpdateSamlManual|null */
+    public function getSamlManual(): ?ConnectionUpdateSamlManual
+    {
+        return $this->get("saml_manual");
+    }
+
+    /** @param ConnectionUpdateSamlManual|null $value */
+    public function setSamlManual(?ConnectionUpdateSamlManual $value): static
+    {
+        return $this->set("saml_manual", $value);
     }
 
     /** @return string|null */
@@ -9186,6 +9503,53 @@ final class ConnectionUpdate extends Model
     public function setStandbyAcsSelection(?string $value): static
     {
         return $this->set("standby_acs_selection", $value);
+    }
+}
+
+final class ConnectionUpdateSamlManual extends Model
+{
+    public const NAME = "ConnectionUpdateSamlManual";
+    public const FIELDS = [
+        "certificate_pem" => "s",
+        "idp_entity_id" => "s",
+        "sso_url" => "s",
+    ];
+    public const REQUIRED = [];
+
+    /** @return string|null */
+    public function getCertificatePem(): ?string
+    {
+        return $this->get("certificate_pem");
+    }
+
+    /** @param string|null $value */
+    public function setCertificatePem(?string $value): static
+    {
+        return $this->set("certificate_pem", $value);
+    }
+
+    /** @return string|null */
+    public function getIdpEntityId(): ?string
+    {
+        return $this->get("idp_entity_id");
+    }
+
+    /** @param string|null $value */
+    public function setIdpEntityId(?string $value): static
+    {
+        return $this->set("idp_entity_id", $value);
+    }
+
+    /** @return string|null */
+    public function getSsoUrl(): ?string
+    {
+        return $this->get("sso_url");
+    }
+
+    /** @param string|null $value */
+    public function setSsoUrl(?string $value): static
+    {
+        return $this->set("sso_url", $value);
     }
 }
 
@@ -11912,12 +12276,14 @@ final class Directory extends Model
         "created_at" => "s",
         "google_oauth_available" => "b",
         "gusto_oauth_available" => "b",
+        "hibob_oauth_available" => "b",
         "id" => "s",
         "legacy_ids" => "Ds",
         "name" => "s",
         "object" => "s",
         "organization_id" => "s",
         "provider" => "s",
+        "recent_auth_failures" => "MDirectoryAuthFailures",
         "scim_base_url" => "s",
         "state" => "s",
     ];
@@ -11969,6 +12335,18 @@ final class Directory extends Model
     public function setGustoOauthAvailable(?bool $value): static
     {
         return $this->set("gusto_oauth_available", $value);
+    }
+
+    /** @return bool|null */
+    public function getHibobOauthAvailable(): ?bool
+    {
+        return $this->get("hibob_oauth_available");
+    }
+
+    /** @param bool|null $value */
+    public function setHibobOauthAvailable(?bool $value): static
+    {
+        return $this->set("hibob_oauth_available", $value);
     }
 
     /** @return string|null */
@@ -12043,6 +12421,18 @@ final class Directory extends Model
         return $this->set("provider", $value);
     }
 
+    /** @return DirectoryAuthFailures|null */
+    public function getRecentAuthFailures(): ?DirectoryAuthFailures
+    {
+        return $this->get("recent_auth_failures");
+    }
+
+    /** @param DirectoryAuthFailures|null $value */
+    public function setRecentAuthFailures(?DirectoryAuthFailures $value): static
+    {
+        return $this->set("recent_auth_failures", $value);
+    }
+
     /** @return string|null */
     public function getScimBaseUrl(): ?string
     {
@@ -12065,6 +12455,152 @@ final class Directory extends Model
     public function setState(?string $value): static
     {
         return $this->set("state", $value);
+    }
+}
+
+final class DirectoryAuthFailures extends Model
+{
+    public const NAME = "DirectoryAuthFailures";
+    public const FIELDS = [
+        "failure_count" => "i",
+        "first_failure_at" => "s",
+        "last_failure_at" => "s",
+        "pending" => "b",
+    ];
+    public const REQUIRED = ["failure_count", "first_failure_at", "last_failure_at", "pending"];
+
+    /** @return int|null */
+    public function getFailureCount(): ?int
+    {
+        return $this->get("failure_count");
+    }
+
+    /** @param int|null $value */
+    public function setFailureCount(?int $value): static
+    {
+        return $this->set("failure_count", $value);
+    }
+
+    /** @return string|null */
+    public function getFirstFailureAt(): ?string
+    {
+        return $this->get("first_failure_at");
+    }
+
+    /** @param string|null $value */
+    public function setFirstFailureAt(?string $value): static
+    {
+        return $this->set("first_failure_at", $value);
+    }
+
+    /** @return string|null */
+    public function getLastFailureAt(): ?string
+    {
+        return $this->get("last_failure_at");
+    }
+
+    /** @param string|null $value */
+    public function setLastFailureAt(?string $value): static
+    {
+        return $this->set("last_failure_at", $value);
+    }
+
+    /** @return bool|null */
+    public function getPending(): ?bool
+    {
+        return $this->get("pending");
+    }
+
+    /** @param bool|null $value */
+    public function setPending(?bool $value): static
+    {
+        return $this->set("pending", $value);
+    }
+}
+
+final class DirectoryAuthFailuresEventData extends Model
+{
+    public const NAME = "DirectoryAuthFailuresEventData";
+    public const FIELDS = [
+        "directory_id" => "s",
+        "failure_count" => "i",
+        "first_failure_at" => "s",
+        "last_failure_at" => "s",
+        "last_source_ip" => "s",
+        "organization_id" => "s",
+    ];
+    public const REQUIRED = ["directory_id", "organization_id", "failure_count", "first_failure_at", "last_failure_at"];
+
+    /** @return string|null */
+    public function getDirectoryId(): ?string
+    {
+        return $this->get("directory_id");
+    }
+
+    /** @param string|null $value */
+    public function setDirectoryId(?string $value): static
+    {
+        return $this->set("directory_id", $value);
+    }
+
+    /** @return int|null */
+    public function getFailureCount(): ?int
+    {
+        return $this->get("failure_count");
+    }
+
+    /** @param int|null $value */
+    public function setFailureCount(?int $value): static
+    {
+        return $this->set("failure_count", $value);
+    }
+
+    /** @return string|null */
+    public function getFirstFailureAt(): ?string
+    {
+        return $this->get("first_failure_at");
+    }
+
+    /** @param string|null $value */
+    public function setFirstFailureAt(?string $value): static
+    {
+        return $this->set("first_failure_at", $value);
+    }
+
+    /** @return string|null */
+    public function getLastFailureAt(): ?string
+    {
+        return $this->get("last_failure_at");
+    }
+
+    /** @param string|null $value */
+    public function setLastFailureAt(?string $value): static
+    {
+        return $this->set("last_failure_at", $value);
+    }
+
+    /** @return string|null */
+    public function getLastSourceIp(): ?string
+    {
+        return $this->get("last_source_ip");
+    }
+
+    /** @param string|null $value */
+    public function setLastSourceIp(?string $value): static
+    {
+        return $this->set("last_source_ip", $value);
+    }
+
+    /** @return string|null */
+    public function getOrganizationId(): ?string
+    {
+        return $this->get("organization_id");
+    }
+
+    /** @param string|null $value */
+    public function setOrganizationId(?string $value): static
+    {
+        return $this->set("organization_id", $value);
     }
 }
 
@@ -15158,6 +15694,7 @@ final class EndUserCreate extends Model
         "last_name" => "s",
         "locale" => "s",
         "metadata" => "Ds",
+        "password" => "s",
     ];
     public const REQUIRED = ["email"];
 
@@ -15243,6 +15780,18 @@ final class EndUserCreate extends Model
     public function setMetadata(?array $value): static
     {
         return $this->set("metadata", $value);
+    }
+
+    /** @return string|null */
+    public function getPassword(): ?string
+    {
+        return $this->get("password");
+    }
+
+    /** @param string|null $value */
+    public function setPassword(?string $value): static
+    {
+        return $this->set("password", $value);
     }
 }
 
@@ -16471,6 +17020,7 @@ final class Environment extends Model
         "disabled_notices" => "Ls",
         "google_oauth_available" => "b",
         "gusto_oauth_available" => "b",
+        "hibob_oauth_available" => "b",
         "home_region" => "s",
         "id" => "s",
         "name" => "s",
@@ -16560,6 +17110,18 @@ final class Environment extends Model
     public function setGustoOauthAvailable(?bool $value): static
     {
         return $this->set("gusto_oauth_available", $value);
+    }
+
+    /** @return bool|null */
+    public function getHibobOauthAvailable(): ?bool
+    {
+        return $this->get("hibob_oauth_available");
+    }
+
+    /** @param bool|null $value */
+    public function setHibobOauthAvailable(?bool $value): static
+    {
+        return $this->set("hibob_oauth_available", $value);
     }
 
     /** @return string|null */
@@ -23255,6 +23817,7 @@ final class OAuthClient extends Model
         "created_at" => "s",
         "grant_types" => "Ls",
         "id" => "s",
+        "id_token_signed_response_alg" => "s",
         "logo_uri" => "?s",
         "name" => "s",
         "object" => "s",
@@ -23315,6 +23878,18 @@ final class OAuthClient extends Model
     public function setId(?string $value): static
     {
         return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getIdTokenSignedResponseAlg(): ?string
+    {
+        return $this->get("id_token_signed_response_alg");
+    }
+
+    /** @param string|null $value */
+    public function setIdTokenSignedResponseAlg(?string $value): static
+    {
+        return $this->set("id_token_signed_response_alg", $value);
     }
 
     /** @return string|null */
@@ -23490,6 +24065,7 @@ final class OAuthClientInput extends Model
     public const FIELDS = [
         "consent_text" => "?s",
         "grant_types" => "Ls",
+        "id_token_signed_response_alg" => "s",
         "logo_uri" => "?s",
         "name" => "s",
         "post_logout_redirect_uris" => "Ls",
@@ -23522,6 +24098,18 @@ final class OAuthClientInput extends Model
     public function setGrantTypes(?array $value): static
     {
         return $this->set("grant_types", $value);
+    }
+
+    /** @return string|null */
+    public function getIdTokenSignedResponseAlg(): ?string
+    {
+        return $this->get("id_token_signed_response_alg");
+    }
+
+    /** @param string|null $value */
+    public function setIdTokenSignedResponseAlg(?string $value): static
+    {
+        return $this->set("id_token_signed_response_alg", $value);
     }
 
     /** @return string|null */
@@ -25657,10 +26245,12 @@ final class PassportAuditEntry extends Model
     public const NAME = "PassportAuditEntry";
     public const FIELDS = [
         "action" => "s",
+        "connection_name" => "?s",
         "created_at" => "s",
         "id" => "s",
         "metadata" => "Ds",
         "organization_name" => "?s",
+        "portal_link_name" => "?s",
         "vendor" => "s",
         "vendor_name" => "?s",
     ];
@@ -25676,6 +26266,18 @@ final class PassportAuditEntry extends Model
     public function setAction(?string $value): static
     {
         return $this->set("action", $value);
+    }
+
+    /** @return string|null */
+    public function getConnectionName(): ?string
+    {
+        return $this->get("connection_name");
+    }
+
+    /** @param string|null $value */
+    public function setConnectionName(?string $value): static
+    {
+        return $this->set("connection_name", $value);
     }
 
     /** @return string|null */
@@ -25724,6 +26326,18 @@ final class PassportAuditEntry extends Model
     public function setOrganizationName(?string $value): static
     {
         return $this->set("organization_name", $value);
+    }
+
+    /** @return string|null */
+    public function getPortalLinkName(): ?string
+    {
+        return $this->get("portal_link_name");
+    }
+
+    /** @param string|null $value */
+    public function setPortalLinkName(?string $value): static
+    {
+        return $this->set("portal_link_name", $value);
     }
 
     /** @return string|null */
@@ -28857,6 +29471,7 @@ final class PortalContext extends Model
         "google_oauth_available" => "b",
         "guide_ids" => "Ls",
         "gusto_oauth_available" => "b",
+        "hibob_oauth_available" => "b",
         "intents" => "Ls",
         "locale" => "s",
         "logo_url" => "s",
@@ -29000,6 +29615,18 @@ final class PortalContext extends Model
     public function setGustoOauthAvailable(?bool $value): static
     {
         return $this->set("gusto_oauth_available", $value);
+    }
+
+    /** @return bool|null */
+    public function getHibobOauthAvailable(): ?bool
+    {
+        return $this->get("hibob_oauth_available");
+    }
+
+    /** @param bool|null $value */
+    public function setHibobOauthAvailable(?bool $value): static
+    {
+        return $this->set("hibob_oauth_available", $value);
     }
 
     /** @return list<string>|null */
@@ -29297,10 +29924,23 @@ final class PortalFirstRequest extends Model
 {
     public const NAME = "PortalFirstRequest";
     public const FIELDS = [
+        "last_write" => "?MPortalScimWrite",
         "received" => "b",
         "received_at" => "?s",
     ];
     public const REQUIRED = ["received"];
+
+    /** @return PortalScimWrite|null */
+    public function getLastWrite(): ?PortalScimWrite
+    {
+        return $this->get("last_write");
+    }
+
+    /** @param PortalScimWrite|null $value */
+    public function setLastWrite(?PortalScimWrite $value): static
+    {
+        return $this->set("last_write", $value);
+    }
 
     /** @return bool|null */
     public function getReceived(): ?bool
@@ -30388,6 +31028,53 @@ final class PortalProfileList extends Model
     public function setObjectValue(?string $value): static
     {
         return $this->set("object", $value);
+    }
+}
+
+final class PortalScimWrite extends Model
+{
+    public const NAME = "PortalScimWrite";
+    public const FIELDS = [
+        "at" => "s",
+        "error_code" => "?s",
+        "refused" => "b",
+    ];
+    public const REQUIRED = ["at", "refused", "error_code"];
+
+    /** @return string|null */
+    public function getAt(): ?string
+    {
+        return $this->get("at");
+    }
+
+    /** @param string|null $value */
+    public function setAt(?string $value): static
+    {
+        return $this->set("at", $value);
+    }
+
+    /** @return string|null */
+    public function getErrorCode(): ?string
+    {
+        return $this->get("error_code");
+    }
+
+    /** @param string|null $value */
+    public function setErrorCode(?string $value): static
+    {
+        return $this->set("error_code", $value);
+    }
+
+    /** @return bool|null */
+    public function getRefused(): ?bool
+    {
+        return $this->get("refused");
+    }
+
+    /** @param bool|null $value */
+    public function setRefused(?bool $value): static
+    {
+        return $this->set("refused", $value);
     }
 }
 
@@ -35374,6 +36061,7 @@ final class SignInExplanation extends Model
         "error_code" => "?s",
         "explain_enabled" => "b",
         "model" => "?s",
+        "plan_included" => "b",
         "provider" => "?s",
         "sign_in_id" => "?s",
         "source" => "s",
@@ -35416,6 +36104,18 @@ final class SignInExplanation extends Model
     public function setModel(?string $value): static
     {
         return $this->set("model", $value);
+    }
+
+    /** @return bool|null */
+    public function getPlanIncluded(): ?bool
+    {
+        return $this->get("plan_included");
+    }
+
+    /** @param bool|null $value */
+    public function setPlanIncluded(?bool $value): static
+    {
+        return $this->set("plan_included", $value);
     }
 
     /** @return string|null */
@@ -38740,6 +39440,7 @@ final class UserManagementSettings extends Model
         "android_apps" => "LMAndroidAppLink",
         "app_name" => "?s",
         "bind_browser" => "b",
+        "id_token_signed_response_alg" => "s",
         "linking_rule" => "s",
         "methods" => "Ls",
         "mfa_policy" => "s",
@@ -38788,6 +39489,18 @@ final class UserManagementSettings extends Model
     public function setBindBrowser(?bool $value): static
     {
         return $this->set("bind_browser", $value);
+    }
+
+    /** @return string|null */
+    public function getIdTokenSignedResponseAlg(): ?string
+    {
+        return $this->get("id_token_signed_response_alg");
+    }
+
+    /** @param string|null $value */
+    public function setIdTokenSignedResponseAlg(?string $value): static
+    {
+        return $this->set("id_token_signed_response_alg", $value);
     }
 
     /** @return string|null */

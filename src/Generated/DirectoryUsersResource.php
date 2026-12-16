@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core c9fe6d0b5dde). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
 
 declare(strict_types=1);
 
