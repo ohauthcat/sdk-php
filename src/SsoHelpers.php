@@ -12,6 +12,7 @@ final class SsoHelpers
     private const ORG = '/\Aorg_[0-9A-HJKMNP-TV-Z]{26}\z/';
     private const CONN = '/\Aconn_[0-9A-HJKMNP-TV-Z]{26}\z/';
 
+    /** @internal */
     public function __construct(private readonly OhAuthCatClient $client)
     {
     }
@@ -40,7 +41,10 @@ final class SsoHelpers
         ?string $loginHint = null,
     ): array {
         $invalid = OhAuthCatException::client('request_invalid');
-        if ($this->client->clientId === null || $redirectUri === '' || \strlen($redirectUri) > 2048 || str_contains($redirectUri, '#')) {
+        if ($this->client->clientId === null) {
+            throw OhAuthCatException::client('configuration_invalid', 'clientId');
+        }
+        if ($redirectUri === '' || \strlen($redirectUri) > 2048 || str_contains($redirectUri, '#')) {
             throw $invalid;
         }
         $parts = parse_url($redirectUri);
@@ -88,10 +92,10 @@ final class SsoHelpers
     public function getProfileAndToken(string $code, string $codeVerifier, string $redirectUri): Models\SsoToken
     {
         if ($this->client->clientId === null) {
-            throw OhAuthCatException::client('request_invalid', 'clientId');
+            throw OhAuthCatException::client('configuration_invalid', 'clientId');
         }
         if (!str_starts_with($this->client->apiKey, 'sk_')) {
-            throw OhAuthCatException::client('request_invalid', 'apiKey');
+            throw OhAuthCatException::client('configuration_invalid', 'apiKey');
         }
         if ($code === '' || \strlen($code) > 4096) {
             throw OhAuthCatException::client('request_invalid', 'code');
@@ -128,12 +132,15 @@ final class SsoHelpers
         string $subjectTokenType = 'urn:ietf:params:oauth:token-type:jwt',
         ?string $clientId = null,
     ): TrustedTokenAccess {
-        if (!str_starts_with($this->client->apiKey, 'sk_') || trim($subjectToken) === '' || \strlen($subjectToken) > 16384 || !\in_array($subjectTokenType, self::TOKEN_TYPES, true)) {
+        if (!str_starts_with($this->client->apiKey, 'sk_')) {
+            throw OhAuthCatException::client('configuration_invalid', 'apiKey');
+        }
+        if (trim($subjectToken) === '' || \strlen($subjectToken) > 16384 || !\in_array($subjectTokenType, self::TOKEN_TYPES, true)) {
             throw OhAuthCatException::client('request_invalid');
         }
         $audience = $clientId === null ? $this->client->clientId : PasskeyHelpers::bounded($clientId, 256);
         if ($audience === null) {
-            throw OhAuthCatException::client('request_invalid');
+            throw OhAuthCatException::client('configuration_invalid', 'clientId');
         }
         $profile = Models\TrustedTokenProfile::fromJson($this->client->request('exchangeTrustedToken', [], [], [
             'grant_type' => 'urn:ietf:params:oauth:grant-type:token-exchange',
@@ -144,7 +151,7 @@ final class SsoHelpers
         $access = $profile->getAccessToken();
         $expires = $profile->getExpiresIn();
         if ($access === null || $expires === null) {
-            throw OhAuthCatException::client('access_token_missing');
+            throw OhAuthCatException::client('response_invalid');
         }
         return new TrustedTokenAccess($profile, $access, $profile->getTokenType() ?? 'Bearer', $expires);
     }

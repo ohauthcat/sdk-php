@@ -7,11 +7,16 @@ namespace OhAuthCat;
 /** Headless end-user passkey helpers: session sign-in and passkey rename. */
 final class PasskeyHelpers
 {
+    /** @internal */
     public function __construct(private readonly OhAuthCatClient $client)
     {
     }
 
-    /** Trims $value; refuses it when blank, longer than $maximum characters or holding control characters. */
+    /**
+     * Trims $value; refuses it when blank, longer than $maximum characters or holding control characters.
+     *
+     * @internal
+     */
     public static function bounded(string $value, int $maximum): string
     {
         $text = trim($value);
@@ -33,7 +38,7 @@ final class PasskeyHelpers
     {
         $audience = $clientId === null ? $this->client->clientId : self::bounded($clientId, 256);
         if ($audience === null) {
-            throw OhAuthCatException::client('request_invalid');
+            throw OhAuthCatException::client('configuration_invalid', 'clientId');
         }
         $result = Models\EndUserPasskeyAuthentication::fromJson($this->client->request('authenticateEndUserPasskey', [], [], [
             'credential' => (object) $credential,

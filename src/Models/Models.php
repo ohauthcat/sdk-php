@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 0bedd4820307). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -57,15 +57,21 @@ final class Registry
         "AuthzResource" => AuthzResource::class,
         "BillingAddon" => BillingAddon::class,
         "BillingAddonList" => BillingAddonList::class,
+        "BillingAddonPriceChange" => BillingAddonPriceChange::class,
+        "BillingAddonUnit" => BillingAddonUnit::class,
         "BillingCancel" => BillingCancel::class,
         "BillingCashfreeSession" => BillingCashfreeSession::class,
         "BillingCatalog" => BillingCatalog::class,
         "BillingCatalogAddon" => BillingCatalogAddon::class,
+        "BillingCatalogEmailPack" => BillingCatalogEmailPack::class,
         "BillingCatalogPlan" => BillingCatalogPlan::class,
         "BillingCheckout" => BillingCheckout::class,
         "BillingCheckoutRequest" => BillingCheckoutRequest::class,
         "BillingCheckoutStart" => BillingCheckoutStart::class,
+        "BillingEmailPackStart" => BillingEmailPackStart::class,
         "BillingEntitlements" => BillingEntitlements::class,
+        "BillingOneTimePrice" => BillingOneTimePrice::class,
+        "BillingPendingChange" => BillingPendingChange::class,
         "BillingPlan" => BillingPlan::class,
         "BillingPlanChange" => BillingPlanChange::class,
         "BillingPrice" => BillingPrice::class,
@@ -74,6 +80,9 @@ final class Registry
         "BillingRazorpayContactFlags" => BillingRazorpayContactFlags::class,
         "BillingRazorpayPrefill" => BillingRazorpayPrefill::class,
         "BillingRazorpaySession" => BillingRazorpaySession::class,
+        "BillingReplacement" => BillingReplacement::class,
+        "BillingReplacementQuote" => BillingReplacementQuote::class,
+        "BillingReplacementStart" => BillingReplacementStart::class,
         "BillingUsage" => BillingUsage::class,
         "BotDetection" => BotDetection::class,
         "BotDetectionList" => BotDetectionList::class,
@@ -93,6 +102,12 @@ final class Registry
         "BrandingTheme" => BrandingTheme::class,
         "BrandingUpdate" => BrandingUpdate::class,
         "BreakGlassRequest" => BreakGlassRequest::class,
+        "CSVFileProblem" => CSVFileProblem::class,
+        "CSVMapping" => CSVMapping::class,
+        "CSVMappingColumns" => CSVMappingColumns::class,
+        "CSVPerson" => CSVPerson::class,
+        "CSVStatusValue" => CSVStatusValue::class,
+        "CSVUnknownValue" => CSVUnknownValue::class,
         "Certificate" => Certificate::class,
         "CertificateCreate" => CertificateCreate::class,
         "CertificateList" => CertificateList::class,
@@ -102,10 +117,17 @@ final class Registry
         "CliDeviceAuthorization" => CliDeviceAuthorization::class,
         "CliDeviceAuthorizationRequest" => CliDeviceAuthorizationRequest::class,
         "CliDeviceLookupRequest" => CliDeviceLookupRequest::class,
+        "CliKeysOutcome" => CliKeysOutcome::class,
         "CliLoginDecision" => CliLoginDecision::class,
         "CliLoginRequest" => CliLoginRequest::class,
         "CliLoginStarted" => CliLoginStarted::class,
+        "CliOrganizationKey" => CliOrganizationKey::class,
+        "CliOrganizationKeyEnvironment" => CliOrganizationKeyEnvironment::class,
+        "CliOrganizationKeyOrganization" => CliOrganizationKeyOrganization::class,
+        "CliOrganizationKeyList" => CliOrganizationKeyList::class,
         "CliRevokeRequest" => CliRevokeRequest::class,
+        "CliSandboxKey" => CliSandboxKey::class,
+        "CliSandboxKeyCreate" => CliSandboxKeyCreate::class,
         "CliTokenRequest" => CliTokenRequest::class,
         "CompatKeyUsage" => CompatKeyUsage::class,
         "CompatNudge" => CompatNudge::class,
@@ -116,6 +138,7 @@ final class Registry
         "ConnectionClientKeys" => ConnectionClientKeys::class,
         "ConnectionCreate" => ConnectionCreate::class,
         "ConnectionCreateSamlManual" => ConnectionCreateSamlManual::class,
+        "ConnectionErrorRateHighEventData" => ConnectionErrorRateHighEventData::class,
         "ConnectionForwarding" => ConnectionForwarding::class,
         "ConnectionForwardingUpdate" => ConnectionForwardingUpdate::class,
         "ConnectionHealth" => ConnectionHealth::class,
@@ -136,6 +159,7 @@ final class Registry
         "CustomAttributeMapping" => CustomAttributeMapping::class,
         "CustomAttributeWarning" => CustomAttributeWarning::class,
         "CustomDomain" => CustomDomain::class,
+        "CustomDomainDnsStatus" => CustomDomainDnsStatus::class,
         "CustomDomainCreate" => CustomDomainCreate::class,
         "CustomDomainList" => CustomDomainList::class,
         "DashboardAttentionItem" => DashboardAttentionItem::class,
@@ -175,27 +199,49 @@ final class Registry
         "DevInit" => DevInit::class,
         "DevInitCreate" => DevInitCreate::class,
         "Directory" => Directory::class,
+        "DirectoryAffected" => DirectoryAffected::class,
+        "DirectoryAffectedPerson" => DirectoryAffectedPerson::class,
         "DirectoryAuthFailures" => DirectoryAuthFailures::class,
         "DirectoryAuthFailuresEventData" => DirectoryAuthFailuresEventData::class,
+        "DirectoryCSVMapping" => DirectoryCSVMapping::class,
+        "DirectoryCSVMappingInput" => DirectoryCSVMappingInput::class,
+        "DirectoryCSVMappingPreview" => DirectoryCSVMappingPreview::class,
+        "DirectoryCSVMappingPreviewInput" => DirectoryCSVMappingPreviewInput::class,
         "DirectoryCreate" => DirectoryCreate::class,
         "DirectoryCredentials" => DirectoryCredentials::class,
+        "DirectoryFile" => DirectoryFile::class,
+        "DirectoryFileDecision" => DirectoryFileDecision::class,
+        "DirectoryFileEventData" => DirectoryFileEventData::class,
+        "DirectoryFileRefusal" => DirectoryFileRefusal::class,
         "DirectoryGroup" => DirectoryGroup::class,
         "DirectoryGroupList" => DirectoryGroupList::class,
         "DirectoryList" => DirectoryList::class,
+        "DirectoryRemoval" => DirectoryRemoval::class,
+        "DirectorySFTP" => DirectorySFTP::class,
+        "DirectorySFTPHostKey" => DirectorySFTPHostKey::class,
+        "DirectorySFTPKey" => DirectorySFTPKey::class,
+        "DirectorySFTPKeyCreate" => DirectorySFTPKeyCreate::class,
         "DirectorySource" => DirectorySource::class,
         "DirectorySourceCredentials" => DirectorySourceCredentials::class,
         "DirectorySourceEventData" => DirectorySourceEventData::class,
+        "DirectorySourceFailingEventData" => DirectorySourceFailingEventData::class,
         "DirectorySourceOAuth" => DirectorySourceOAuth::class,
         "DirectorySourceOAuthCompaniesItem" => DirectorySourceOAuthCompaniesItem::class,
         "DirectorySourceOAuthCompanyRequest" => DirectorySourceOAuthCompanyRequest::class,
         "DirectorySourceOAuthStart" => DirectorySourceOAuthStart::class,
         "DirectorySourceOAuthStartRequest" => DirectorySourceOAuthStartRequest::class,
+        "DirectorySourcePendingRemoval" => DirectorySourcePendingRemoval::class,
         "DirectorySourceProvider" => DirectorySourceProvider::class,
+        "DirectorySourceRecoveredEventData" => DirectorySourceRecoveredEventData::class,
+        "DirectorySourceRemovalPreview" => DirectorySourceRemovalPreview::class,
         "DirectorySourceSSHKey" => DirectorySourceSSHKey::class,
+        "DirectorySourceSyncRequest" => DirectorySourceSyncRequest::class,
         "DirectorySourceUpdate" => DirectorySourceUpdate::class,
         "DirectorySyncResult" => DirectorySyncResult::class,
         "DirectorySyncSkipped" => DirectorySyncSkipped::class,
+        "DirectoryTokenRotation" => DirectoryTokenRotation::class,
         "DirectoryUpdate" => DirectoryUpdate::class,
+        "DirectoryUploadToken" => DirectoryUploadToken::class,
         "DirectoryUser" => DirectoryUser::class,
         "DirectoryUserList" => DirectoryUserList::class,
         "DnsRecord" => DnsRecord::class,
@@ -203,6 +249,7 @@ final class Registry
         "Domain" => Domain::class,
         "DomainVerificationRecord" => DomainVerificationRecord::class,
         "DomainCreate" => DomainCreate::class,
+        "DomainEventData" => DomainEventData::class,
         "DomainList" => DomainList::class,
         "DomainUpdate" => DomainUpdate::class,
         "EdgeFailoverEventData" => EdgeFailoverEventData::class,
@@ -237,6 +284,21 @@ final class Registry
         "EndUserSession" => EndUserSession::class,
         "EndUserSessionList" => EndUserSessionList::class,
         "EndUserUpdate" => EndUserUpdate::class,
+        "EnterpriseAgreement" => EnterpriseAgreement::class,
+        "EnterpriseAgreementFile" => EnterpriseAgreementFile::class,
+        "EnterpriseAgreementSign" => EnterpriseAgreementSign::class,
+        "EnterpriseChangeRequest" => EnterpriseChangeRequest::class,
+        "EnterpriseDocumentBlock" => EnterpriseDocumentBlock::class,
+        "EnterpriseDocumentCheck" => EnterpriseDocumentCheck::class,
+        "EnterpriseDocumentHash" => EnterpriseDocumentHash::class,
+        "EnterpriseEstimate" => EnterpriseEstimate::class,
+        "EnterpriseEstimateAccept" => EnterpriseEstimateAccept::class,
+        "EnterpriseLimit" => EnterpriseLimit::class,
+        "EnterpriseLinkToken" => EnterpriseLinkToken::class,
+        "EnterprisePriceLine" => EnterprisePriceLine::class,
+        "EnterpriseSecurityDocument" => EnterpriseSecurityDocument::class,
+        "EnterpriseSigningCode" => EnterpriseSigningCode::class,
+        "EnterpriseSigningCodeRequest" => EnterpriseSigningCodeRequest::class,
         "Environment" => Environment::class,
         "EnvironmentCreate" => EnvironmentCreate::class,
         "EnvironmentKillSwitch" => EnvironmentKillSwitch::class,
@@ -299,6 +361,8 @@ final class Registry
         "Invite" => Invite::class,
         "InviteCreate" => InviteCreate::class,
         "InviteList" => InviteList::class,
+        "InviteLookup" => InviteLookup::class,
+        "InviteLookupRequest" => InviteLookupRequest::class,
         "Invoice" => Invoice::class,
         "InvoiceList" => InvoiceList::class,
         "ItContact" => ItContact::class,
@@ -307,7 +371,11 @@ final class Registry
         "ItContactUpdate" => ItContactUpdate::class,
         "LogStream" => LogStream::class,
         "LogStreamCreate" => LogStreamCreate::class,
+        "LogStreamExtraVolume" => LogStreamExtraVolume::class,
+        "LogStreamFailure" => LogStreamFailure::class,
+        "LogStreamIncludedVolume" => LogStreamIncludedVolume::class,
         "LogStreamList" => LogStreamList::class,
+        "LogStreamUpdate" => LogStreamUpdate::class,
         "M2MClient" => M2MClient::class,
         "M2MClientCreate" => M2MClientCreate::class,
         "M2MClientList" => M2MClientList::class,
@@ -402,7 +470,12 @@ final class Registry
         "PipeProviderList" => PipeProviderList::class,
         "PipeProviderPut" => PipeProviderPut::class,
         "PlanUsage" => PlanUsage::class,
+        "PlanUsageAPIRate" => PlanUsageAPIRate::class,
+        "PlanUsageCustomDomains" => PlanUsageCustomDomains::class,
+        "PlanUsageEmails" => PlanUsageEmails::class,
         "PlanUsageLimit" => PlanUsageLimit::class,
+        "PlanUsageProject" => PlanUsageProject::class,
+        "PlanUsageVaultStorage" => PlanUsageVaultStorage::class,
         "Policy" => Policy::class,
         "PolicyConfig" => PolicyConfig::class,
         "PolicyCreate" => PolicyCreate::class,
@@ -428,6 +501,8 @@ final class Registry
         "PortalLinkCreate" => PortalLinkCreate::class,
         "PortalLinkInfo" => PortalLinkInfo::class,
         "PortalLinkInfoList" => PortalLinkInfoList::class,
+        "PortalLogStream" => PortalLogStream::class,
+        "PortalLogStreamList" => PortalLogStreamList::class,
         "PortalMigrationMetadata" => PortalMigrationMetadata::class,
         "PortalProfile" => PortalProfile::class,
         "PortalProfileConfig" => PortalProfileConfig::class,
@@ -480,7 +555,9 @@ final class Registry
         "RoleUpdate" => RoleUpdate::class,
         "SPKeyRotation" => SPKeyRotation::class,
         "SPKeyRotationAction" => SPKeyRotationAction::class,
+        "SPKeyRotationImport" => SPKeyRotationImport::class,
         "SPKeyRotationPublicKey" => SPKeyRotationPublicKey::class,
+        "SPKeyRotationSchedule" => SPKeyRotationSchedule::class,
         "SPKeyRotationSubmission" => SPKeyRotationSubmission::class,
         "SPKeyRotationTest" => SPKeyRotationTest::class,
         "SPKeyRotationTestProof" => SPKeyRotationTestProof::class,
@@ -503,6 +580,8 @@ final class Registry
         "ScimRequestList" => ScimRequestList::class,
         "SearchResult" => SearchResult::class,
         "SearchResultList" => SearchResultList::class,
+        "SenderDnsMissingRecord" => SenderDnsMissingRecord::class,
+        "SenderDnsStatus" => SenderDnsStatus::class,
         "SessionMigrateRequest" => SessionMigrateRequest::class,
         "SessionMigrateResult" => SessionMigrateResult::class,
         "SignIn" => SignIn::class,
@@ -511,11 +590,14 @@ final class Registry
         "SignInHookCreate" => SignInHookCreate::class,
         "SignInHookDelivery" => SignInHookDelivery::class,
         "SignInHookDeliveryList" => SignInHookDeliveryList::class,
+        "SignInHookDeliveryStatus" => SignInHookDeliveryStatus::class,
+        "SignInHookLatency" => SignInHookLatency::class,
         "SignInHookList" => SignInHookList::class,
         "SignInHookTestResult" => SignInHookTestResult::class,
         "SignInHookUpdate" => SignInHookUpdate::class,
         "SignInHookWithSecret" => SignInHookWithSecret::class,
         "SignInList" => SignInList::class,
+        "SignInMetrics" => SignInMetrics::class,
         "SignInRisk" => SignInRisk::class,
         "SignInRiskPolicy" => SignInRiskPolicy::class,
         "SignInRiskPolicyInput" => SignInRiskPolicyInput::class,
@@ -529,6 +611,7 @@ final class Registry
         "SocialProvider" => SocialProvider::class,
         "SocialProviderList" => SocialProviderList::class,
         "SocialProviderUpdate" => SocialProviderUpdate::class,
+        "SsfDeliveryError" => SsfDeliveryError::class,
         "SsfStream" => SsfStream::class,
         "SsfStreamCreate" => SsfStreamCreate::class,
         "SsfStreamList" => SsfStreamList::class,
@@ -541,6 +624,21 @@ final class Registry
         "SsoTokenRequest" => SsoTokenRequest::class,
         "SubprocessorNoticeRemoval" => SubprocessorNoticeRemoval::class,
         "SubprocessorNoticeSubscribe" => SubprocessorNoticeSubscribe::class,
+        "SupportAuthor" => SupportAuthor::class,
+        "SupportConversation" => SupportConversation::class,
+        "SupportConversationCreate" => SupportConversationCreate::class,
+        "SupportConversationExport" => SupportConversationExport::class,
+        "SupportConversationList" => SupportConversationList::class,
+        "SupportDowntimePeriod" => SupportDowntimePeriod::class,
+        "SupportMessage" => SupportMessage::class,
+        "SupportMessageCreate" => SupportMessageCreate::class,
+        "SupportMessageExport" => SupportMessageExport::class,
+        "SupportMessageList" => SupportMessageList::class,
+        "SupportReadPosition" => SupportReadPosition::class,
+        "SupportSlaClaim" => SupportSlaClaim::class,
+        "SupportSlaClaimCreate" => SupportSlaClaimCreate::class,
+        "SupportSummary" => SupportSummary::class,
+        "SupportTargets" => SupportTargets::class,
         "TestEmail" => TestEmail::class,
         "TestEmailCreate" => TestEmailCreate::class,
         "TotpEnrollment" => TotpEnrollment::class,
@@ -1189,11 +1287,14 @@ final class ApiKey extends Model
     public const NAME = "ApiKey";
     public const FIELDS = [
         "created_at" => "s",
+        "created_by" => "s",
+        "created_via" => "s",
         "environment" => "s",
         "expires_at" => "?s",
         "id" => "s",
         "ip_allow_list" => "Ls",
         "last_used_at" => "?s",
+        "made_by" => "s",
         "name" => "s",
         "object" => "s",
         "organization" => "s",
@@ -1215,6 +1316,30 @@ final class ApiKey extends Model
     public function setCreatedAt(?string $value): static
     {
         return $this->set("created_at", $value);
+    }
+
+    /** @return string|null */
+    public function getCreatedBy(): ?string
+    {
+        return $this->get("created_by");
+    }
+
+    /** @param string|null $value */
+    public function setCreatedBy(?string $value): static
+    {
+        return $this->set("created_by", $value);
+    }
+
+    /** @return string|null */
+    public function getCreatedVia(): ?string
+    {
+        return $this->get("created_via");
+    }
+
+    /** @param string|null $value */
+    public function setCreatedVia(?string $value): static
+    {
+        return $this->set("created_via", $value);
     }
 
     /** @return string|null */
@@ -1275,6 +1400,18 @@ final class ApiKey extends Model
     public function setLastUsedAt(?string $value): static
     {
         return $this->set("last_used_at", $value);
+    }
+
+    /** @return string|null */
+    public function getMadeBy(): ?string
+    {
+        return $this->get("made_by");
+    }
+
+    /** @param string|null $value */
+    public function setMadeBy(?string $value): static
+    {
+        return $this->set("made_by", $value);
     }
 
     /** @return string|null */
@@ -1846,6 +1983,7 @@ final class AttributeCatalogueAttributesItem extends Model
     public const NAME = "AttributeCatalogueAttributesItem";
     public const FIELDS = [
         "description" => "s",
+        "kind" => "s",
         "name" => "s",
         "standard" => "b",
         "type" => "s",
@@ -1862,6 +2000,18 @@ final class AttributeCatalogueAttributesItem extends Model
     public function setDescription(?string $value): static
     {
         return $this->set("description", $value);
+    }
+
+    /** @return string|null */
+    public function getKind(): ?string
+    {
+        return $this->get("kind");
+    }
+
+    /** @param string|null $value */
+    public function setKind(?string $value): static
+    {
+        return $this->set("kind", $value);
     }
 
     /** @return string|null */
@@ -3471,15 +3621,20 @@ final class BillingAddon extends Model
     public const NAME = "BillingAddon";
     public const FIELDS = [
         "active" => "b",
+        "cancel_at_period_end" => "b",
         "checkout" => "MBillingCheckout",
         "currency" => "s",
+        "ends_at" => "s",
         "id" => "s",
         "interval" => "s",
         "name" => "s",
         "price_cents" => "i",
+        "price_change" => "MBillingAddonPriceChange",
         "price_inr_paise" => "i",
         "prices" => "LMBillingPrice",
+        "quantity" => "i",
         "residency_checkout" => "MResidencyAddonCheckout",
+        "units" => "LMBillingAddonUnit",
     ];
     public const REQUIRED = ["id", "name", "active"];
 
@@ -3493,6 +3648,18 @@ final class BillingAddon extends Model
     public function setActive(?bool $value): static
     {
         return $this->set("active", $value);
+    }
+
+    /** @return bool|null */
+    public function getCancelAtPeriodEnd(): ?bool
+    {
+        return $this->get("cancel_at_period_end");
+    }
+
+    /** @param bool|null $value */
+    public function setCancelAtPeriodEnd(?bool $value): static
+    {
+        return $this->set("cancel_at_period_end", $value);
     }
 
     /** @return BillingCheckout|null */
@@ -3517,6 +3684,18 @@ final class BillingAddon extends Model
     public function setCurrency(?string $value): static
     {
         return $this->set("currency", $value);
+    }
+
+    /** @return string|null */
+    public function getEndsAt(): ?string
+    {
+        return $this->get("ends_at");
+    }
+
+    /** @param string|null $value */
+    public function setEndsAt(?string $value): static
+    {
+        return $this->set("ends_at", $value);
     }
 
     /** @return string|null */
@@ -3567,6 +3746,18 @@ final class BillingAddon extends Model
         return $this->set("price_cents", $value);
     }
 
+    /** @return BillingAddonPriceChange|null */
+    public function getPriceChange(): ?BillingAddonPriceChange
+    {
+        return $this->get("price_change");
+    }
+
+    /** @param BillingAddonPriceChange|null $value */
+    public function setPriceChange(?BillingAddonPriceChange $value): static
+    {
+        return $this->set("price_change", $value);
+    }
+
     /** @return int|null */
     public function getPriceInrPaise(): ?int
     {
@@ -3591,6 +3782,18 @@ final class BillingAddon extends Model
         return $this->set("prices", $value);
     }
 
+    /** @return int|null */
+    public function getQuantity(): ?int
+    {
+        return $this->get("quantity");
+    }
+
+    /** @param int|null $value */
+    public function setQuantity(?int $value): static
+    {
+        return $this->set("quantity", $value);
+    }
+
     /** @return ResidencyAddonCheckout|null */
     public function getResidencyCheckout(): ?ResidencyAddonCheckout
     {
@@ -3601,6 +3804,18 @@ final class BillingAddon extends Model
     public function setResidencyCheckout(?ResidencyAddonCheckout $value): static
     {
         return $this->set("residency_checkout", $value);
+    }
+
+    /** @return list<BillingAddonUnit>|null */
+    public function getUnits(): ?array
+    {
+        return $this->get("units");
+    }
+
+    /** @param list<BillingAddonUnit>|null $value */
+    public function setUnits(?array $value): static
+    {
+        return $this->set("units", $value);
     }
 }
 
@@ -3661,6 +3876,126 @@ final class BillingAddonList extends Model
     public function setObjectValue(?string $value): static
     {
         return $this->set("object", $value);
+    }
+}
+
+final class BillingAddonPriceChange extends Model
+{
+    public const NAME = "BillingAddonPriceChange";
+    public const FIELDS = [
+        "effective_at" => "s",
+        "price_cents" => "i",
+        "price_inr_paise" => "i",
+    ];
+    public const REQUIRED = ["price_cents", "price_inr_paise", "effective_at"];
+
+    /** @return string|null */
+    public function getEffectiveAt(): ?string
+    {
+        return $this->get("effective_at");
+    }
+
+    /** @param string|null $value */
+    public function setEffectiveAt(?string $value): static
+    {
+        return $this->set("effective_at", $value);
+    }
+
+    /** @return int|null */
+    public function getPriceCents(): ?int
+    {
+        return $this->get("price_cents");
+    }
+
+    /** @param int|null $value */
+    public function setPriceCents(?int $value): static
+    {
+        return $this->set("price_cents", $value);
+    }
+
+    /** @return int|null */
+    public function getPriceInrPaise(): ?int
+    {
+        return $this->get("price_inr_paise");
+    }
+
+    /** @param int|null $value */
+    public function setPriceInrPaise(?int $value): static
+    {
+        return $this->set("price_inr_paise", $value);
+    }
+}
+
+final class BillingAddonUnit extends Model
+{
+    public const NAME = "BillingAddonUnit";
+    public const FIELDS = [
+        "cancel_at_period_end" => "b",
+        "id" => "s",
+        "renews_or_ends_at" => "s",
+        "started_at" => "s",
+        "status" => "s",
+    ];
+    public const REQUIRED = ["id", "status", "cancel_at_period_end", "started_at"];
+
+    /** @return bool|null */
+    public function getCancelAtPeriodEnd(): ?bool
+    {
+        return $this->get("cancel_at_period_end");
+    }
+
+    /** @param bool|null $value */
+    public function setCancelAtPeriodEnd(?bool $value): static
+    {
+        return $this->set("cancel_at_period_end", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getRenewsOrEndsAt(): ?string
+    {
+        return $this->get("renews_or_ends_at");
+    }
+
+    /** @param string|null $value */
+    public function setRenewsOrEndsAt(?string $value): static
+    {
+        return $this->set("renews_or_ends_at", $value);
+    }
+
+    /** @return string|null */
+    public function getStartedAt(): ?string
+    {
+        return $this->get("started_at");
+    }
+
+    /** @param string|null $value */
+    public function setStartedAt(?string $value): static
+    {
+        return $this->set("started_at", $value);
+    }
+
+    /** @return string|null */
+    public function getStatus(): ?string
+    {
+        return $this->get("status");
+    }
+
+    /** @param string|null $value */
+    public function setStatus(?string $value): static
+    {
+        return $this->set("status", $value);
     }
 }
 
@@ -3737,6 +4072,7 @@ final class BillingCatalog extends Model
     public const NAME = "BillingCatalog";
     public const FIELDS = [
         "addons" => "LMBillingCatalogAddon",
+        "email_pack" => "MBillingCatalogEmailPack",
         "plans" => "LMBillingCatalogPlan",
     ];
     public const REQUIRED = ["plans", "addons"];
@@ -3751,6 +4087,18 @@ final class BillingCatalog extends Model
     public function setAddons(?array $value): static
     {
         return $this->set("addons", $value);
+    }
+
+    /** @return BillingCatalogEmailPack|null */
+    public function getEmailPack(): ?BillingCatalogEmailPack
+    {
+        return $this->get("email_pack");
+    }
+
+    /** @param BillingCatalogEmailPack|null $value */
+    public function setEmailPack(?BillingCatalogEmailPack $value): static
+    {
+        return $this->set("email_pack", $value);
     }
 
     /** @return list<BillingCatalogPlan>|null */
@@ -3807,6 +4155,40 @@ final class BillingCatalogAddon extends Model
     }
 
     /** @param list<BillingPrice>|null $value */
+    public function setPrices(?array $value): static
+    {
+        return $this->set("prices", $value);
+    }
+}
+
+final class BillingCatalogEmailPack extends Model
+{
+    public const NAME = "BillingCatalogEmailPack";
+    public const FIELDS = [
+        "emails" => "i",
+        "prices" => "LMBillingOneTimePrice",
+    ];
+    public const REQUIRED = ["emails", "prices"];
+
+    /** @return int|null */
+    public function getEmails(): ?int
+    {
+        return $this->get("emails");
+    }
+
+    /** @param int|null $value */
+    public function setEmails(?int $value): static
+    {
+        return $this->set("emails", $value);
+    }
+
+    /** @return list<BillingOneTimePrice>|null */
+    public function getPrices(): ?array
+    {
+        return $this->get("prices");
+    }
+
+    /** @param list<BillingOneTimePrice>|null $value */
     public function setPrices(?array $value): static
     {
         return $this->set("prices", $value);
@@ -3899,6 +4281,7 @@ final class BillingCheckout extends Model
         "provider_confirmed" => "b",
         "provider_session" => "j",
         "redirect_url" => "?s",
+        "replacement" => "MBillingReplacement",
         "status" => "s",
     ];
     public const REQUIRED = ["id", "status", "provider", "item", "plan", "interval", "redirect_url", "created_at"];
@@ -4009,6 +4392,18 @@ final class BillingCheckout extends Model
         return $this->set("redirect_url", $value);
     }
 
+    /** @return BillingReplacement|null */
+    public function getReplacement(): ?BillingReplacement
+    {
+        return $this->get("replacement");
+    }
+
+    /** @param BillingReplacement|null $value */
+    public function setReplacement(?BillingReplacement $value): static
+    {
+        return $this->set("replacement", $value);
+    }
+
     /** @return string|null */
     public function getStatus(): ?string
     {
@@ -4030,6 +4425,7 @@ final class BillingCheckoutRequest extends Model
         "billing_country" => "s",
         "interval" => "s",
         "plan" => "s",
+        "theme" => "s",
     ];
     public const REQUIRED = ["plan"];
 
@@ -4079,6 +4475,18 @@ final class BillingCheckoutRequest extends Model
     public function setPlan(?string $value): static
     {
         return $this->set("plan", $value);
+    }
+
+    /** @return string|null */
+    public function getTheme(): ?string
+    {
+        return $this->get("theme");
+    }
+
+    /** @param string|null $value */
+    public function setTheme(?string $value): static
+    {
+        return $this->set("theme", $value);
     }
 }
 
@@ -4090,6 +4498,7 @@ final class BillingCheckoutStart extends Model
         "billing_country" => "s",
         "interval" => "s",
         "plan" => "s",
+        "theme" => "s",
     ];
     public const REQUIRED = ["plan"];
 
@@ -4139,6 +4548,52 @@ final class BillingCheckoutStart extends Model
     public function setPlan(?string $value): static
     {
         return $this->set("plan", $value);
+    }
+
+    /** @return string|null */
+    public function getTheme(): ?string
+    {
+        return $this->get("theme");
+    }
+
+    /** @param string|null $value */
+    public function setTheme(?string $value): static
+    {
+        return $this->set("theme", $value);
+    }
+}
+
+final class BillingEmailPackStart extends Model
+{
+    public const NAME = "BillingEmailPackStart";
+    public const FIELDS = [
+        "billing_country" => "s",
+        "theme" => "s",
+    ];
+    public const REQUIRED = [];
+
+    /** @return string|null */
+    public function getBillingCountry(): ?string
+    {
+        return $this->get("billing_country");
+    }
+
+    /** @param string|null $value */
+    public function setBillingCountry(?string $value): static
+    {
+        return $this->set("billing_country", $value);
+    }
+
+    /** @return string|null */
+    public function getTheme(): ?string
+    {
+        return $this->get("theme");
+    }
+
+    /** @param string|null $value */
+    public function setTheme(?string $value): static
+    {
+        return $this->set("theme", $value);
     }
 }
 
@@ -4254,6 +4709,126 @@ final class BillingEntitlements extends Model
     }
 }
 
+final class BillingOneTimePrice extends Model
+{
+    public const NAME = "BillingOneTimePrice";
+    public const FIELDS = [
+        "amount_minor" => "i",
+        "currency" => "s",
+        "interval" => "s",
+        "placeholder" => "b",
+    ];
+    public const REQUIRED = ["currency", "interval", "amount_minor", "placeholder"];
+
+    /** @return int|null */
+    public function getAmountMinor(): ?int
+    {
+        return $this->get("amount_minor");
+    }
+
+    /** @param int|null $value */
+    public function setAmountMinor(?int $value): static
+    {
+        return $this->set("amount_minor", $value);
+    }
+
+    /** @return string|null */
+    public function getCurrency(): ?string
+    {
+        return $this->get("currency");
+    }
+
+    /** @param string|null $value */
+    public function setCurrency(?string $value): static
+    {
+        return $this->set("currency", $value);
+    }
+
+    /** @return string|null */
+    public function getInterval(): ?string
+    {
+        return $this->get("interval");
+    }
+
+    /** @param string|null $value */
+    public function setInterval(?string $value): static
+    {
+        return $this->set("interval", $value);
+    }
+
+    /** @return bool|null */
+    public function getPlaceholder(): ?bool
+    {
+        return $this->get("placeholder");
+    }
+
+    /** @param bool|null $value */
+    public function setPlaceholder(?bool $value): static
+    {
+        return $this->set("placeholder", $value);
+    }
+}
+
+final class BillingPendingChange extends Model
+{
+    public const NAME = "BillingPendingChange";
+    public const FIELDS = [
+        "effective_at" => "s",
+        "interval" => "s",
+        "plan" => "s",
+        "status" => "s",
+    ];
+    public const REQUIRED = ["plan", "interval", "status"];
+
+    /** @return string|null */
+    public function getEffectiveAt(): ?string
+    {
+        return $this->get("effective_at");
+    }
+
+    /** @param string|null $value */
+    public function setEffectiveAt(?string $value): static
+    {
+        return $this->set("effective_at", $value);
+    }
+
+    /** @return string|null */
+    public function getInterval(): ?string
+    {
+        return $this->get("interval");
+    }
+
+    /** @param string|null $value */
+    public function setInterval(?string $value): static
+    {
+        return $this->set("interval", $value);
+    }
+
+    /** @return string|null */
+    public function getPlan(): ?string
+    {
+        return $this->get("plan");
+    }
+
+    /** @param string|null $value */
+    public function setPlan(?string $value): static
+    {
+        return $this->set("plan", $value);
+    }
+
+    /** @return string|null */
+    public function getStatus(): ?string
+    {
+        return $this->get("status");
+    }
+
+    /** @param string|null $value */
+    public function setStatus(?string $value): static
+    {
+        return $this->set("status", $value);
+    }
+}
+
 final class BillingPlan extends Model
 {
     public const NAME = "BillingPlan";
@@ -4264,9 +4839,11 @@ final class BillingPlan extends Model
         "cancel_at_period_end" => "b",
         "checkout_open" => "b",
         "currency" => "?s",
+        "final_notice_at" => "s",
         "grace_until" => "?s",
         "interval" => "s",
         "pay_url" => "s",
+        "pending_change" => "MBillingPendingChange",
         "plan" => "s",
         "provider" => "?s",
         "renews_at" => "?s",
@@ -4348,6 +4925,18 @@ final class BillingPlan extends Model
     }
 
     /** @return string|null */
+    public function getFinalNoticeAt(): ?string
+    {
+        return $this->get("final_notice_at");
+    }
+
+    /** @param string|null $value */
+    public function setFinalNoticeAt(?string $value): static
+    {
+        return $this->set("final_notice_at", $value);
+    }
+
+    /** @return string|null */
     public function getGraceUntil(): ?string
     {
         return $this->get("grace_until");
@@ -4381,6 +4970,18 @@ final class BillingPlan extends Model
     public function setPayUrl(?string $value): static
     {
         return $this->set("pay_url", $value);
+    }
+
+    /** @return BillingPendingChange|null */
+    public function getPendingChange(): ?BillingPendingChange
+    {
+        return $this->get("pending_change");
+    }
+
+    /** @param BillingPendingChange|null $value */
+    public function setPendingChange(?BillingPendingChange $value): static
+    {
+        return $this->set("pending_change", $value);
     }
 
     /** @return string|null */
@@ -4483,6 +5084,7 @@ final class BillingPrice extends Model
     public const NAME = "BillingPrice";
     public const FIELDS = [
         "amount_minor" => "i",
+        "available" => "b",
         "currency" => "s",
         "interval" => "s",
         "placeholder" => "b",
@@ -4499,6 +5101,18 @@ final class BillingPrice extends Model
     public function setAmountMinor(?int $value): static
     {
         return $this->set("amount_minor", $value);
+    }
+
+    /** @return bool|null */
+    public function getAvailable(): ?bool
+    {
+        return $this->get("available");
+    }
+
+    /** @param bool|null $value */
+    public function setAvailable(?bool $value): static
+    {
+        return $this->set("available", $value);
     }
 
     /** @return string|null */
@@ -5007,6 +5621,251 @@ final class BillingRazorpaySession extends Model
     }
 }
 
+final class BillingReplacement extends Model
+{
+    public const NAME = "BillingReplacement";
+    public const FIELDS = [
+        "carried_days" => "i",
+        "currency" => "s",
+        "first_charge_minor" => "i",
+        "interval" => "s",
+        "next_charge_at" => "s",
+        "pay_by" => "s",
+        "plan" => "s",
+        "quoted_at" => "s",
+        "unused_minor" => "i",
+    ];
+    public const REQUIRED = ["plan", "interval", "currency", "first_charge_minor", "unused_minor", "carried_days", "next_charge_at", "pay_by", "quoted_at"];
+
+    /** @return int|null */
+    public function getCarriedDays(): ?int
+    {
+        return $this->get("carried_days");
+    }
+
+    /** @param int|null $value */
+    public function setCarriedDays(?int $value): static
+    {
+        return $this->set("carried_days", $value);
+    }
+
+    /** @return string|null */
+    public function getCurrency(): ?string
+    {
+        return $this->get("currency");
+    }
+
+    /** @param string|null $value */
+    public function setCurrency(?string $value): static
+    {
+        return $this->set("currency", $value);
+    }
+
+    /** @return int|null */
+    public function getFirstChargeMinor(): ?int
+    {
+        return $this->get("first_charge_minor");
+    }
+
+    /** @param int|null $value */
+    public function setFirstChargeMinor(?int $value): static
+    {
+        return $this->set("first_charge_minor", $value);
+    }
+
+    /** @return string|null */
+    public function getInterval(): ?string
+    {
+        return $this->get("interval");
+    }
+
+    /** @param string|null $value */
+    public function setInterval(?string $value): static
+    {
+        return $this->set("interval", $value);
+    }
+
+    /** @return string|null */
+    public function getNextChargeAt(): ?string
+    {
+        return $this->get("next_charge_at");
+    }
+
+    /** @param string|null $value */
+    public function setNextChargeAt(?string $value): static
+    {
+        return $this->set("next_charge_at", $value);
+    }
+
+    /** @return string|null */
+    public function getPayBy(): ?string
+    {
+        return $this->get("pay_by");
+    }
+
+    /** @param string|null $value */
+    public function setPayBy(?string $value): static
+    {
+        return $this->set("pay_by", $value);
+    }
+
+    /** @return string|null */
+    public function getPlan(): ?string
+    {
+        return $this->get("plan");
+    }
+
+    /** @param string|null $value */
+    public function setPlan(?string $value): static
+    {
+        return $this->set("plan", $value);
+    }
+
+    /** @return string|null */
+    public function getQuotedAt(): ?string
+    {
+        return $this->get("quoted_at");
+    }
+
+    /** @param string|null $value */
+    public function setQuotedAt(?string $value): static
+    {
+        return $this->set("quoted_at", $value);
+    }
+
+    /** @return int|null */
+    public function getUnusedMinor(): ?int
+    {
+        return $this->get("unused_minor");
+    }
+
+    /** @param int|null $value */
+    public function setUnusedMinor(?int $value): static
+    {
+        return $this->set("unused_minor", $value);
+    }
+}
+
+final class BillingReplacementQuote extends Model
+{
+    public const NAME = "BillingReplacementQuote";
+    public const FIELDS = [
+        "carried_days" => "i",
+        "first_charge_minor" => "i",
+        "next_charge_at" => "s",
+        "quoted_at" => "s",
+    ];
+    public const REQUIRED = ["quoted_at", "first_charge_minor", "carried_days", "next_charge_at"];
+
+    /** @return int|null */
+    public function getCarriedDays(): ?int
+    {
+        return $this->get("carried_days");
+    }
+
+    /** @param int|null $value */
+    public function setCarriedDays(?int $value): static
+    {
+        return $this->set("carried_days", $value);
+    }
+
+    /** @return int|null */
+    public function getFirstChargeMinor(): ?int
+    {
+        return $this->get("first_charge_minor");
+    }
+
+    /** @param int|null $value */
+    public function setFirstChargeMinor(?int $value): static
+    {
+        return $this->set("first_charge_minor", $value);
+    }
+
+    /** @return string|null */
+    public function getNextChargeAt(): ?string
+    {
+        return $this->get("next_charge_at");
+    }
+
+    /** @param string|null $value */
+    public function setNextChargeAt(?string $value): static
+    {
+        return $this->set("next_charge_at", $value);
+    }
+
+    /** @return string|null */
+    public function getQuotedAt(): ?string
+    {
+        return $this->get("quoted_at");
+    }
+
+    /** @param string|null $value */
+    public function setQuotedAt(?string $value): static
+    {
+        return $this->set("quoted_at", $value);
+    }
+}
+
+final class BillingReplacementStart extends Model
+{
+    public const NAME = "BillingReplacementStart";
+    public const FIELDS = [
+        "interval" => "s",
+        "plan" => "s",
+        "quote" => "MBillingReplacementQuote",
+        "theme" => "s",
+    ];
+    public const REQUIRED = ["plan"];
+
+    /** @return string|null */
+    public function getInterval(): ?string
+    {
+        return $this->get("interval");
+    }
+
+    /** @param string|null $value */
+    public function setInterval(?string $value): static
+    {
+        return $this->set("interval", $value);
+    }
+
+    /** @return string|null */
+    public function getPlan(): ?string
+    {
+        return $this->get("plan");
+    }
+
+    /** @param string|null $value */
+    public function setPlan(?string $value): static
+    {
+        return $this->set("plan", $value);
+    }
+
+    /** @return BillingReplacementQuote|null */
+    public function getQuote(): ?BillingReplacementQuote
+    {
+        return $this->get("quote");
+    }
+
+    /** @param BillingReplacementQuote|null $value */
+    public function setQuote(?BillingReplacementQuote $value): static
+    {
+        return $this->set("quote", $value);
+    }
+
+    /** @return string|null */
+    public function getTheme(): ?string
+    {
+        return $this->get("theme");
+    }
+
+    /** @param string|null $value */
+    public function setTheme(?string $value): static
+    {
+        return $this->set("theme", $value);
+    }
+}
+
 final class BillingUsage extends Model
 {
     public const NAME = "BillingUsage";
@@ -5015,10 +5874,14 @@ final class BillingUsage extends Model
         "directories_limit" => "?i",
         "period_end" => "s",
         "period_start" => "s",
+        "seats" => "i",
+        "seats_limit" => "?i",
         "sso_connections" => "i",
         "sso_connections_limit" => "?i",
+        "webhook_endpoints" => "i",
+        "webhook_endpoints_limit" => "?i",
     ];
-    public const REQUIRED = ["period_start", "period_end", "sso_connections", "directories"];
+    public const REQUIRED = ["period_start", "period_end", "sso_connections", "directories", "seats", "webhook_endpoints"];
 
     /** @return int|null */
     public function getDirectories(): ?int
@@ -5069,6 +5932,30 @@ final class BillingUsage extends Model
     }
 
     /** @return int|null */
+    public function getSeats(): ?int
+    {
+        return $this->get("seats");
+    }
+
+    /** @param int|null $value */
+    public function setSeats(?int $value): static
+    {
+        return $this->set("seats", $value);
+    }
+
+    /** @return int|null */
+    public function getSeatsLimit(): ?int
+    {
+        return $this->get("seats_limit");
+    }
+
+    /** @param int|null $value */
+    public function setSeatsLimit(?int $value): static
+    {
+        return $this->set("seats_limit", $value);
+    }
+
+    /** @return int|null */
     public function getSsoConnections(): ?int
     {
         return $this->get("sso_connections");
@@ -5090,6 +5977,30 @@ final class BillingUsage extends Model
     public function setSsoConnectionsLimit(?int $value): static
     {
         return $this->set("sso_connections_limit", $value);
+    }
+
+    /** @return int|null */
+    public function getWebhookEndpoints(): ?int
+    {
+        return $this->get("webhook_endpoints");
+    }
+
+    /** @param int|null $value */
+    public function setWebhookEndpoints(?int $value): static
+    {
+        return $this->set("webhook_endpoints", $value);
+    }
+
+    /** @return int|null */
+    public function getWebhookEndpointsLimit(): ?int
+    {
+        return $this->get("webhook_endpoints_limit");
+    }
+
+    /** @param int|null $value */
+    public function setWebhookEndpointsLimit(?int $value): static
+    {
+        return $this->set("webhook_endpoints_limit", $value);
     }
 }
 
@@ -6628,10 +7539,488 @@ final class BreakGlassRequest extends Model
     }
 }
 
+final class CSVFileProblem extends Model
+{
+    public const NAME = "CSVFileProblem";
+    public const FIELDS = [
+        "column" => "s",
+        "problem" => "s",
+        "row" => "i",
+        "values" => "LMCSVUnknownValue",
+    ];
+    public const REQUIRED = ["row", "problem"];
+
+    /** @return string|null */
+    public function getColumn(): ?string
+    {
+        return $this->get("column");
+    }
+
+    /** @param string|null $value */
+    public function setColumn(?string $value): static
+    {
+        return $this->set("column", $value);
+    }
+
+    /** @return string|null */
+    public function getProblem(): ?string
+    {
+        return $this->get("problem");
+    }
+
+    /** @param string|null $value */
+    public function setProblem(?string $value): static
+    {
+        return $this->set("problem", $value);
+    }
+
+    /** @return int|null */
+    public function getRow(): ?int
+    {
+        return $this->get("row");
+    }
+
+    /** @param int|null $value */
+    public function setRow(?int $value): static
+    {
+        return $this->set("row", $value);
+    }
+
+    /** @return list<CSVUnknownValue>|null */
+    public function getValues(): ?array
+    {
+        return $this->get("values");
+    }
+
+    /** @param list<CSVUnknownValue>|null $value */
+    public function setValues(?array $value): static
+    {
+        return $this->set("values", $value);
+    }
+}
+
+final class CSVMapping extends Model
+{
+    public const NAME = "CSVMapping";
+    public const FIELDS = [
+        "active_values" => "Ls",
+        "columns" => "MCSVMappingColumns",
+        "inactive_values" => "Ls",
+    ];
+    public const REQUIRED = ["columns"];
+
+    /** @return list<string>|null */
+    public function getActiveValues(): ?array
+    {
+        return $this->get("active_values");
+    }
+
+    /** @param list<string>|null $value */
+    public function setActiveValues(?array $value): static
+    {
+        return $this->set("active_values", $value);
+    }
+
+    /** @return CSVMappingColumns|null */
+    public function getColumns(): ?CSVMappingColumns
+    {
+        return $this->get("columns");
+    }
+
+    /** @param CSVMappingColumns|null $value */
+    public function setColumns(?CSVMappingColumns $value): static
+    {
+        return $this->set("columns", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getInactiveValues(): ?array
+    {
+        return $this->get("inactive_values");
+    }
+
+    /** @param list<string>|null $value */
+    public function setInactiveValues(?array $value): static
+    {
+        return $this->set("inactive_values", $value);
+    }
+}
+
+final class CSVMappingColumns extends Model
+{
+    public const NAME = "CSVMappingColumns";
+    public const FIELDS = [
+        "active" => "s",
+        "department" => "s",
+        "display_name" => "s",
+        "email" => "s",
+        "employee_number" => "s",
+        "external_id" => "s",
+        "family_name" => "s",
+        "given_name" => "s",
+        "groups" => "s",
+        "title" => "s",
+        "user_name" => "s",
+    ];
+    public const REQUIRED = [];
+
+    /** @return string|null */
+    public function getActive(): ?string
+    {
+        return $this->get("active");
+    }
+
+    /** @param string|null $value */
+    public function setActive(?string $value): static
+    {
+        return $this->set("active", $value);
+    }
+
+    /** @return string|null */
+    public function getDepartment(): ?string
+    {
+        return $this->get("department");
+    }
+
+    /** @param string|null $value */
+    public function setDepartment(?string $value): static
+    {
+        return $this->set("department", $value);
+    }
+
+    /** @return string|null */
+    public function getDisplayName(): ?string
+    {
+        return $this->get("display_name");
+    }
+
+    /** @param string|null $value */
+    public function setDisplayName(?string $value): static
+    {
+        return $this->set("display_name", $value);
+    }
+
+    /** @return string|null */
+    public function getEmail(): ?string
+    {
+        return $this->get("email");
+    }
+
+    /** @param string|null $value */
+    public function setEmail(?string $value): static
+    {
+        return $this->set("email", $value);
+    }
+
+    /** @return string|null */
+    public function getEmployeeNumber(): ?string
+    {
+        return $this->get("employee_number");
+    }
+
+    /** @param string|null $value */
+    public function setEmployeeNumber(?string $value): static
+    {
+        return $this->set("employee_number", $value);
+    }
+
+    /** @return string|null */
+    public function getExternalId(): ?string
+    {
+        return $this->get("external_id");
+    }
+
+    /** @param string|null $value */
+    public function setExternalId(?string $value): static
+    {
+        return $this->set("external_id", $value);
+    }
+
+    /** @return string|null */
+    public function getFamilyName(): ?string
+    {
+        return $this->get("family_name");
+    }
+
+    /** @param string|null $value */
+    public function setFamilyName(?string $value): static
+    {
+        return $this->set("family_name", $value);
+    }
+
+    /** @return string|null */
+    public function getGivenName(): ?string
+    {
+        return $this->get("given_name");
+    }
+
+    /** @param string|null $value */
+    public function setGivenName(?string $value): static
+    {
+        return $this->set("given_name", $value);
+    }
+
+    /** @return string|null */
+    public function getGroups(): ?string
+    {
+        return $this->get("groups");
+    }
+
+    /** @param string|null $value */
+    public function setGroups(?string $value): static
+    {
+        return $this->set("groups", $value);
+    }
+
+    /** @return string|null */
+    public function getTitle(): ?string
+    {
+        return $this->get("title");
+    }
+
+    /** @param string|null $value */
+    public function setTitle(?string $value): static
+    {
+        return $this->set("title", $value);
+    }
+
+    /** @return string|null */
+    public function getUserName(): ?string
+    {
+        return $this->get("user_name");
+    }
+
+    /** @param string|null $value */
+    public function setUserName(?string $value): static
+    {
+        return $this->set("user_name", $value);
+    }
+}
+
+final class CSVPerson extends Model
+{
+    public const NAME = "CSVPerson";
+    public const FIELDS = [
+        "active" => "b",
+        "department" => "s",
+        "display_name" => "s",
+        "email" => "s",
+        "employee_number" => "s",
+        "external_id" => "s",
+        "family_name" => "s",
+        "given_name" => "s",
+        "title" => "s",
+        "user_name" => "s",
+    ];
+    public const REQUIRED = ["external_id", "user_name", "active"];
+
+    /** @return bool|null */
+    public function getActive(): ?bool
+    {
+        return $this->get("active");
+    }
+
+    /** @param bool|null $value */
+    public function setActive(?bool $value): static
+    {
+        return $this->set("active", $value);
+    }
+
+    /** @return string|null */
+    public function getDepartment(): ?string
+    {
+        return $this->get("department");
+    }
+
+    /** @param string|null $value */
+    public function setDepartment(?string $value): static
+    {
+        return $this->set("department", $value);
+    }
+
+    /** @return string|null */
+    public function getDisplayName(): ?string
+    {
+        return $this->get("display_name");
+    }
+
+    /** @param string|null $value */
+    public function setDisplayName(?string $value): static
+    {
+        return $this->set("display_name", $value);
+    }
+
+    /** @return string|null */
+    public function getEmail(): ?string
+    {
+        return $this->get("email");
+    }
+
+    /** @param string|null $value */
+    public function setEmail(?string $value): static
+    {
+        return $this->set("email", $value);
+    }
+
+    /** @return string|null */
+    public function getEmployeeNumber(): ?string
+    {
+        return $this->get("employee_number");
+    }
+
+    /** @param string|null $value */
+    public function setEmployeeNumber(?string $value): static
+    {
+        return $this->set("employee_number", $value);
+    }
+
+    /** @return string|null */
+    public function getExternalId(): ?string
+    {
+        return $this->get("external_id");
+    }
+
+    /** @param string|null $value */
+    public function setExternalId(?string $value): static
+    {
+        return $this->set("external_id", $value);
+    }
+
+    /** @return string|null */
+    public function getFamilyName(): ?string
+    {
+        return $this->get("family_name");
+    }
+
+    /** @param string|null $value */
+    public function setFamilyName(?string $value): static
+    {
+        return $this->set("family_name", $value);
+    }
+
+    /** @return string|null */
+    public function getGivenName(): ?string
+    {
+        return $this->get("given_name");
+    }
+
+    /** @param string|null $value */
+    public function setGivenName(?string $value): static
+    {
+        return $this->set("given_name", $value);
+    }
+
+    /** @return string|null */
+    public function getTitle(): ?string
+    {
+        return $this->get("title");
+    }
+
+    /** @param string|null $value */
+    public function setTitle(?string $value): static
+    {
+        return $this->set("title", $value);
+    }
+
+    /** @return string|null */
+    public function getUserName(): ?string
+    {
+        return $this->get("user_name");
+    }
+
+    /** @param string|null $value */
+    public function setUserName(?string $value): static
+    {
+        return $this->set("user_name", $value);
+    }
+}
+
+final class CSVStatusValue extends Model
+{
+    public const NAME = "CSVStatusValue";
+    public const FIELDS = [
+        "active" => "b",
+        "count" => "i",
+        "value" => "s",
+    ];
+    public const REQUIRED = ["value", "count"];
+
+    /** @return bool|null */
+    public function getActive(): ?bool
+    {
+        return $this->get("active");
+    }
+
+    /** @param bool|null $value */
+    public function setActive(?bool $value): static
+    {
+        return $this->set("active", $value);
+    }
+
+    /** @return int|null */
+    public function getCount(): ?int
+    {
+        return $this->get("count");
+    }
+
+    /** @param int|null $value */
+    public function setCount(?int $value): static
+    {
+        return $this->set("count", $value);
+    }
+
+    /** @return string|null */
+    public function getValue(): ?string
+    {
+        return $this->get("value");
+    }
+
+    /** @param string|null $value */
+    public function setValue(?string $value): static
+    {
+        return $this->set("value", $value);
+    }
+}
+
+final class CSVUnknownValue extends Model
+{
+    public const NAME = "CSVUnknownValue";
+    public const FIELDS = [
+        "count" => "i",
+        "value" => "s",
+    ];
+    public const REQUIRED = ["value", "count"];
+
+    /** @return int|null */
+    public function getCount(): ?int
+    {
+        return $this->get("count");
+    }
+
+    /** @param int|null $value */
+    public function setCount(?int $value): static
+    {
+        return $this->set("count", $value);
+    }
+
+    /** @return string|null */
+    public function getValue(): ?string
+    {
+        return $this->get("value");
+    }
+
+    /** @param string|null $value */
+    public function setValue(?string $value): static
+    {
+        return $this->set("value", $value);
+    }
+}
+
 final class Certificate extends Model
 {
     public const NAME = "Certificate";
     public const FIELDS = [
+        "accepted_until" => "s",
         "created_at" => "s",
         "fingerprint" => "s",
         "not_after" => "s",
@@ -6640,6 +8029,18 @@ final class Certificate extends Model
         "subject" => "s",
     ];
     public const REQUIRED = ["fingerprint", "object", "not_after"];
+
+    /** @return string|null */
+    public function getAcceptedUntil(): ?string
+    {
+        return $this->get("accepted_until");
+    }
+
+    /** @param string|null $value */
+    public function setAcceptedUntil(?string $value): static
+    {
+        return $this->set("accepted_until", $value);
+    }
 
     /** @return string|null */
     public function getCreatedAt(): ?string
@@ -6800,6 +8201,7 @@ final class CliApproveRequest extends Model
     public const NAME = "CliApproveRequest";
     public const FIELDS = [
         "environment" => "s",
+        "sandbox_keys" => "b",
     ];
     public const REQUIRED = ["environment"];
 
@@ -6814,6 +8216,18 @@ final class CliApproveRequest extends Model
     {
         return $this->set("environment", $value);
     }
+
+    /** @return bool|null */
+    public function getSandboxKeys(): ?bool
+    {
+        return $this->get("sandbox_keys");
+    }
+
+    /** @param bool|null $value */
+    public function setSandboxKeys(?bool $value): static
+    {
+        return $this->set("sandbox_keys", $value);
+    }
 }
 
 final class CliAuthorizeRequest extends Model
@@ -6824,6 +8238,7 @@ final class CliAuthorizeRequest extends Model
         "code_challenge" => "s",
         "code_challenge_method" => "s",
         "redirect_uri" => "s",
+        "sandbox_keys_requested" => "b",
         "state" => "s",
     ];
     public const REQUIRED = ["redirect_uri", "code_challenge", "code_challenge_method", "state"];
@@ -6876,6 +8291,18 @@ final class CliAuthorizeRequest extends Model
         return $this->set("redirect_uri", $value);
     }
 
+    /** @return bool|null */
+    public function getSandboxKeysRequested(): ?bool
+    {
+        return $this->get("sandbox_keys_requested");
+    }
+
+    /** @param bool|null $value */
+    public function setSandboxKeysRequested(?bool $value): static
+    {
+        return $this->set("sandbox_keys_requested", $value);
+    }
+
     /** @return string|null */
     public function getState(): ?string
     {
@@ -6903,9 +8330,10 @@ final class CliCredential extends Model
         "refresh_expires_at" => "s",
         "refresh_token" => "s",
         "role" => "s",
+        "sandbox_keys" => "b",
         "scopes" => "Ls",
         "session_id" => "s",
-        "token_type" => "s",
+        "token_type" => "t",
     ];
     public const REQUIRED = ["object", "access_token", "token_type", "expires_in", "expires_at", "refresh_token", "refresh_expires_at", "session_id", "account_id", "environment_id", "member_id", "role", "scopes"];
 
@@ -7027,6 +8455,18 @@ final class CliCredential extends Model
     public function setRole(?string $value): static
     {
         return $this->set("role", $value);
+    }
+
+    /** @return bool|null */
+    public function getSandboxKeys(): ?bool
+    {
+        return $this->get("sandbox_keys");
+    }
+
+    /** @param bool|null $value */
+    public function setSandboxKeys(?bool $value): static
+    {
+        return $this->set("sandbox_keys", $value);
     }
 
     /** @return list<string>|null */
@@ -7157,6 +8597,7 @@ final class CliDeviceAuthorizationRequest extends Model
     public const NAME = "CliDeviceAuthorizationRequest";
     public const FIELDS = [
         "client_name" => "s",
+        "sandbox_keys_requested" => "b",
     ];
     public const REQUIRED = [];
 
@@ -7170,6 +8611,18 @@ final class CliDeviceAuthorizationRequest extends Model
     public function setClientName(?string $value): static
     {
         return $this->set("client_name", $value);
+    }
+
+    /** @return bool|null */
+    public function getSandboxKeysRequested(): ?bool
+    {
+        return $this->get("sandbox_keys_requested");
+    }
+
+    /** @param bool|null $value */
+    public function setSandboxKeysRequested(?bool $value): static
+    {
+        return $this->set("sandbox_keys_requested", $value);
     }
 }
 
@@ -7191,6 +8644,53 @@ final class CliDeviceLookupRequest extends Model
     public function setUserCode(?string $value): static
     {
         return $this->set("user_code", $value);
+    }
+}
+
+final class CliKeysOutcome extends Model
+{
+    public const NAME = "CliKeysOutcome";
+    public const FIELDS = [
+        "kept_keys" => "i",
+        "object" => "s",
+        "revoked_keys" => "Ls",
+    ];
+    public const REQUIRED = ["object", "revoked_keys", "kept_keys"];
+
+    /** @return int|null */
+    public function getKeptKeys(): ?int
+    {
+        return $this->get("kept_keys");
+    }
+
+    /** @param int|null $value */
+    public function setKeptKeys(?int $value): static
+    {
+        return $this->set("kept_keys", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getRevokedKeys(): ?array
+    {
+        return $this->get("revoked_keys");
+    }
+
+    /** @param list<string>|null $value */
+    public function setRevokedKeys(?array $value): static
+    {
+        return $this->set("revoked_keys", $value);
     }
 }
 
@@ -7241,6 +8741,7 @@ final class CliLoginRequest extends Model
         "id" => "s",
         "location" => "?s",
         "object" => "s",
+        "sandbox_keys_requested" => "b",
         "user_agent" => "?s",
     ];
     public const REQUIRED = ["id", "object", "flow", "created_at", "approvable_until", "expires_at"];
@@ -7353,6 +8854,18 @@ final class CliLoginRequest extends Model
         return $this->set("object", $value);
     }
 
+    /** @return bool|null */
+    public function getSandboxKeysRequested(): ?bool
+    {
+        return $this->get("sandbox_keys_requested");
+    }
+
+    /** @param bool|null $value */
+    public function setSandboxKeysRequested(?bool $value): static
+    {
+        return $this->set("sandbox_keys_requested", $value);
+    }
+
     /** @return string|null */
     public function getUserAgent(): ?string
     {
@@ -7426,6 +8939,298 @@ final class CliLoginStarted extends Model
     }
 }
 
+final class CliOrganizationKey extends Model
+{
+    public const NAME = "CliOrganizationKey";
+    public const FIELDS = [
+        "created_at" => "s",
+        "environment" => "MCliOrganizationKeyEnvironment",
+        "expires_at" => "?s",
+        "id" => "s",
+        "last_used_at" => "?s",
+        "made_by" => "s",
+        "name" => "?s",
+        "object" => "s",
+        "organization" => "MCliOrganizationKeyOrganization",
+        "prefix" => "s",
+        "session" => "s",
+    ];
+    public const REQUIRED = ["object", "id", "name", "prefix", "organization", "environment", "made_by", "session", "created_at", "last_used_at", "expires_at"];
+
+    /** @return string|null */
+    public function getCreatedAt(): ?string
+    {
+        return $this->get("created_at");
+    }
+
+    /** @param string|null $value */
+    public function setCreatedAt(?string $value): static
+    {
+        return $this->set("created_at", $value);
+    }
+
+    /** @return CliOrganizationKeyEnvironment|null */
+    public function getEnvironment(): ?CliOrganizationKeyEnvironment
+    {
+        return $this->get("environment");
+    }
+
+    /** @param CliOrganizationKeyEnvironment|null $value */
+    public function setEnvironment(?CliOrganizationKeyEnvironment $value): static
+    {
+        return $this->set("environment", $value);
+    }
+
+    /** @return string|null */
+    public function getExpiresAt(): ?string
+    {
+        return $this->get("expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setExpiresAt(?string $value): static
+    {
+        return $this->set("expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getLastUsedAt(): ?string
+    {
+        return $this->get("last_used_at");
+    }
+
+    /** @param string|null $value */
+    public function setLastUsedAt(?string $value): static
+    {
+        return $this->set("last_used_at", $value);
+    }
+
+    /** @return string|null */
+    public function getMadeBy(): ?string
+    {
+        return $this->get("made_by");
+    }
+
+    /** @param string|null $value */
+    public function setMadeBy(?string $value): static
+    {
+        return $this->set("made_by", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return CliOrganizationKeyOrganization|null */
+    public function getOrganization(): ?CliOrganizationKeyOrganization
+    {
+        return $this->get("organization");
+    }
+
+    /** @param CliOrganizationKeyOrganization|null $value */
+    public function setOrganization(?CliOrganizationKeyOrganization $value): static
+    {
+        return $this->set("organization", $value);
+    }
+
+    /** @return string|null */
+    public function getPrefix(): ?string
+    {
+        return $this->get("prefix");
+    }
+
+    /** @param string|null $value */
+    public function setPrefix(?string $value): static
+    {
+        return $this->set("prefix", $value);
+    }
+
+    /** @return string|null */
+    public function getSession(): ?string
+    {
+        return $this->get("session");
+    }
+
+    /** @param string|null $value */
+    public function setSession(?string $value): static
+    {
+        return $this->set("session", $value);
+    }
+}
+
+final class CliOrganizationKeyEnvironment extends Model
+{
+    public const NAME = "CliOrganizationKeyEnvironment";
+    public const FIELDS = [
+        "id" => "s",
+        "name" => "?s",
+        "type" => "s",
+    ];
+    public const REQUIRED = ["id", "name", "type"];
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getType(): ?string
+    {
+        return $this->get("type");
+    }
+
+    /** @param string|null $value */
+    public function setType(?string $value): static
+    {
+        return $this->set("type", $value);
+    }
+}
+
+final class CliOrganizationKeyOrganization extends Model
+{
+    public const NAME = "CliOrganizationKeyOrganization";
+    public const FIELDS = [
+        "id" => "s",
+        "name" => "s",
+    ];
+    public const REQUIRED = ["id", "name"];
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+}
+
+final class CliOrganizationKeyList extends Model
+{
+    public const NAME = "CliOrganizationKeyList";
+    public const FIELDS = [
+        "data" => "LMCliOrganizationKey",
+        "has_more" => "b",
+        "next_cursor" => "?s",
+        "object" => "s",
+    ];
+    public const REQUIRED = ["object", "data", "has_more", "next_cursor"];
+
+    /** @return list<CliOrganizationKey>|null */
+    public function getData(): ?array
+    {
+        return $this->get("data");
+    }
+
+    /** @param list<CliOrganizationKey>|null $value */
+    public function setData(?array $value): static
+    {
+        return $this->set("data", $value);
+    }
+
+    /** @return bool|null */
+    public function getHasMore(): ?bool
+    {
+        return $this->get("has_more");
+    }
+
+    /** @param bool|null $value */
+    public function setHasMore(?bool $value): static
+    {
+        return $this->set("has_more", $value);
+    }
+
+    /** @return string|null */
+    public function getNextCursor(): ?string
+    {
+        return $this->get("next_cursor");
+    }
+
+    /** @param string|null $value */
+    public function setNextCursor(?string $value): static
+    {
+        return $this->set("next_cursor", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+}
+
 final class CliRevokeRequest extends Model
 {
     public const NAME = "CliRevokeRequest";
@@ -7444,6 +9249,126 @@ final class CliRevokeRequest extends Model
     public function setToken(?string $value): static
     {
         return $this->set("token", $value);
+    }
+}
+
+final class CliSandboxKey extends Model
+{
+    public const NAME = "CliSandboxKey";
+    public const FIELDS = [
+        "api_key" => "MApiKey",
+        "environment" => "s",
+        "object" => "s",
+        "publishable_key" => "s",
+        "secret" => "s",
+    ];
+    public const REQUIRED = ["object", "environment", "api_key", "secret", "publishable_key"];
+
+    /** @return ApiKey|null */
+    public function getApiKey(): ?ApiKey
+    {
+        return $this->get("api_key");
+    }
+
+    /** @param ApiKey|null $value */
+    public function setApiKey(?ApiKey $value): static
+    {
+        return $this->set("api_key", $value);
+    }
+
+    /** @return string|null */
+    public function getEnvironment(): ?string
+    {
+        return $this->get("environment");
+    }
+
+    /** @param string|null $value */
+    public function setEnvironment(?string $value): static
+    {
+        return $this->set("environment", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getPublishableKey(): ?string
+    {
+        return $this->get("publishable_key");
+    }
+
+    /** @param string|null $value */
+    public function setPublishableKey(?string $value): static
+    {
+        return $this->set("publishable_key", $value);
+    }
+
+    /** @return string|null */
+    public function getSecret(): ?string
+    {
+        return $this->get("secret");
+    }
+
+    /** @param string|null $value */
+    public function setSecret(?string $value): static
+    {
+        return $this->set("secret", $value);
+    }
+}
+
+final class CliSandboxKeyCreate extends Model
+{
+    public const NAME = "CliSandboxKeyCreate";
+    public const FIELDS = [
+        "environment" => "s",
+        "host" => "s",
+        "scopes" => "Ls",
+    ];
+    public const REQUIRED = [];
+
+    /** @return string|null */
+    public function getEnvironment(): ?string
+    {
+        return $this->get("environment");
+    }
+
+    /** @param string|null $value */
+    public function setEnvironment(?string $value): static
+    {
+        return $this->set("environment", $value);
+    }
+
+    /** @return string|null */
+    public function getHost(): ?string
+    {
+        return $this->get("host");
+    }
+
+    /** @param string|null $value */
+    public function setHost(?string $value): static
+    {
+        return $this->set("host", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getScopes(): ?array
+    {
+        return $this->get("scopes");
+    }
+
+    /** @param list<string>|null $value */
+    public function setScopes(?array $value): static
+    {
+        return $this->set("scopes", $value);
     }
 }
 
@@ -7786,6 +9711,7 @@ final class Connection extends Model
         "oidc_managed" => "MConnectionManagedOIDC",
         "organization_id" => "s",
         "other_active_connections" => "i",
+        "previous_certificates" => "LMCertificate",
         "routing_domains" => "Ls",
         "sp_entity_id" => "s",
         "sp_metadata_url" => "s",
@@ -8002,6 +9928,18 @@ final class Connection extends Model
     public function setOtherActiveConnections(?int $value): static
     {
         return $this->set("other_active_connections", $value);
+    }
+
+    /** @return list<Certificate>|null */
+    public function getPreviousCertificates(): ?array
+    {
+        return $this->get("previous_certificates");
+    }
+
+    /** @param list<Certificate>|null $value */
+    public function setPreviousCertificates(?array $value): static
+    {
+        return $this->set("previous_certificates", $value);
     }
 
     /** @return list<string>|null */
@@ -8512,6 +10450,105 @@ final class ConnectionCreateSamlManual extends Model
     public function setSsoUrl(?string $value): static
     {
         return $this->set("sso_url", $value);
+    }
+}
+
+final class ConnectionErrorRateHighEventData extends Model
+{
+    public const NAME = "ConnectionErrorRateHighEventData";
+    public const FIELDS = [
+        "id" => "s",
+        "object" => "s",
+        "organization_id" => "s",
+        "success_rate" => "i",
+        "type" => "s",
+        "window_end" => "s",
+        "window_start" => "s",
+    ];
+    public const REQUIRED = ["id", "object", "organization_id", "type", "success_rate", "window_start", "window_end"];
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getOrganizationId(): ?string
+    {
+        return $this->get("organization_id");
+    }
+
+    /** @param string|null $value */
+    public function setOrganizationId(?string $value): static
+    {
+        return $this->set("organization_id", $value);
+    }
+
+    /** @return int|null */
+    public function getSuccessRate(): ?int
+    {
+        return $this->get("success_rate");
+    }
+
+    /** @param int|null $value */
+    public function setSuccessRate(?int $value): static
+    {
+        return $this->set("success_rate", $value);
+    }
+
+    /** @return string|null */
+    public function getType(): ?string
+    {
+        return $this->get("type");
+    }
+
+    /** @param string|null $value */
+    public function setType(?string $value): static
+    {
+        return $this->set("type", $value);
+    }
+
+    /** @return string|null */
+    public function getWindowEnd(): ?string
+    {
+        return $this->get("window_end");
+    }
+
+    /** @param string|null $value */
+    public function setWindowEnd(?string $value): static
+    {
+        return $this->set("window_end", $value);
+    }
+
+    /** @return string|null */
+    public function getWindowStart(): ?string
+    {
+        return $this->get("window_start");
+    }
+
+    /** @param string|null $value */
+    public function setWindowStart(?string $value): static
+    {
+        return $this->set("window_start", $value);
     }
 }
 
@@ -9661,6 +11698,7 @@ final class CustomDomain extends Model
     public const FIELDS = [
         "created_at" => "s",
         "dns_records" => "LMDnsRecord",
+        "dns_status" => "MCustomDomainDnsStatus",
         "hostname" => "s",
         "id" => "s",
         "object" => "s",
@@ -9691,6 +11729,18 @@ final class CustomDomain extends Model
     public function setDnsRecords(?array $value): static
     {
         return $this->set("dns_records", $value);
+    }
+
+    /** @return CustomDomainDnsStatus|null */
+    public function getDnsStatus(): ?CustomDomainDnsStatus
+    {
+        return $this->get("dns_status");
+    }
+
+    /** @param CustomDomainDnsStatus|null $value */
+    public function setDnsStatus(?CustomDomainDnsStatus $value): static
+    {
+        return $this->set("dns_status", $value);
     }
 
     /** @return string|null */
@@ -9751,6 +11801,97 @@ final class CustomDomain extends Model
     public function setType(?string $value): static
     {
         return $this->set("type", $value);
+    }
+}
+
+final class CustomDomainDnsStatus extends Model
+{
+    public const NAME = "CustomDomainDnsStatus";
+    public const FIELDS = [
+        "checked_at" => "j",
+        "failing_since" => "j",
+        "failure" => "s",
+        "missing_records" => "LMSenderDnsMissingRecord",
+        "state" => "s",
+        "usable_until" => "j",
+        "verified_at" => "j",
+    ];
+    public const REQUIRED = ["state"];
+
+    public function getCheckedAt(): mixed
+    {
+        return $this->get("checked_at");
+    }
+
+    public function setCheckedAt(mixed $value): static
+    {
+        return $this->set("checked_at", $value);
+    }
+
+    public function getFailingSince(): mixed
+    {
+        return $this->get("failing_since");
+    }
+
+    public function setFailingSince(mixed $value): static
+    {
+        return $this->set("failing_since", $value);
+    }
+
+    /** @return string|null */
+    public function getFailure(): ?string
+    {
+        return $this->get("failure");
+    }
+
+    /** @param string|null $value */
+    public function setFailure(?string $value): static
+    {
+        return $this->set("failure", $value);
+    }
+
+    /** @return list<SenderDnsMissingRecord>|null */
+    public function getMissingRecords(): ?array
+    {
+        return $this->get("missing_records");
+    }
+
+    /** @param list<SenderDnsMissingRecord>|null $value */
+    public function setMissingRecords(?array $value): static
+    {
+        return $this->set("missing_records", $value);
+    }
+
+    /** @return string|null */
+    public function getState(): ?string
+    {
+        return $this->get("state");
+    }
+
+    /** @param string|null $value */
+    public function setState(?string $value): static
+    {
+        return $this->set("state", $value);
+    }
+
+    public function getUsableUntil(): mixed
+    {
+        return $this->get("usable_until");
+    }
+
+    public function setUsableUntil(mixed $value): static
+    {
+        return $this->set("usable_until", $value);
+    }
+
+    public function getVerifiedAt(): mixed
+    {
+        return $this->get("verified_at");
+    }
+
+    public function setVerifiedAt(mixed $value): static
+    {
+        return $this->set("verified_at", $value);
     }
 }
 
@@ -10942,6 +13083,8 @@ final class DashboardPersonalDataExport extends Model
         "memberships" => "LMDashboardPersonalDataExportMembershipsItem",
         "object" => "s",
         "sessions" => "LMDashboardSession",
+        "support_conversations" => "LMSupportConversationExport",
+        "support_truncated" => "b",
     ];
     public const REQUIRED = ["object", "generated_at", "member", "memberships", "credentials", "sessions", "audit_entries", "audit_truncated"];
 
@@ -11039,6 +13182,30 @@ final class DashboardPersonalDataExport extends Model
     public function setSessions(?array $value): static
     {
         return $this->set("sessions", $value);
+    }
+
+    /** @return list<SupportConversationExport>|null */
+    public function getSupportConversations(): ?array
+    {
+        return $this->get("support_conversations");
+    }
+
+    /** @param list<SupportConversationExport>|null $value */
+    public function setSupportConversations(?array $value): static
+    {
+        return $this->set("support_conversations", $value);
+    }
+
+    /** @return bool|null */
+    public function getSupportTruncated(): ?bool
+    {
+        return $this->get("support_truncated");
+    }
+
+    /** @param bool|null $value */
+    public function setSupportTruncated(?bool $value): static
+    {
+        return $this->set("support_truncated", $value);
     }
 }
 
@@ -12282,6 +14449,7 @@ final class Directory extends Model
         "name" => "s",
         "object" => "s",
         "organization_id" => "s",
+        "people_sent" => "s",
         "provider" => "s",
         "recent_auth_failures" => "MDirectoryAuthFailures",
         "scim_base_url" => "s",
@@ -12410,6 +14578,18 @@ final class Directory extends Model
     }
 
     /** @return string|null */
+    public function getPeopleSent(): ?string
+    {
+        return $this->get("people_sent");
+    }
+
+    /** @param string|null $value */
+    public function setPeopleSent(?string $value): static
+    {
+        return $this->set("people_sent", $value);
+    }
+
+    /** @return string|null */
     public function getProvider(): ?string
     {
         return $this->get("provider");
@@ -12455,6 +14635,230 @@ final class Directory extends Model
     public function setState(?string $value): static
     {
         return $this->set("state", $value);
+    }
+}
+
+final class DirectoryAffected extends Model
+{
+    public const NAME = "DirectoryAffected";
+    public const FIELDS = [
+        "affected_total" => "i",
+        "directory_id" => "s",
+        "file_id" => "s",
+        "object" => "s",
+        "people" => "LMDirectoryAffectedPerson",
+        "users_deactivated" => "i",
+        "users_removed" => "i",
+        "users_skipped" => "i",
+        "users_total" => "i",
+    ];
+    public const REQUIRED = ["object", "directory_id", "users_removed", "users_deactivated", "users_total", "users_skipped", "affected_total", "people"];
+
+    /** @return int|null */
+    public function getAffectedTotal(): ?int
+    {
+        return $this->get("affected_total");
+    }
+
+    /** @param int|null $value */
+    public function setAffectedTotal(?int $value): static
+    {
+        return $this->set("affected_total", $value);
+    }
+
+    /** @return string|null */
+    public function getDirectoryId(): ?string
+    {
+        return $this->get("directory_id");
+    }
+
+    /** @param string|null $value */
+    public function setDirectoryId(?string $value): static
+    {
+        return $this->set("directory_id", $value);
+    }
+
+    /** @return string|null */
+    public function getFileId(): ?string
+    {
+        return $this->get("file_id");
+    }
+
+    /** @param string|null $value */
+    public function setFileId(?string $value): static
+    {
+        return $this->set("file_id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return list<DirectoryAffectedPerson>|null */
+    public function getPeople(): ?array
+    {
+        return $this->get("people");
+    }
+
+    /** @param list<DirectoryAffectedPerson>|null $value */
+    public function setPeople(?array $value): static
+    {
+        return $this->set("people", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersDeactivated(): ?int
+    {
+        return $this->get("users_deactivated");
+    }
+
+    /** @param int|null $value */
+    public function setUsersDeactivated(?int $value): static
+    {
+        return $this->set("users_deactivated", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersRemoved(): ?int
+    {
+        return $this->get("users_removed");
+    }
+
+    /** @param int|null $value */
+    public function setUsersRemoved(?int $value): static
+    {
+        return $this->set("users_removed", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersSkipped(): ?int
+    {
+        return $this->get("users_skipped");
+    }
+
+    /** @param int|null $value */
+    public function setUsersSkipped(?int $value): static
+    {
+        return $this->set("users_skipped", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersTotal(): ?int
+    {
+        return $this->get("users_total");
+    }
+
+    /** @param int|null $value */
+    public function setUsersTotal(?int $value): static
+    {
+        return $this->set("users_total", $value);
+    }
+}
+
+final class DirectoryAffectedPerson extends Model
+{
+    public const NAME = "DirectoryAffectedPerson";
+    public const FIELDS = [
+        "active" => "b",
+        "change" => "s",
+        "email" => "s",
+        "external_id" => "s",
+        "id" => "s",
+        "name" => "s",
+        "user_name" => "s",
+    ];
+    public const REQUIRED = ["id", "user_name", "change", "active"];
+
+    /** @return bool|null */
+    public function getActive(): ?bool
+    {
+        return $this->get("active");
+    }
+
+    /** @param bool|null $value */
+    public function setActive(?bool $value): static
+    {
+        return $this->set("active", $value);
+    }
+
+    /** @return string|null */
+    public function getChange(): ?string
+    {
+        return $this->get("change");
+    }
+
+    /** @param string|null $value */
+    public function setChange(?string $value): static
+    {
+        return $this->set("change", $value);
+    }
+
+    /** @return string|null */
+    public function getEmail(): ?string
+    {
+        return $this->get("email");
+    }
+
+    /** @param string|null $value */
+    public function setEmail(?string $value): static
+    {
+        return $this->set("email", $value);
+    }
+
+    /** @return string|null */
+    public function getExternalId(): ?string
+    {
+        return $this->get("external_id");
+    }
+
+    /** @param string|null $value */
+    public function setExternalId(?string $value): static
+    {
+        return $this->set("external_id", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getUserName(): ?string
+    {
+        return $this->get("user_name");
+    }
+
+    /** @param string|null $value */
+    public function setUserName(?string $value): static
+    {
+        return $this->set("user_name", $value);
     }
 }
 
@@ -12604,6 +15008,298 @@ final class DirectoryAuthFailuresEventData extends Model
     }
 }
 
+final class DirectoryCSVMapping extends Model
+{
+    public const NAME = "DirectoryCSVMapping";
+    public const FIELDS = [
+        "directory_id" => "s",
+        "mapping" => "MCSVMapping",
+        "object" => "s",
+        "updated_at" => "s",
+    ];
+    public const REQUIRED = ["object", "directory_id"];
+
+    /** @return string|null */
+    public function getDirectoryId(): ?string
+    {
+        return $this->get("directory_id");
+    }
+
+    /** @param string|null $value */
+    public function setDirectoryId(?string $value): static
+    {
+        return $this->set("directory_id", $value);
+    }
+
+    /** @return CSVMapping|null */
+    public function getMapping(): ?CSVMapping
+    {
+        return $this->get("mapping");
+    }
+
+    /** @param CSVMapping|null $value */
+    public function setMapping(?CSVMapping $value): static
+    {
+        return $this->set("mapping", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getUpdatedAt(): ?string
+    {
+        return $this->get("updated_at");
+    }
+
+    /** @param string|null $value */
+    public function setUpdatedAt(?string $value): static
+    {
+        return $this->set("updated_at", $value);
+    }
+}
+
+final class DirectoryCSVMappingInput extends Model
+{
+    public const NAME = "DirectoryCSVMappingInput";
+    public const FIELDS = [
+        "mapping" => "MCSVMapping",
+    ];
+    public const REQUIRED = ["mapping"];
+
+    /** @return CSVMapping|null */
+    public function getMapping(): ?CSVMapping
+    {
+        return $this->get("mapping");
+    }
+
+    /** @param CSVMapping|null $value */
+    public function setMapping(?CSVMapping $value): static
+    {
+        return $this->set("mapping", $value);
+    }
+}
+
+final class DirectoryCSVMappingPreview extends Model
+{
+    public const NAME = "DirectoryCSVMappingPreview";
+    public const FIELDS = [
+        "affected" => "MDirectoryAffected",
+        "changes" => "Di",
+        "columns" => "Ls",
+        "directory_id" => "s",
+        "object" => "s",
+        "problems" => "LMCSVFileProblem",
+        "removal" => "MDirectoryRemoval",
+        "sample" => "LMCSVPerson",
+        "skipped" => "LMDirectorySyncSkipped",
+        "statuses" => "LMCSVStatusValue",
+        "suggestion" => "MCSVMapping",
+        "users" => "i",
+        "users_skipped" => "i",
+    ];
+    public const REQUIRED = ["object", "directory_id", "columns", "suggestion", "statuses", "problems"];
+
+    /** @return DirectoryAffected|null */
+    public function getAffected(): ?DirectoryAffected
+    {
+        return $this->get("affected");
+    }
+
+    /** @param DirectoryAffected|null $value */
+    public function setAffected(?DirectoryAffected $value): static
+    {
+        return $this->set("affected", $value);
+    }
+
+    /** @return array<string, int>|null */
+    public function getChanges(): ?array
+    {
+        return $this->get("changes");
+    }
+
+    /** @param array<string, int>|null $value */
+    public function setChanges(?array $value): static
+    {
+        return $this->set("changes", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getColumns(): ?array
+    {
+        return $this->get("columns");
+    }
+
+    /** @param list<string>|null $value */
+    public function setColumns(?array $value): static
+    {
+        return $this->set("columns", $value);
+    }
+
+    /** @return string|null */
+    public function getDirectoryId(): ?string
+    {
+        return $this->get("directory_id");
+    }
+
+    /** @param string|null $value */
+    public function setDirectoryId(?string $value): static
+    {
+        return $this->set("directory_id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return list<CSVFileProblem>|null */
+    public function getProblems(): ?array
+    {
+        return $this->get("problems");
+    }
+
+    /** @param list<CSVFileProblem>|null $value */
+    public function setProblems(?array $value): static
+    {
+        return $this->set("problems", $value);
+    }
+
+    /** @return DirectoryRemoval|null */
+    public function getRemoval(): ?DirectoryRemoval
+    {
+        return $this->get("removal");
+    }
+
+    /** @param DirectoryRemoval|null $value */
+    public function setRemoval(?DirectoryRemoval $value): static
+    {
+        return $this->set("removal", $value);
+    }
+
+    /** @return list<CSVPerson>|null */
+    public function getSample(): ?array
+    {
+        return $this->get("sample");
+    }
+
+    /** @param list<CSVPerson>|null $value */
+    public function setSample(?array $value): static
+    {
+        return $this->set("sample", $value);
+    }
+
+    /** @return list<DirectorySyncSkipped>|null */
+    public function getSkipped(): ?array
+    {
+        return $this->get("skipped");
+    }
+
+    /** @param list<DirectorySyncSkipped>|null $value */
+    public function setSkipped(?array $value): static
+    {
+        return $this->set("skipped", $value);
+    }
+
+    /** @return list<CSVStatusValue>|null */
+    public function getStatuses(): ?array
+    {
+        return $this->get("statuses");
+    }
+
+    /** @param list<CSVStatusValue>|null $value */
+    public function setStatuses(?array $value): static
+    {
+        return $this->set("statuses", $value);
+    }
+
+    /** @return CSVMapping|null */
+    public function getSuggestion(): ?CSVMapping
+    {
+        return $this->get("suggestion");
+    }
+
+    /** @param CSVMapping|null $value */
+    public function setSuggestion(?CSVMapping $value): static
+    {
+        return $this->set("suggestion", $value);
+    }
+
+    /** @return int|null */
+    public function getUsers(): ?int
+    {
+        return $this->get("users");
+    }
+
+    /** @param int|null $value */
+    public function setUsers(?int $value): static
+    {
+        return $this->set("users", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersSkipped(): ?int
+    {
+        return $this->get("users_skipped");
+    }
+
+    /** @param int|null $value */
+    public function setUsersSkipped(?int $value): static
+    {
+        return $this->set("users_skipped", $value);
+    }
+}
+
+final class DirectoryCSVMappingPreviewInput extends Model
+{
+    public const NAME = "DirectoryCSVMappingPreviewInput";
+    public const FIELDS = [
+        "csv" => "s",
+        "mapping" => "MCSVMapping",
+    ];
+    public const REQUIRED = [];
+
+    /** @return string|null */
+    public function getCsv(): ?string
+    {
+        return $this->get("csv");
+    }
+
+    /** @param string|null $value */
+    public function setCsv(?string $value): static
+    {
+        return $this->set("csv", $value);
+    }
+
+    /** @return CSVMapping|null */
+    public function getMapping(): ?CSVMapping
+    {
+        return $this->get("mapping");
+    }
+
+    /** @param CSVMapping|null $value */
+    public function setMapping(?CSVMapping $value): static
+    {
+        return $this->set("mapping", $value);
+    }
+}
+
 final class DirectoryCreate extends Model
 {
     public const NAME = "DirectoryCreate";
@@ -12708,6 +15404,441 @@ final class DirectoryCredentials extends Model
     public function setToken(?string $value): static
     {
         return $this->set("token", $value);
+    }
+}
+
+final class DirectoryFile extends Model
+{
+    public const NAME = "DirectoryFile";
+    public const FIELDS = [
+        "directory_id" => "s",
+        "expires_at" => "s",
+        "finished_at" => "s",
+        "id" => "s",
+        "last_applied_at" => "s",
+        "last_error" => "s",
+        "last_refusal" => "MDirectoryFileRefusal",
+        "object" => "s",
+        "received_at" => "s",
+        "received_through" => "s",
+        "result" => "Di",
+        "size_bytes" => "i",
+        "skipped" => "LMDirectorySyncSkipped",
+        "state" => "s",
+        "users_deactivated" => "i",
+        "users_removed" => "i",
+        "users_skipped" => "i",
+        "users_total" => "i",
+    ];
+    public const REQUIRED = ["object", "directory_id", "state"];
+
+    /** @return string|null */
+    public function getDirectoryId(): ?string
+    {
+        return $this->get("directory_id");
+    }
+
+    /** @param string|null $value */
+    public function setDirectoryId(?string $value): static
+    {
+        return $this->set("directory_id", $value);
+    }
+
+    /** @return string|null */
+    public function getExpiresAt(): ?string
+    {
+        return $this->get("expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setExpiresAt(?string $value): static
+    {
+        return $this->set("expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getFinishedAt(): ?string
+    {
+        return $this->get("finished_at");
+    }
+
+    /** @param string|null $value */
+    public function setFinishedAt(?string $value): static
+    {
+        return $this->set("finished_at", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getLastAppliedAt(): ?string
+    {
+        return $this->get("last_applied_at");
+    }
+
+    /** @param string|null $value */
+    public function setLastAppliedAt(?string $value): static
+    {
+        return $this->set("last_applied_at", $value);
+    }
+
+    /** @return string|null */
+    public function getLastError(): ?string
+    {
+        return $this->get("last_error");
+    }
+
+    /** @param string|null $value */
+    public function setLastError(?string $value): static
+    {
+        return $this->set("last_error", $value);
+    }
+
+    /** @return DirectoryFileRefusal|null */
+    public function getLastRefusal(): ?DirectoryFileRefusal
+    {
+        return $this->get("last_refusal");
+    }
+
+    /** @param DirectoryFileRefusal|null $value */
+    public function setLastRefusal(?DirectoryFileRefusal $value): static
+    {
+        return $this->set("last_refusal", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getReceivedAt(): ?string
+    {
+        return $this->get("received_at");
+    }
+
+    /** @param string|null $value */
+    public function setReceivedAt(?string $value): static
+    {
+        return $this->set("received_at", $value);
+    }
+
+    /** @return string|null */
+    public function getReceivedThrough(): ?string
+    {
+        return $this->get("received_through");
+    }
+
+    /** @param string|null $value */
+    public function setReceivedThrough(?string $value): static
+    {
+        return $this->set("received_through", $value);
+    }
+
+    /** @return array<string, int>|null */
+    public function getResult(): ?array
+    {
+        return $this->get("result");
+    }
+
+    /** @param array<string, int>|null $value */
+    public function setResult(?array $value): static
+    {
+        return $this->set("result", $value);
+    }
+
+    /** @return int|null */
+    public function getSizeBytes(): ?int
+    {
+        return $this->get("size_bytes");
+    }
+
+    /** @param int|null $value */
+    public function setSizeBytes(?int $value): static
+    {
+        return $this->set("size_bytes", $value);
+    }
+
+    /** @return list<DirectorySyncSkipped>|null */
+    public function getSkipped(): ?array
+    {
+        return $this->get("skipped");
+    }
+
+    /** @param list<DirectorySyncSkipped>|null $value */
+    public function setSkipped(?array $value): static
+    {
+        return $this->set("skipped", $value);
+    }
+
+    /** @return string|null */
+    public function getState(): ?string
+    {
+        return $this->get("state");
+    }
+
+    /** @param string|null $value */
+    public function setState(?string $value): static
+    {
+        return $this->set("state", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersDeactivated(): ?int
+    {
+        return $this->get("users_deactivated");
+    }
+
+    /** @param int|null $value */
+    public function setUsersDeactivated(?int $value): static
+    {
+        return $this->set("users_deactivated", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersRemoved(): ?int
+    {
+        return $this->get("users_removed");
+    }
+
+    /** @param int|null $value */
+    public function setUsersRemoved(?int $value): static
+    {
+        return $this->set("users_removed", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersSkipped(): ?int
+    {
+        return $this->get("users_skipped");
+    }
+
+    /** @param int|null $value */
+    public function setUsersSkipped(?int $value): static
+    {
+        return $this->set("users_skipped", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersTotal(): ?int
+    {
+        return $this->get("users_total");
+    }
+
+    /** @param int|null $value */
+    public function setUsersTotal(?int $value): static
+    {
+        return $this->set("users_total", $value);
+    }
+}
+
+final class DirectoryFileDecision extends Model
+{
+    public const NAME = "DirectoryFileDecision";
+    public const FIELDS = [
+        "confirm_removals" => "i",
+        "file_id" => "s",
+    ];
+    public const REQUIRED = ["file_id"];
+
+    /** @return int|null */
+    public function getConfirmRemovals(): ?int
+    {
+        return $this->get("confirm_removals");
+    }
+
+    /** @param int|null $value */
+    public function setConfirmRemovals(?int $value): static
+    {
+        return $this->set("confirm_removals", $value);
+    }
+
+    /** @return string|null */
+    public function getFileId(): ?string
+    {
+        return $this->get("file_id");
+    }
+
+    /** @param string|null $value */
+    public function setFileId(?string $value): static
+    {
+        return $this->set("file_id", $value);
+    }
+}
+
+final class DirectoryFileEventData extends Model
+{
+    public const NAME = "DirectoryFileEventData";
+    public const FIELDS = [
+        "expires_at" => "s",
+        "id" => "s",
+        "object" => "s",
+        "users_deactivated" => "i",
+        "users_removed" => "i",
+        "users_skipped" => "i",
+        "users_total" => "i",
+    ];
+    public const REQUIRED = ["id", "object", "users_removed", "users_deactivated", "users_total", "expires_at"];
+
+    /** @return string|null */
+    public function getExpiresAt(): ?string
+    {
+        return $this->get("expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setExpiresAt(?string $value): static
+    {
+        return $this->set("expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersDeactivated(): ?int
+    {
+        return $this->get("users_deactivated");
+    }
+
+    /** @param int|null $value */
+    public function setUsersDeactivated(?int $value): static
+    {
+        return $this->set("users_deactivated", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersRemoved(): ?int
+    {
+        return $this->get("users_removed");
+    }
+
+    /** @param int|null $value */
+    public function setUsersRemoved(?int $value): static
+    {
+        return $this->set("users_removed", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersSkipped(): ?int
+    {
+        return $this->get("users_skipped");
+    }
+
+    /** @param int|null $value */
+    public function setUsersSkipped(?int $value): static
+    {
+        return $this->set("users_skipped", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersTotal(): ?int
+    {
+        return $this->get("users_total");
+    }
+
+    /** @param int|null $value */
+    public function setUsersTotal(?int $value): static
+    {
+        return $this->set("users_total", $value);
+    }
+}
+
+final class DirectoryFileRefusal extends Model
+{
+    public const NAME = "DirectoryFileRefusal";
+    public const FIELDS = [
+        "at" => "s",
+        "code" => "s",
+        "message" => "s",
+        "received_through" => "s",
+    ];
+    public const REQUIRED = ["code", "message", "received_through", "at"];
+
+    /** @return string|null */
+    public function getAt(): ?string
+    {
+        return $this->get("at");
+    }
+
+    /** @param string|null $value */
+    public function setAt(?string $value): static
+    {
+        return $this->set("at", $value);
+    }
+
+    /** @return string|null */
+    public function getCode(): ?string
+    {
+        return $this->get("code");
+    }
+
+    /** @param string|null $value */
+    public function setCode(?string $value): static
+    {
+        return $this->set("code", $value);
+    }
+
+    /** @return string|null */
+    public function getMessage(): ?string
+    {
+        return $this->get("message");
+    }
+
+    /** @param string|null $value */
+    public function setMessage(?string $value): static
+    {
+        return $this->set("message", $value);
+    }
+
+    /** @return string|null */
+    public function getReceivedThrough(): ?string
+    {
+        return $this->get("received_through");
+    }
+
+    /** @param string|null $value */
+    public function setReceivedThrough(?string $value): static
+    {
+        return $this->set("received_through", $value);
     }
 }
 
@@ -12943,19 +16074,374 @@ final class DirectoryList extends Model
     }
 }
 
+final class DirectoryRemoval extends Model
+{
+    public const NAME = "DirectoryRemoval";
+    public const FIELDS = [
+        "users_deactivated" => "i",
+        "users_removed" => "i",
+        "users_total" => "i",
+    ];
+    public const REQUIRED = ["users_removed", "users_deactivated", "users_total"];
+
+    /** @return int|null */
+    public function getUsersDeactivated(): ?int
+    {
+        return $this->get("users_deactivated");
+    }
+
+    /** @param int|null $value */
+    public function setUsersDeactivated(?int $value): static
+    {
+        return $this->set("users_deactivated", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersRemoved(): ?int
+    {
+        return $this->get("users_removed");
+    }
+
+    /** @param int|null $value */
+    public function setUsersRemoved(?int $value): static
+    {
+        return $this->set("users_removed", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersTotal(): ?int
+    {
+        return $this->get("users_total");
+    }
+
+    /** @param int|null $value */
+    public function setUsersTotal(?int $value): static
+    {
+        return $this->set("users_total", $value);
+    }
+}
+
+final class DirectorySFTP extends Model
+{
+    public const NAME = "DirectorySFTP";
+    public const FIELDS = [
+        "available" => "b",
+        "directory_id" => "s",
+        "host" => "s",
+        "host_keys" => "LMDirectorySFTPHostKey",
+        "keys" => "LMDirectorySFTPKey",
+        "object" => "s",
+        "path" => "s",
+        "port" => "i",
+        "username" => "s",
+    ];
+    public const REQUIRED = ["object", "directory_id", "available", "keys"];
+
+    /** @return bool|null */
+    public function getAvailable(): ?bool
+    {
+        return $this->get("available");
+    }
+
+    /** @param bool|null $value */
+    public function setAvailable(?bool $value): static
+    {
+        return $this->set("available", $value);
+    }
+
+    /** @return string|null */
+    public function getDirectoryId(): ?string
+    {
+        return $this->get("directory_id");
+    }
+
+    /** @param string|null $value */
+    public function setDirectoryId(?string $value): static
+    {
+        return $this->set("directory_id", $value);
+    }
+
+    /** @return string|null */
+    public function getHost(): ?string
+    {
+        return $this->get("host");
+    }
+
+    /** @param string|null $value */
+    public function setHost(?string $value): static
+    {
+        return $this->set("host", $value);
+    }
+
+    /** @return list<DirectorySFTPHostKey>|null */
+    public function getHostKeys(): ?array
+    {
+        return $this->get("host_keys");
+    }
+
+    /** @param list<DirectorySFTPHostKey>|null $value */
+    public function setHostKeys(?array $value): static
+    {
+        return $this->set("host_keys", $value);
+    }
+
+    /** @return list<DirectorySFTPKey>|null */
+    public function getKeys(): ?array
+    {
+        return $this->get("keys");
+    }
+
+    /** @param list<DirectorySFTPKey>|null $value */
+    public function setKeys(?array $value): static
+    {
+        return $this->set("keys", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getPath(): ?string
+    {
+        return $this->get("path");
+    }
+
+    /** @param string|null $value */
+    public function setPath(?string $value): static
+    {
+        return $this->set("path", $value);
+    }
+
+    /** @return int|null */
+    public function getPort(): ?int
+    {
+        return $this->get("port");
+    }
+
+    /** @param int|null $value */
+    public function setPort(?int $value): static
+    {
+        return $this->set("port", $value);
+    }
+
+    /** @return string|null */
+    public function getUsername(): ?string
+    {
+        return $this->get("username");
+    }
+
+    /** @param string|null $value */
+    public function setUsername(?string $value): static
+    {
+        return $this->set("username", $value);
+    }
+}
+
+final class DirectorySFTPHostKey extends Model
+{
+    public const NAME = "DirectorySFTPHostKey";
+    public const FIELDS = [
+        "algorithm" => "s",
+        "fingerprint" => "s",
+        "public_key" => "s",
+        "status" => "s",
+    ];
+    public const REQUIRED = ["algorithm", "public_key", "fingerprint", "status"];
+
+    /** @return string|null */
+    public function getAlgorithm(): ?string
+    {
+        return $this->get("algorithm");
+    }
+
+    /** @param string|null $value */
+    public function setAlgorithm(?string $value): static
+    {
+        return $this->set("algorithm", $value);
+    }
+
+    /** @return string|null */
+    public function getFingerprint(): ?string
+    {
+        return $this->get("fingerprint");
+    }
+
+    /** @param string|null $value */
+    public function setFingerprint(?string $value): static
+    {
+        return $this->set("fingerprint", $value);
+    }
+
+    /** @return string|null */
+    public function getPublicKey(): ?string
+    {
+        return $this->get("public_key");
+    }
+
+    /** @param string|null $value */
+    public function setPublicKey(?string $value): static
+    {
+        return $this->set("public_key", $value);
+    }
+
+    /** @return string|null */
+    public function getStatus(): ?string
+    {
+        return $this->get("status");
+    }
+
+    /** @param string|null $value */
+    public function setStatus(?string $value): static
+    {
+        return $this->set("status", $value);
+    }
+}
+
+final class DirectorySFTPKey extends Model
+{
+    public const NAME = "DirectorySFTPKey";
+    public const FIELDS = [
+        "algorithm" => "s",
+        "created_at" => "s",
+        "fingerprint" => "s",
+        "id" => "s",
+        "last_used_at" => "s",
+        "name" => "s",
+    ];
+    public const REQUIRED = ["id", "algorithm", "fingerprint", "created_at"];
+
+    /** @return string|null */
+    public function getAlgorithm(): ?string
+    {
+        return $this->get("algorithm");
+    }
+
+    /** @param string|null $value */
+    public function setAlgorithm(?string $value): static
+    {
+        return $this->set("algorithm", $value);
+    }
+
+    /** @return string|null */
+    public function getCreatedAt(): ?string
+    {
+        return $this->get("created_at");
+    }
+
+    /** @param string|null $value */
+    public function setCreatedAt(?string $value): static
+    {
+        return $this->set("created_at", $value);
+    }
+
+    /** @return string|null */
+    public function getFingerprint(): ?string
+    {
+        return $this->get("fingerprint");
+    }
+
+    /** @param string|null $value */
+    public function setFingerprint(?string $value): static
+    {
+        return $this->set("fingerprint", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getLastUsedAt(): ?string
+    {
+        return $this->get("last_used_at");
+    }
+
+    /** @param string|null $value */
+    public function setLastUsedAt(?string $value): static
+    {
+        return $this->set("last_used_at", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+}
+
+final class DirectorySFTPKeyCreate extends Model
+{
+    public const NAME = "DirectorySFTPKeyCreate";
+    public const FIELDS = [
+        "name" => "s",
+        "public_key" => "s",
+    ];
+    public const REQUIRED = ["public_key"];
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getPublicKey(): ?string
+    {
+        return $this->get("public_key");
+    }
+
+    /** @param string|null $value */
+    public function setPublicKey(?string $value): static
+    {
+        return $this->set("public_key", $value);
+    }
+}
+
 final class DirectorySource extends Model
 {
     public const NAME = "DirectorySource";
     public const FIELDS = [
         "directory_id" => "s",
+        "failing_since" => "s",
         "failures" => "i",
         "kind" => "s",
         "last_error" => "s",
+        "last_error_problems" => "LMCSVFileProblem",
         "last_result" => "Di",
         "last_skipped" => "LMDirectorySyncSkipped",
         "last_synced_at" => "s",
         "next_sync_at" => "s",
         "object" => "s",
+        "pending_removal" => "MDirectorySourcePendingRemoval",
         "sync_interval_minutes" => "i",
     ];
     public const REQUIRED = ["object", "directory_id", "kind", "next_sync_at", "failures"];
@@ -12970,6 +16456,18 @@ final class DirectorySource extends Model
     public function setDirectoryId(?string $value): static
     {
         return $this->set("directory_id", $value);
+    }
+
+    /** @return string|null */
+    public function getFailingSince(): ?string
+    {
+        return $this->get("failing_since");
+    }
+
+    /** @param string|null $value */
+    public function setFailingSince(?string $value): static
+    {
+        return $this->set("failing_since", $value);
     }
 
     /** @return int|null */
@@ -13006,6 +16504,18 @@ final class DirectorySource extends Model
     public function setLastError(?string $value): static
     {
         return $this->set("last_error", $value);
+    }
+
+    /** @return list<CSVFileProblem>|null */
+    public function getLastErrorProblems(): ?array
+    {
+        return $this->get("last_error_problems");
+    }
+
+    /** @param list<CSVFileProblem>|null $value */
+    public function setLastErrorProblems(?array $value): static
+    {
+        return $this->set("last_error_problems", $value);
     }
 
     /** @return array<string, int>|null */
@@ -13066,6 +16576,18 @@ final class DirectorySource extends Model
     public function setObjectValue(?string $value): static
     {
         return $this->set("object", $value);
+    }
+
+    /** @return DirectorySourcePendingRemoval|null */
+    public function getPendingRemoval(): ?DirectorySourcePendingRemoval
+    {
+        return $this->get("pending_removal");
+    }
+
+    /** @param DirectorySourcePendingRemoval|null $value */
+    public function setPendingRemoval(?DirectorySourcePendingRemoval $value): static
+    {
+        return $this->set("pending_removal", $value);
     }
 
     /** @return int|null */
@@ -13172,6 +16694,118 @@ final class DirectorySourceEventData extends Model
     public function setProvider(?string $value): static
     {
         return $this->set("provider", $value);
+    }
+}
+
+final class DirectorySourceFailingEventData extends Model
+{
+    public const NAME = "DirectorySourceFailingEventData";
+    public const FIELDS = [
+        "error" => "s",
+        "failing_since" => "s",
+        "id" => "s",
+        "object" => "s",
+        "provider" => "s",
+        "users_deactivated" => "i",
+        "users_removed" => "i",
+        "users_total" => "i",
+    ];
+    public const REQUIRED = ["id", "object", "provider", "error", "failing_since"];
+
+    /** @return string|null */
+    public function getError(): ?string
+    {
+        return $this->get("error");
+    }
+
+    /** @param string|null $value */
+    public function setError(?string $value): static
+    {
+        return $this->set("error", $value);
+    }
+
+    /** @return string|null */
+    public function getFailingSince(): ?string
+    {
+        return $this->get("failing_since");
+    }
+
+    /** @param string|null $value */
+    public function setFailingSince(?string $value): static
+    {
+        return $this->set("failing_since", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getProvider(): ?string
+    {
+        return $this->get("provider");
+    }
+
+    /** @param string|null $value */
+    public function setProvider(?string $value): static
+    {
+        return $this->set("provider", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersDeactivated(): ?int
+    {
+        return $this->get("users_deactivated");
+    }
+
+    /** @param int|null $value */
+    public function setUsersDeactivated(?int $value): static
+    {
+        return $this->set("users_deactivated", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersRemoved(): ?int
+    {
+        return $this->get("users_removed");
+    }
+
+    /** @param int|null $value */
+    public function setUsersRemoved(?int $value): static
+    {
+        return $this->set("users_removed", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersTotal(): ?int
+    {
+        return $this->get("users_total");
+    }
+
+    /** @param int|null $value */
+    public function setUsersTotal(?int $value): static
+    {
+        return $this->set("users_total", $value);
     }
 }
 
@@ -13462,6 +17096,79 @@ final class DirectorySourceOAuthStartRequest extends Model
     }
 }
 
+final class DirectorySourcePendingRemoval extends Model
+{
+    public const NAME = "DirectorySourcePendingRemoval";
+    public const FIELDS = [
+        "approved" => "b",
+        "found_at" => "s",
+        "users_deactivated" => "i",
+        "users_removed" => "i",
+        "users_total" => "i",
+    ];
+    public const REQUIRED = ["users_removed", "users_deactivated", "users_total", "found_at", "approved"];
+
+    /** @return bool|null */
+    public function getApproved(): ?bool
+    {
+        return $this->get("approved");
+    }
+
+    /** @param bool|null $value */
+    public function setApproved(?bool $value): static
+    {
+        return $this->set("approved", $value);
+    }
+
+    /** @return string|null */
+    public function getFoundAt(): ?string
+    {
+        return $this->get("found_at");
+    }
+
+    /** @param string|null $value */
+    public function setFoundAt(?string $value): static
+    {
+        return $this->set("found_at", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersDeactivated(): ?int
+    {
+        return $this->get("users_deactivated");
+    }
+
+    /** @param int|null $value */
+    public function setUsersDeactivated(?int $value): static
+    {
+        return $this->set("users_deactivated", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersRemoved(): ?int
+    {
+        return $this->get("users_removed");
+    }
+
+    /** @param int|null $value */
+    public function setUsersRemoved(?int $value): static
+    {
+        return $this->set("users_removed", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersTotal(): ?int
+    {
+        return $this->get("users_total");
+    }
+
+    /** @param int|null $value */
+    public function setUsersTotal(?int $value): static
+    {
+        return $this->set("users_total", $value);
+    }
+}
+
 final class DirectorySourceProvider extends Model
 {
     public const NAME = "DirectorySourceProvider";
@@ -13561,6 +17268,178 @@ final class DirectorySourceProvider extends Model
     }
 }
 
+final class DirectorySourceRecoveredEventData extends Model
+{
+    public const NAME = "DirectorySourceRecoveredEventData";
+    public const FIELDS = [
+        "error" => "s",
+        "failing_since" => "s",
+        "id" => "s",
+        "object" => "s",
+        "provider" => "s",
+        "recovered_at" => "s",
+    ];
+    public const REQUIRED = ["id", "object", "provider", "error", "failing_since", "recovered_at"];
+
+    /** @return string|null */
+    public function getError(): ?string
+    {
+        return $this->get("error");
+    }
+
+    /** @param string|null $value */
+    public function setError(?string $value): static
+    {
+        return $this->set("error", $value);
+    }
+
+    /** @return string|null */
+    public function getFailingSince(): ?string
+    {
+        return $this->get("failing_since");
+    }
+
+    /** @param string|null $value */
+    public function setFailingSince(?string $value): static
+    {
+        return $this->set("failing_since", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getProvider(): ?string
+    {
+        return $this->get("provider");
+    }
+
+    /** @param string|null $value */
+    public function setProvider(?string $value): static
+    {
+        return $this->set("provider", $value);
+    }
+
+    /** @return string|null */
+    public function getRecoveredAt(): ?string
+    {
+        return $this->get("recovered_at");
+    }
+
+    /** @param string|null $value */
+    public function setRecoveredAt(?string $value): static
+    {
+        return $this->set("recovered_at", $value);
+    }
+}
+
+final class DirectorySourceRemovalPreview extends Model
+{
+    public const NAME = "DirectorySourceRemovalPreview";
+    public const FIELDS = [
+        "approval_expires_at" => "s",
+        "approval_token" => "s",
+        "users_active_left" => "i",
+        "users_deactivated" => "i",
+        "users_removed" => "i",
+        "users_total" => "i",
+    ];
+    public const REQUIRED = ["users_removed", "users_deactivated", "users_total", "users_active_left", "approval_token", "approval_expires_at"];
+
+    /** @return string|null */
+    public function getApprovalExpiresAt(): ?string
+    {
+        return $this->get("approval_expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setApprovalExpiresAt(?string $value): static
+    {
+        return $this->set("approval_expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getApprovalToken(): ?string
+    {
+        return $this->get("approval_token");
+    }
+
+    /** @param string|null $value */
+    public function setApprovalToken(?string $value): static
+    {
+        return $this->set("approval_token", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersActiveLeft(): ?int
+    {
+        return $this->get("users_active_left");
+    }
+
+    /** @param int|null $value */
+    public function setUsersActiveLeft(?int $value): static
+    {
+        return $this->set("users_active_left", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersDeactivated(): ?int
+    {
+        return $this->get("users_deactivated");
+    }
+
+    /** @param int|null $value */
+    public function setUsersDeactivated(?int $value): static
+    {
+        return $this->set("users_deactivated", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersRemoved(): ?int
+    {
+        return $this->get("users_removed");
+    }
+
+    /** @param int|null $value */
+    public function setUsersRemoved(?int $value): static
+    {
+        return $this->set("users_removed", $value);
+    }
+
+    /** @return int|null */
+    public function getUsersTotal(): ?int
+    {
+        return $this->get("users_total");
+    }
+
+    /** @param int|null $value */
+    public function setUsersTotal(?int $value): static
+    {
+        return $this->set("users_total", $value);
+    }
+}
+
 final class DirectorySourceSSHKey extends Model
 {
     public const NAME = "DirectorySourceSSHKey";
@@ -13634,6 +17513,27 @@ final class DirectorySourceSSHKey extends Model
     }
 }
 
+final class DirectorySourceSyncRequest extends Model
+{
+    public const NAME = "DirectorySourceSyncRequest";
+    public const FIELDS = [
+        "approval_token" => "s",
+    ];
+    public const REQUIRED = [];
+
+    /** @return string|null */
+    public function getApprovalToken(): ?string
+    {
+        return $this->get("approval_token");
+    }
+
+    /** @param string|null $value */
+    public function setApprovalToken(?string $value): static
+    {
+        return $this->set("approval_token", $value);
+    }
+}
+
 final class DirectorySourceUpdate extends Model
 {
     public const NAME = "DirectorySourceUpdate";
@@ -13659,12 +17559,14 @@ final class DirectorySyncResult extends Model
 {
     public const NAME = "DirectorySyncResult";
     public const FIELDS = [
+        "affected" => "MDirectoryAffected",
         "directory_id" => "s",
         "dry_run" => "b",
         "groups_created" => "i",
         "groups_deleted" => "i",
         "groups_updated" => "i",
         "object" => "s",
+        "removal" => "MDirectorySourceRemovalPreview",
         "skipped" => "LMDirectorySyncSkipped",
         "users_created" => "i",
         "users_deleted" => "i",
@@ -13672,6 +17574,18 @@ final class DirectorySyncResult extends Model
         "users_updated" => "i",
     ];
     public const REQUIRED = ["object", "directory_id", "dry_run", "users_created", "users_updated", "users_deleted", "groups_created", "groups_updated", "groups_deleted"];
+
+    /** @return DirectoryAffected|null */
+    public function getAffected(): ?DirectoryAffected
+    {
+        return $this->get("affected");
+    }
+
+    /** @param DirectoryAffected|null $value */
+    public function setAffected(?DirectoryAffected $value): static
+    {
+        return $this->set("affected", $value);
+    }
 
     /** @return string|null */
     public function getDirectoryId(): ?string
@@ -13743,6 +17657,18 @@ final class DirectorySyncResult extends Model
     public function setObjectValue(?string $value): static
     {
         return $this->set("object", $value);
+    }
+
+    /** @return DirectorySourceRemovalPreview|null */
+    public function getRemoval(): ?DirectorySourceRemovalPreview
+    {
+        return $this->get("removal");
+    }
+
+    /** @param DirectorySourceRemovalPreview|null $value */
+    public function setRemoval(?DirectorySourceRemovalPreview $value): static
+    {
+        return $this->set("removal", $value);
     }
 
     /** @return list<DirectorySyncSkipped>|null */
@@ -13853,6 +17779,27 @@ final class DirectorySyncSkipped extends Model
     }
 }
 
+final class DirectoryTokenRotation extends Model
+{
+    public const NAME = "DirectoryTokenRotation";
+    public const FIELDS = [
+        "revoke_previous" => "b",
+    ];
+    public const REQUIRED = [];
+
+    /** @return bool|null */
+    public function getRevokePrevious(): ?bool
+    {
+        return $this->get("revoke_previous");
+    }
+
+    /** @param bool|null $value */
+    public function setRevokePrevious(?bool $value): static
+    {
+        return $this->set("revoke_previous", $value);
+    }
+}
+
 final class DirectoryUpdate extends Model
 {
     public const NAME = "DirectoryUpdate";
@@ -13871,6 +17818,118 @@ final class DirectoryUpdate extends Model
     public function setName(?string $value): static
     {
         return $this->set("name", $value);
+    }
+}
+
+final class DirectoryUploadToken extends Model
+{
+    public const NAME = "DirectoryUploadToken";
+    public const FIELDS = [
+        "created_at" => "s",
+        "directory_id" => "s",
+        "last_used_at" => "s",
+        "object" => "s",
+        "previous_token_expires_at" => "s",
+        "token" => "s",
+        "token_prefix" => "s",
+        "upload_url" => "s",
+    ];
+    public const REQUIRED = ["object", "directory_id", "upload_url"];
+
+    /** @return string|null */
+    public function getCreatedAt(): ?string
+    {
+        return $this->get("created_at");
+    }
+
+    /** @param string|null $value */
+    public function setCreatedAt(?string $value): static
+    {
+        return $this->set("created_at", $value);
+    }
+
+    /** @return string|null */
+    public function getDirectoryId(): ?string
+    {
+        return $this->get("directory_id");
+    }
+
+    /** @param string|null $value */
+    public function setDirectoryId(?string $value): static
+    {
+        return $this->set("directory_id", $value);
+    }
+
+    /** @return string|null */
+    public function getLastUsedAt(): ?string
+    {
+        return $this->get("last_used_at");
+    }
+
+    /** @param string|null $value */
+    public function setLastUsedAt(?string $value): static
+    {
+        return $this->set("last_used_at", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getPreviousTokenExpiresAt(): ?string
+    {
+        return $this->get("previous_token_expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setPreviousTokenExpiresAt(?string $value): static
+    {
+        return $this->set("previous_token_expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
+    }
+
+    /** @return string|null */
+    public function getTokenPrefix(): ?string
+    {
+        return $this->get("token_prefix");
+    }
+
+    /** @param string|null $value */
+    public function setTokenPrefix(?string $value): static
+    {
+        return $this->set("token_prefix", $value);
+    }
+
+    /** @return string|null */
+    public function getUploadUrl(): ?string
+    {
+        return $this->get("upload_url");
+    }
+
+    /** @param string|null $value */
+    public function setUploadUrl(?string $value): static
+    {
+        return $this->set("upload_url", $value);
     }
 }
 
@@ -14499,6 +18558,79 @@ final class DomainCreate extends Model
     public function setIncludeSubdomains(?bool $value): static
     {
         return $this->set("include_subdomains", $value);
+    }
+}
+
+final class DomainEventData extends Model
+{
+    public const NAME = "DomainEventData";
+    public const FIELDS = [
+        "domain" => "s",
+        "id" => "s",
+        "object" => "s",
+        "organization_id" => "s",
+        "state" => "s",
+    ];
+    public const REQUIRED = ["id", "object", "organization_id", "domain", "state"];
+
+    /** @return string|null */
+    public function getDomain(): ?string
+    {
+        return $this->get("domain");
+    }
+
+    /** @param string|null $value */
+    public function setDomain(?string $value): static
+    {
+        return $this->set("domain", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getOrganizationId(): ?string
+    {
+        return $this->get("organization_id");
+    }
+
+    /** @param string|null $value */
+    public function setOrganizationId(?string $value): static
+    {
+        return $this->set("organization_id", $value);
+    }
+
+    /** @return string|null */
+    public function getState(): ?string
+    {
+        return $this->get("state");
+    }
+
+    /** @param string|null $value */
+    public function setState(?string $value): static
+    {
+        return $this->set("state", $value);
     }
 }
 
@@ -16522,7 +20654,7 @@ final class EndUserPasskeyAuthentication extends Model
         "object" => "s",
         "refresh_token" => "s",
         "session_id" => "s",
-        "token_type" => "s",
+        "token_type" => "t",
         "user" => "MEndUser",
     ];
     public const REQUIRED = ["object", "user"];
@@ -17007,6 +21139,1049 @@ final class EndUserUpdate extends Model
     public function setState(?string $value): static
     {
         return $this->set("state", $value);
+    }
+}
+
+final class EnterpriseAgreement extends Model
+{
+    public const NAME = "EnterpriseAgreement";
+    public const FIELDS = [
+        "company_name" => "s",
+        "completed_at" => "?s",
+        "consent_text" => "s",
+        "consent_version" => "s",
+        "contact_email" => "s",
+        "content" => "LMEnterpriseDocumentBlock",
+        "document_sha256" => "s",
+        "final_sha256" => "?s",
+        "kind" => "s",
+        "link_expires_at" => "s",
+        "number" => "s",
+        "object" => "s",
+        "signatory_email_hint" => "s",
+        "signatory_name" => "s",
+        "signatory_title" => "s",
+        "signed_at" => "?s",
+        "status" => "s",
+    ];
+    public const REQUIRED = ["object", "number", "status", "kind", "company_name", "signatory_name", "signatory_title", "signatory_email_hint", "document_sha256", "consent_version", "consent_text", "content", "signed_at", "completed_at", "final_sha256", "link_expires_at", "contact_email"];
+
+    /** @return string|null */
+    public function getCompanyName(): ?string
+    {
+        return $this->get("company_name");
+    }
+
+    /** @param string|null $value */
+    public function setCompanyName(?string $value): static
+    {
+        return $this->set("company_name", $value);
+    }
+
+    /** @return string|null */
+    public function getCompletedAt(): ?string
+    {
+        return $this->get("completed_at");
+    }
+
+    /** @param string|null $value */
+    public function setCompletedAt(?string $value): static
+    {
+        return $this->set("completed_at", $value);
+    }
+
+    /** @return string|null */
+    public function getConsentText(): ?string
+    {
+        return $this->get("consent_text");
+    }
+
+    /** @param string|null $value */
+    public function setConsentText(?string $value): static
+    {
+        return $this->set("consent_text", $value);
+    }
+
+    /** @return string|null */
+    public function getConsentVersion(): ?string
+    {
+        return $this->get("consent_version");
+    }
+
+    /** @param string|null $value */
+    public function setConsentVersion(?string $value): static
+    {
+        return $this->set("consent_version", $value);
+    }
+
+    /** @return string|null */
+    public function getContactEmail(): ?string
+    {
+        return $this->get("contact_email");
+    }
+
+    /** @param string|null $value */
+    public function setContactEmail(?string $value): static
+    {
+        return $this->set("contact_email", $value);
+    }
+
+    /** @return list<EnterpriseDocumentBlock>|null */
+    public function getContent(): ?array
+    {
+        return $this->get("content");
+    }
+
+    /** @param list<EnterpriseDocumentBlock>|null $value */
+    public function setContent(?array $value): static
+    {
+        return $this->set("content", $value);
+    }
+
+    /** @return string|null */
+    public function getDocumentSha256(): ?string
+    {
+        return $this->get("document_sha256");
+    }
+
+    /** @param string|null $value */
+    public function setDocumentSha256(?string $value): static
+    {
+        return $this->set("document_sha256", $value);
+    }
+
+    /** @return string|null */
+    public function getFinalSha256(): ?string
+    {
+        return $this->get("final_sha256");
+    }
+
+    /** @param string|null $value */
+    public function setFinalSha256(?string $value): static
+    {
+        return $this->set("final_sha256", $value);
+    }
+
+    /** @return string|null */
+    public function getKind(): ?string
+    {
+        return $this->get("kind");
+    }
+
+    /** @param string|null $value */
+    public function setKind(?string $value): static
+    {
+        return $this->set("kind", $value);
+    }
+
+    /** @return string|null */
+    public function getLinkExpiresAt(): ?string
+    {
+        return $this->get("link_expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setLinkExpiresAt(?string $value): static
+    {
+        return $this->set("link_expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getNumber(): ?string
+    {
+        return $this->get("number");
+    }
+
+    /** @param string|null $value */
+    public function setNumber(?string $value): static
+    {
+        return $this->set("number", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getSignatoryEmailHint(): ?string
+    {
+        return $this->get("signatory_email_hint");
+    }
+
+    /** @param string|null $value */
+    public function setSignatoryEmailHint(?string $value): static
+    {
+        return $this->set("signatory_email_hint", $value);
+    }
+
+    /** @return string|null */
+    public function getSignatoryName(): ?string
+    {
+        return $this->get("signatory_name");
+    }
+
+    /** @param string|null $value */
+    public function setSignatoryName(?string $value): static
+    {
+        return $this->set("signatory_name", $value);
+    }
+
+    /** @return string|null */
+    public function getSignatoryTitle(): ?string
+    {
+        return $this->get("signatory_title");
+    }
+
+    /** @param string|null $value */
+    public function setSignatoryTitle(?string $value): static
+    {
+        return $this->set("signatory_title", $value);
+    }
+
+    /** @return string|null */
+    public function getSignedAt(): ?string
+    {
+        return $this->get("signed_at");
+    }
+
+    /** @param string|null $value */
+    public function setSignedAt(?string $value): static
+    {
+        return $this->set("signed_at", $value);
+    }
+
+    /** @return string|null */
+    public function getStatus(): ?string
+    {
+        return $this->get("status");
+    }
+
+    /** @param string|null $value */
+    public function setStatus(?string $value): static
+    {
+        return $this->set("status", $value);
+    }
+}
+
+final class EnterpriseAgreementFile extends Model
+{
+    public const NAME = "EnterpriseAgreementFile";
+    public const FIELDS = [
+        "download" => "b",
+        "token" => "s",
+    ];
+    public const REQUIRED = ["token"];
+
+    /** @return bool|null */
+    public function getDownload(): ?bool
+    {
+        return $this->get("download");
+    }
+
+    /** @param bool|null $value */
+    public function setDownload(?bool $value): static
+    {
+        return $this->set("download", $value);
+    }
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
+    }
+}
+
+final class EnterpriseAgreementSign extends Model
+{
+    public const NAME = "EnterpriseAgreementSign";
+    public const FIELDS = [
+        "code" => "s",
+        "consent" => "b",
+        "consent_version" => "s",
+        "document_sha256" => "s",
+        "token" => "s",
+        "typed_name" => "s",
+    ];
+    public const REQUIRED = ["token", "document_sha256", "code", "typed_name", "consent", "consent_version"];
+
+    /** @return string|null */
+    public function getCode(): ?string
+    {
+        return $this->get("code");
+    }
+
+    /** @param string|null $value */
+    public function setCode(?string $value): static
+    {
+        return $this->set("code", $value);
+    }
+
+    /** @return bool|null */
+    public function getConsent(): ?bool
+    {
+        return $this->get("consent");
+    }
+
+    /** @param bool|null $value */
+    public function setConsent(?bool $value): static
+    {
+        return $this->set("consent", $value);
+    }
+
+    /** @return string|null */
+    public function getConsentVersion(): ?string
+    {
+        return $this->get("consent_version");
+    }
+
+    /** @param string|null $value */
+    public function setConsentVersion(?string $value): static
+    {
+        return $this->set("consent_version", $value);
+    }
+
+    /** @return string|null */
+    public function getDocumentSha256(): ?string
+    {
+        return $this->get("document_sha256");
+    }
+
+    /** @param string|null $value */
+    public function setDocumentSha256(?string $value): static
+    {
+        return $this->set("document_sha256", $value);
+    }
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
+    }
+
+    /** @return string|null */
+    public function getTypedName(): ?string
+    {
+        return $this->get("typed_name");
+    }
+
+    /** @param string|null $value */
+    public function setTypedName(?string $value): static
+    {
+        return $this->set("typed_name", $value);
+    }
+}
+
+final class EnterpriseChangeRequest extends Model
+{
+    public const NAME = "EnterpriseChangeRequest";
+    public const FIELDS = [
+        "message" => "s",
+        "name" => "s",
+        "token" => "s",
+    ];
+    public const REQUIRED = ["token", "name", "message"];
+
+    /** @return string|null */
+    public function getMessage(): ?string
+    {
+        return $this->get("message");
+    }
+
+    /** @param string|null $value */
+    public function setMessage(?string $value): static
+    {
+        return $this->set("message", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
+    }
+}
+
+final class EnterpriseDocumentBlock extends Model
+{
+    public const NAME = "EnterpriseDocumentBlock";
+    public const FIELDS = [
+        "columns" => "?Ls",
+        "kind" => "s",
+        "rows" => "?LLs",
+        "text" => "?s",
+    ];
+    public const REQUIRED = ["kind", "text", "columns", "rows"];
+
+    /** @return list<string>|null */
+    public function getColumns(): ?array
+    {
+        return $this->get("columns");
+    }
+
+    /** @param list<string>|null $value */
+    public function setColumns(?array $value): static
+    {
+        return $this->set("columns", $value);
+    }
+
+    /** @return string|null */
+    public function getKind(): ?string
+    {
+        return $this->get("kind");
+    }
+
+    /** @param string|null $value */
+    public function setKind(?string $value): static
+    {
+        return $this->set("kind", $value);
+    }
+
+    /** @return list<list<string>>|null */
+    public function getRows(): ?array
+    {
+        return $this->get("rows");
+    }
+
+    /** @param list<list<string>>|null $value */
+    public function setRows(?array $value): static
+    {
+        return $this->set("rows", $value);
+    }
+
+    /** @return string|null */
+    public function getText(): ?string
+    {
+        return $this->get("text");
+    }
+
+    /** @param string|null $value */
+    public function setText(?string $value): static
+    {
+        return $this->set("text", $value);
+    }
+}
+
+final class EnterpriseDocumentCheck extends Model
+{
+    public const NAME = "EnterpriseDocumentCheck";
+    public const FIELDS = [
+        "completed_at" => "?s",
+        "document_id" => "?s",
+        "match" => "b",
+    ];
+    public const REQUIRED = ["match", "document_id", "completed_at"];
+
+    /** @return string|null */
+    public function getCompletedAt(): ?string
+    {
+        return $this->get("completed_at");
+    }
+
+    /** @param string|null $value */
+    public function setCompletedAt(?string $value): static
+    {
+        return $this->set("completed_at", $value);
+    }
+
+    /** @return string|null */
+    public function getDocumentId(): ?string
+    {
+        return $this->get("document_id");
+    }
+
+    /** @param string|null $value */
+    public function setDocumentId(?string $value): static
+    {
+        return $this->set("document_id", $value);
+    }
+
+    /** @return bool|null */
+    public function getMatchValue(): ?bool
+    {
+        return $this->get("match");
+    }
+
+    /** @param bool|null $value */
+    public function setMatchValue(?bool $value): static
+    {
+        return $this->set("match", $value);
+    }
+}
+
+final class EnterpriseDocumentHash extends Model
+{
+    public const NAME = "EnterpriseDocumentHash";
+    public const FIELDS = [
+        "sha256" => "s",
+    ];
+    public const REQUIRED = ["sha256"];
+
+    /** @return string|null */
+    public function getSha256(): ?string
+    {
+        return $this->get("sha256");
+    }
+
+    /** @param string|null $value */
+    public function setSha256(?string $value): static
+    {
+        return $this->set("sha256", $value);
+    }
+}
+
+final class EnterpriseEstimate extends Model
+{
+    public const NAME = "EnterpriseEstimate";
+    public const FIELDS = [
+        "annual_total_minor" => "i",
+        "answered_at" => "?s",
+        "answered_by" => "?s",
+        "company_name" => "s",
+        "contact_email" => "s",
+        "currency" => "s",
+        "discount_minor" => "i",
+        "issued_at" => "s",
+        "kind" => "s",
+        "limits" => "LMEnterpriseLimit",
+        "lines" => "LMEnterprisePriceLine",
+        "monthly_subtotal_minor" => "i",
+        "monthly_total_minor" => "i",
+        "note" => "?s",
+        "number" => "s",
+        "object" => "s",
+        "security_documents" => "LMEnterpriseSecurityDocument",
+        "status" => "s",
+        "tax_note" => "s",
+        "valid_until" => "s",
+    ];
+    public const REQUIRED = ["object", "number", "status", "kind", "company_name", "currency", "limits", "lines", "monthly_subtotal_minor", "discount_minor", "monthly_total_minor", "annual_total_minor", "tax_note", "note", "issued_at", "valid_until", "answered_at", "answered_by", "security_documents", "contact_email"];
+
+    /** @return int|null */
+    public function getAnnualTotalMinor(): ?int
+    {
+        return $this->get("annual_total_minor");
+    }
+
+    /** @param int|null $value */
+    public function setAnnualTotalMinor(?int $value): static
+    {
+        return $this->set("annual_total_minor", $value);
+    }
+
+    /** @return string|null */
+    public function getAnsweredAt(): ?string
+    {
+        return $this->get("answered_at");
+    }
+
+    /** @param string|null $value */
+    public function setAnsweredAt(?string $value): static
+    {
+        return $this->set("answered_at", $value);
+    }
+
+    /** @return string|null */
+    public function getAnsweredBy(): ?string
+    {
+        return $this->get("answered_by");
+    }
+
+    /** @param string|null $value */
+    public function setAnsweredBy(?string $value): static
+    {
+        return $this->set("answered_by", $value);
+    }
+
+    /** @return string|null */
+    public function getCompanyName(): ?string
+    {
+        return $this->get("company_name");
+    }
+
+    /** @param string|null $value */
+    public function setCompanyName(?string $value): static
+    {
+        return $this->set("company_name", $value);
+    }
+
+    /** @return string|null */
+    public function getContactEmail(): ?string
+    {
+        return $this->get("contact_email");
+    }
+
+    /** @param string|null $value */
+    public function setContactEmail(?string $value): static
+    {
+        return $this->set("contact_email", $value);
+    }
+
+    /** @return string|null */
+    public function getCurrency(): ?string
+    {
+        return $this->get("currency");
+    }
+
+    /** @param string|null $value */
+    public function setCurrency(?string $value): static
+    {
+        return $this->set("currency", $value);
+    }
+
+    /** @return int|null */
+    public function getDiscountMinor(): ?int
+    {
+        return $this->get("discount_minor");
+    }
+
+    /** @param int|null $value */
+    public function setDiscountMinor(?int $value): static
+    {
+        return $this->set("discount_minor", $value);
+    }
+
+    /** @return string|null */
+    public function getIssuedAt(): ?string
+    {
+        return $this->get("issued_at");
+    }
+
+    /** @param string|null $value */
+    public function setIssuedAt(?string $value): static
+    {
+        return $this->set("issued_at", $value);
+    }
+
+    /** @return string|null */
+    public function getKind(): ?string
+    {
+        return $this->get("kind");
+    }
+
+    /** @param string|null $value */
+    public function setKind(?string $value): static
+    {
+        return $this->set("kind", $value);
+    }
+
+    /** @return list<EnterpriseLimit>|null */
+    public function getLimits(): ?array
+    {
+        return $this->get("limits");
+    }
+
+    /** @param list<EnterpriseLimit>|null $value */
+    public function setLimits(?array $value): static
+    {
+        return $this->set("limits", $value);
+    }
+
+    /** @return list<EnterprisePriceLine>|null */
+    public function getLines(): ?array
+    {
+        return $this->get("lines");
+    }
+
+    /** @param list<EnterprisePriceLine>|null $value */
+    public function setLines(?array $value): static
+    {
+        return $this->set("lines", $value);
+    }
+
+    /** @return int|null */
+    public function getMonthlySubtotalMinor(): ?int
+    {
+        return $this->get("monthly_subtotal_minor");
+    }
+
+    /** @param int|null $value */
+    public function setMonthlySubtotalMinor(?int $value): static
+    {
+        return $this->set("monthly_subtotal_minor", $value);
+    }
+
+    /** @return int|null */
+    public function getMonthlyTotalMinor(): ?int
+    {
+        return $this->get("monthly_total_minor");
+    }
+
+    /** @param int|null $value */
+    public function setMonthlyTotalMinor(?int $value): static
+    {
+        return $this->set("monthly_total_minor", $value);
+    }
+
+    /** @return string|null */
+    public function getNote(): ?string
+    {
+        return $this->get("note");
+    }
+
+    /** @param string|null $value */
+    public function setNote(?string $value): static
+    {
+        return $this->set("note", $value);
+    }
+
+    /** @return string|null */
+    public function getNumber(): ?string
+    {
+        return $this->get("number");
+    }
+
+    /** @param string|null $value */
+    public function setNumber(?string $value): static
+    {
+        return $this->set("number", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return list<EnterpriseSecurityDocument>|null */
+    public function getSecurityDocuments(): ?array
+    {
+        return $this->get("security_documents");
+    }
+
+    /** @param list<EnterpriseSecurityDocument>|null $value */
+    public function setSecurityDocuments(?array $value): static
+    {
+        return $this->set("security_documents", $value);
+    }
+
+    /** @return string|null */
+    public function getStatus(): ?string
+    {
+        return $this->get("status");
+    }
+
+    /** @param string|null $value */
+    public function setStatus(?string $value): static
+    {
+        return $this->set("status", $value);
+    }
+
+    /** @return string|null */
+    public function getTaxNote(): ?string
+    {
+        return $this->get("tax_note");
+    }
+
+    /** @param string|null $value */
+    public function setTaxNote(?string $value): static
+    {
+        return $this->set("tax_note", $value);
+    }
+
+    /** @return string|null */
+    public function getValidUntil(): ?string
+    {
+        return $this->get("valid_until");
+    }
+
+    /** @param string|null $value */
+    public function setValidUntil(?string $value): static
+    {
+        return $this->set("valid_until", $value);
+    }
+}
+
+final class EnterpriseEstimateAccept extends Model
+{
+    public const NAME = "EnterpriseEstimateAccept";
+    public const FIELDS = [
+        "name" => "s",
+        "token" => "s",
+    ];
+    public const REQUIRED = ["token", "name"];
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
+    }
+}
+
+final class EnterpriseLimit extends Model
+{
+    public const NAME = "EnterpriseLimit";
+    public const FIELDS = [
+        "key" => "s",
+        "label" => "s",
+        "value" => "s",
+    ];
+    public const REQUIRED = ["key", "label", "value"];
+
+    /** @return string|null */
+    public function getKey(): ?string
+    {
+        return $this->get("key");
+    }
+
+    /** @param string|null $value */
+    public function setKey(?string $value): static
+    {
+        return $this->set("key", $value);
+    }
+
+    /** @return string|null */
+    public function getLabel(): ?string
+    {
+        return $this->get("label");
+    }
+
+    /** @param string|null $value */
+    public function setLabel(?string $value): static
+    {
+        return $this->set("label", $value);
+    }
+
+    /** @return string|null */
+    public function getValue(): ?string
+    {
+        return $this->get("value");
+    }
+
+    /** @param string|null $value */
+    public function setValue(?string $value): static
+    {
+        return $this->set("value", $value);
+    }
+}
+
+final class EnterpriseLinkToken extends Model
+{
+    public const NAME = "EnterpriseLinkToken";
+    public const FIELDS = [
+        "token" => "s",
+    ];
+    public const REQUIRED = ["token"];
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
+    }
+}
+
+final class EnterprisePriceLine extends Model
+{
+    public const NAME = "EnterprisePriceLine";
+    public const FIELDS = [
+        "description" => "s",
+        "monthly_price_minor" => "i",
+    ];
+    public const REQUIRED = ["description", "monthly_price_minor"];
+
+    /** @return string|null */
+    public function getDescription(): ?string
+    {
+        return $this->get("description");
+    }
+
+    /** @param string|null $value */
+    public function setDescription(?string $value): static
+    {
+        return $this->set("description", $value);
+    }
+
+    /** @return int|null */
+    public function getMonthlyPriceMinor(): ?int
+    {
+        return $this->get("monthly_price_minor");
+    }
+
+    /** @param int|null $value */
+    public function setMonthlyPriceMinor(?int $value): static
+    {
+        return $this->set("monthly_price_minor", $value);
+    }
+}
+
+final class EnterpriseSecurityDocument extends Model
+{
+    public const NAME = "EnterpriseSecurityDocument";
+    public const FIELDS = [
+        "title" => "s",
+        "url" => "s",
+    ];
+    public const REQUIRED = ["title", "url"];
+
+    /** @return string|null */
+    public function getTitle(): ?string
+    {
+        return $this->get("title");
+    }
+
+    /** @param string|null $value */
+    public function setTitle(?string $value): static
+    {
+        return $this->set("title", $value);
+    }
+
+    /** @return string|null */
+    public function getUrl(): ?string
+    {
+        return $this->get("url");
+    }
+
+    /** @param string|null $value */
+    public function setUrl(?string $value): static
+    {
+        return $this->set("url", $value);
+    }
+}
+
+final class EnterpriseSigningCode extends Model
+{
+    public const NAME = "EnterpriseSigningCode";
+    public const FIELDS = [
+        "email_hint" => "s",
+        "expires_at" => "s",
+        "resend_after" => "s",
+    ];
+    public const REQUIRED = ["email_hint", "expires_at", "resend_after"];
+
+    /** @return string|null */
+    public function getEmailHint(): ?string
+    {
+        return $this->get("email_hint");
+    }
+
+    /** @param string|null $value */
+    public function setEmailHint(?string $value): static
+    {
+        return $this->set("email_hint", $value);
+    }
+
+    /** @return string|null */
+    public function getExpiresAt(): ?string
+    {
+        return $this->get("expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setExpiresAt(?string $value): static
+    {
+        return $this->set("expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getResendAfter(): ?string
+    {
+        return $this->get("resend_after");
+    }
+
+    /** @param string|null $value */
+    public function setResendAfter(?string $value): static
+    {
+        return $this->set("resend_after", $value);
+    }
+}
+
+final class EnterpriseSigningCodeRequest extends Model
+{
+    public const NAME = "EnterpriseSigningCodeRequest";
+    public const FIELDS = [
+        "document_sha256" => "s",
+        "token" => "s",
+    ];
+    public const REQUIRED = ["token", "document_sha256"];
+
+    /** @return string|null */
+    public function getDocumentSha256(): ?string
+    {
+        return $this->get("document_sha256");
+    }
+
+    /** @param string|null $value */
+    public function setDocumentSha256(?string $value): static
+    {
+        return $this->set("document_sha256", $value);
+    }
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
     }
 }
 
@@ -18062,6 +23237,7 @@ final class ErrorDetail extends Model
         "column" => "?s",
         "problem" => "s",
         "row" => "i",
+        "values" => "LMCSVUnknownValue",
     ];
     public const REQUIRED = ["row", "problem"];
 
@@ -18099,6 +23275,18 @@ final class ErrorDetail extends Model
     public function setRow(?int $value): static
     {
         return $this->set("row", $value);
+    }
+
+    /** @return list<CSVUnknownValue>|null */
+    public function getValues(): ?array
+    {
+        return $this->get("values");
+    }
+
+    /** @param list<CSVUnknownValue>|null $value */
+    public function setValues(?array $value): static
+    {
+        return $this->set("values", $value);
     }
 }
 
@@ -19570,6 +24758,7 @@ final class ITEmailConfiguration extends Model
 {
     public const NAME = "ITEmailConfiguration";
     public const FIELDS = [
+        "dns_status" => "MSenderDnsStatus",
         "dns_verified" => "b",
         "from" => "s",
         "id" => "s",
@@ -19581,8 +24770,21 @@ final class ITEmailConfiguration extends Model
         "smtp_port" => "i",
         "templates" => "LMITEmailTemplate",
         "updated_at" => "s",
+        "use_for" => "Ls",
     ];
-    public const REQUIRED = ["id", "object", "provider", "from", "sender_domain", "dns_verified", "templates", "updated_at"];
+    public const REQUIRED = ["id", "object", "provider", "from", "sender_domain", "dns_verified", "templates", "use_for", "updated_at"];
+
+    /** @return SenderDnsStatus|null */
+    public function getDnsStatus(): ?SenderDnsStatus
+    {
+        return $this->get("dns_status");
+    }
+
+    /** @param SenderDnsStatus|null $value */
+    public function setDnsStatus(?SenderDnsStatus $value): static
+    {
+        return $this->set("dns_status", $value);
+    }
 
     /** @return bool|null */
     public function getDnsVerified(): ?bool
@@ -19715,6 +24917,18 @@ final class ITEmailConfiguration extends Model
     {
         return $this->set("updated_at", $value);
     }
+
+    /** @return list<string>|null */
+    public function getUseFor(): ?array
+    {
+        return $this->get("use_for");
+    }
+
+    /** @param list<string>|null $value */
+    public function setUseFor(?array $value): static
+    {
+        return $this->set("use_for", $value);
+    }
 }
 
 final class ITEmailConfigurationPut extends Model
@@ -19733,6 +24947,7 @@ final class ITEmailConfigurationPut extends Model
         "smtp_port" => "i",
         "templates" => "LMITEmailTemplate",
         "token" => "s",
+        "use_for" => "Ls",
         "username" => "s",
     ];
     public const REQUIRED = ["provider", "from", "sender_domain"];
@@ -19879,6 +25094,18 @@ final class ITEmailConfigurationPut extends Model
     public function setToken(?string $value): static
     {
         return $this->set("token", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getUseFor(): ?array
+    {
+        return $this->get("use_for");
+    }
+
+    /** @param list<string>|null $value */
+    public function setUseFor(?array $value): static
+    {
+        return $this->set("use_for", $value);
     }
 
     /** @return string|null */
@@ -22052,6 +27279,113 @@ final class InviteList extends Model
     }
 }
 
+final class InviteLookup extends Model
+{
+    public const NAME = "InviteLookup";
+    public const FIELDS = [
+        "account_name" => "s",
+        "email" => "s",
+        "expires_at" => "s",
+        "object" => "s",
+        "role" => "s",
+        "status" => "s",
+    ];
+    public const REQUIRED = ["object", "status"];
+
+    /** @return string|null */
+    public function getAccountName(): ?string
+    {
+        return $this->get("account_name");
+    }
+
+    /** @param string|null $value */
+    public function setAccountName(?string $value): static
+    {
+        return $this->set("account_name", $value);
+    }
+
+    /** @return string|null */
+    public function getEmail(): ?string
+    {
+        return $this->get("email");
+    }
+
+    /** @param string|null $value */
+    public function setEmail(?string $value): static
+    {
+        return $this->set("email", $value);
+    }
+
+    /** @return string|null */
+    public function getExpiresAt(): ?string
+    {
+        return $this->get("expires_at");
+    }
+
+    /** @param string|null $value */
+    public function setExpiresAt(?string $value): static
+    {
+        return $this->set("expires_at", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getRole(): ?string
+    {
+        return $this->get("role");
+    }
+
+    /** @param string|null $value */
+    public function setRole(?string $value): static
+    {
+        return $this->set("role", $value);
+    }
+
+    /** @return string|null */
+    public function getStatus(): ?string
+    {
+        return $this->get("status");
+    }
+
+    /** @param string|null $value */
+    public function setStatus(?string $value): static
+    {
+        return $this->set("status", $value);
+    }
+}
+
+final class InviteLookupRequest extends Model
+{
+    public const NAME = "InviteLookupRequest";
+    public const FIELDS = [
+        "token" => "s",
+    ];
+    public const REQUIRED = ["token"];
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
+    }
+}
+
 final class Invoice extends Model
 {
     public const NAME = "Invoice";
@@ -22060,13 +27394,17 @@ final class Invoice extends Model
         "buyer_gstin" => "?s",
         "cgst_cents" => "i",
         "currency" => "s",
+        "document_state" => "s",
         "id" => "s",
         "igst_cents" => "i",
         "issued_at" => "s",
         "number" => "s",
+        "payment_state" => "s",
         "pdf_url" => "s",
         "place_of_supply" => "?s",
         "provider" => "s",
+        "refunded_at" => "s",
+        "refunded_cents" => "i",
         "seller_gstin" => "?s",
         "sgst_cents" => "i",
         "status" => "s",
@@ -22123,6 +27461,18 @@ final class Invoice extends Model
     }
 
     /** @return string|null */
+    public function getDocumentState(): ?string
+    {
+        return $this->get("document_state");
+    }
+
+    /** @param string|null $value */
+    public function setDocumentState(?string $value): static
+    {
+        return $this->set("document_state", $value);
+    }
+
+    /** @return string|null */
     public function getId(): ?string
     {
         return $this->get("id");
@@ -22171,6 +27521,18 @@ final class Invoice extends Model
     }
 
     /** @return string|null */
+    public function getPaymentState(): ?string
+    {
+        return $this->get("payment_state");
+    }
+
+    /** @param string|null $value */
+    public function setPaymentState(?string $value): static
+    {
+        return $this->set("payment_state", $value);
+    }
+
+    /** @return string|null */
     public function getPdfUrl(): ?string
     {
         return $this->get("pdf_url");
@@ -22204,6 +27566,30 @@ final class Invoice extends Model
     public function setProvider(?string $value): static
     {
         return $this->set("provider", $value);
+    }
+
+    /** @return string|null */
+    public function getRefundedAt(): ?string
+    {
+        return $this->get("refunded_at");
+    }
+
+    /** @param string|null $value */
+    public function setRefundedAt(?string $value): static
+    {
+        return $this->set("refunded_at", $value);
+    }
+
+    /** @return int|null */
+    public function getRefundedCents(): ?int
+    {
+        return $this->get("refunded_cents");
+    }
+
+    /** @param int|null $value */
+    public function setRefundedCents(?int $value): static
+    {
+        return $this->set("refunded_cents", $value);
     }
 
     /** @return string|null */
@@ -22549,16 +27935,22 @@ final class LogStream extends Model
         "bucket" => "s",
         "created_at" => "s",
         "delivered_bytes" => "s",
+        "delivery_format" => "s",
         "endpoint" => "s",
         "id" => "s",
+        "included_bytes" => "s",
+        "last_failure" => "MLogStreamFailure",
         "object" => "s",
         "organization" => "s",
+        "paused_reason" => "s",
         "prefix" => "s",
         "region" => "s",
+        "state" => "s",
         "type" => "s",
         "usage_month" => "s",
+        "used_bytes" => "s",
     ];
-    public const REQUIRED = ["id", "object", "type", "created_at", "usage_month", "delivered_bytes"];
+    public const REQUIRED = ["id", "object", "type", "created_at", "usage_month", "delivered_bytes", "included_bytes", "used_bytes", "state"];
 
     /** @return string|null */
     public function getBucket(): ?string
@@ -22597,6 +27989,18 @@ final class LogStream extends Model
     }
 
     /** @return string|null */
+    public function getDeliveryFormat(): ?string
+    {
+        return $this->get("delivery_format");
+    }
+
+    /** @param string|null $value */
+    public function setDeliveryFormat(?string $value): static
+    {
+        return $this->set("delivery_format", $value);
+    }
+
+    /** @return string|null */
     public function getEndpoint(): ?string
     {
         return $this->get("endpoint");
@@ -22618,6 +28022,30 @@ final class LogStream extends Model
     public function setId(?string $value): static
     {
         return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getIncludedBytes(): ?string
+    {
+        return $this->get("included_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setIncludedBytes(?string $value): static
+    {
+        return $this->set("included_bytes", $value);
+    }
+
+    /** @return LogStreamFailure|null */
+    public function getLastFailure(): ?LogStreamFailure
+    {
+        return $this->get("last_failure");
+    }
+
+    /** @param LogStreamFailure|null $value */
+    public function setLastFailure(?LogStreamFailure $value): static
+    {
+        return $this->set("last_failure", $value);
     }
 
     /** @return string|null */
@@ -22645,6 +28073,18 @@ final class LogStream extends Model
     }
 
     /** @return string|null */
+    public function getPausedReason(): ?string
+    {
+        return $this->get("paused_reason");
+    }
+
+    /** @param string|null $value */
+    public function setPausedReason(?string $value): static
+    {
+        return $this->set("paused_reason", $value);
+    }
+
+    /** @return string|null */
     public function getPrefix(): ?string
     {
         return $this->get("prefix");
@@ -22666,6 +28106,18 @@ final class LogStream extends Model
     public function setRegion(?string $value): static
     {
         return $this->set("region", $value);
+    }
+
+    /** @return string|null */
+    public function getState(): ?string
+    {
+        return $this->get("state");
+    }
+
+    /** @param string|null $value */
+    public function setState(?string $value): static
+    {
+        return $this->set("state", $value);
     }
 
     /** @return string|null */
@@ -22691,6 +28143,18 @@ final class LogStream extends Model
     {
         return $this->set("usage_month", $value);
     }
+
+    /** @return string|null */
+    public function getUsedBytes(): ?string
+    {
+        return $this->get("used_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setUsedBytes(?string $value): static
+    {
+        return $this->set("used_bytes", $value);
+    }
 }
 
 final class LogStreamCreate extends Model
@@ -22699,6 +28163,7 @@ final class LogStreamCreate extends Model
     public const FIELDS = [
         "access_key_id" => "s",
         "bucket" => "s",
+        "delivery_format" => "s",
         "endpoint" => "s",
         "prefix" => "s",
         "region" => "s",
@@ -22731,6 +28196,18 @@ final class LogStreamCreate extends Model
     public function setBucket(?string $value): static
     {
         return $this->set("bucket", $value);
+    }
+
+    /** @return string|null */
+    public function getDeliveryFormat(): ?string
+    {
+        return $this->get("delivery_format");
+    }
+
+    /** @param string|null $value */
+    public function setDeliveryFormat(?string $value): static
+    {
+        return $this->set("delivery_format", $value);
     }
 
     /** @return string|null */
@@ -22818,11 +28295,167 @@ final class LogStreamCreate extends Model
     }
 }
 
+final class LogStreamExtraVolume extends Model
+{
+    public const NAME = "LogStreamExtraVolume";
+    public const FIELDS = [
+        "remaining_bytes" => "s",
+        "total_bytes" => "s",
+        "units" => "i",
+        "used_bytes" => "s",
+    ];
+    public const REQUIRED = ["units", "total_bytes", "used_bytes", "remaining_bytes"];
+
+    /** @return string|null */
+    public function getRemainingBytes(): ?string
+    {
+        return $this->get("remaining_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setRemainingBytes(?string $value): static
+    {
+        return $this->set("remaining_bytes", $value);
+    }
+
+    /** @return string|null */
+    public function getTotalBytes(): ?string
+    {
+        return $this->get("total_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setTotalBytes(?string $value): static
+    {
+        return $this->set("total_bytes", $value);
+    }
+
+    /** @return int|null */
+    public function getUnits(): ?int
+    {
+        return $this->get("units");
+    }
+
+    /** @param int|null $value */
+    public function setUnits(?int $value): static
+    {
+        return $this->set("units", $value);
+    }
+
+    /** @return string|null */
+    public function getUsedBytes(): ?string
+    {
+        return $this->get("used_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setUsedBytes(?string $value): static
+    {
+        return $this->set("used_bytes", $value);
+    }
+}
+
+final class LogStreamFailure extends Model
+{
+    public const NAME = "LogStreamFailure";
+    public const FIELDS = [
+        "at" => "s",
+        "reason" => "s",
+    ];
+    public const REQUIRED = ["reason", "at"];
+
+    /** @return string|null */
+    public function getAt(): ?string
+    {
+        return $this->get("at");
+    }
+
+    /** @param string|null $value */
+    public function setAt(?string $value): static
+    {
+        return $this->set("at", $value);
+    }
+
+    /** @return string|null */
+    public function getReason(): ?string
+    {
+        return $this->get("reason");
+    }
+
+    /** @param string|null $value */
+    public function setReason(?string $value): static
+    {
+        return $this->set("reason", $value);
+    }
+}
+
+final class LogStreamIncludedVolume extends Model
+{
+    public const NAME = "LogStreamIncludedVolume";
+    public const FIELDS = [
+        "destinations" => "i",
+        "remaining_bytes" => "s",
+        "total_bytes" => "s",
+        "used_bytes" => "s",
+    ];
+    public const REQUIRED = ["destinations", "total_bytes", "used_bytes", "remaining_bytes"];
+
+    /** @return int|null */
+    public function getDestinations(): ?int
+    {
+        return $this->get("destinations");
+    }
+
+    /** @param int|null $value */
+    public function setDestinations(?int $value): static
+    {
+        return $this->set("destinations", $value);
+    }
+
+    /** @return string|null */
+    public function getRemainingBytes(): ?string
+    {
+        return $this->get("remaining_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setRemainingBytes(?string $value): static
+    {
+        return $this->set("remaining_bytes", $value);
+    }
+
+    /** @return string|null */
+    public function getTotalBytes(): ?string
+    {
+        return $this->get("total_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setTotalBytes(?string $value): static
+    {
+        return $this->set("total_bytes", $value);
+    }
+
+    /** @return string|null */
+    public function getUsedBytes(): ?string
+    {
+        return $this->get("used_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setUsedBytes(?string $value): static
+    {
+        return $this->set("used_bytes", $value);
+    }
+}
+
 final class LogStreamList extends Model
 {
     public const NAME = "LogStreamList";
     public const FIELDS = [
         "data" => "LMLogStream",
+        "extra_volume" => "MLogStreamExtraVolume",
+        "included_volume" => "MLogStreamIncludedVolume",
         "object" => "s",
     ];
     public const REQUIRED = ["object", "data"];
@@ -22839,6 +28472,30 @@ final class LogStreamList extends Model
         return $this->set("data", $value);
     }
 
+    /** @return LogStreamExtraVolume|null */
+    public function getExtraVolume(): ?LogStreamExtraVolume
+    {
+        return $this->get("extra_volume");
+    }
+
+    /** @param LogStreamExtraVolume|null $value */
+    public function setExtraVolume(?LogStreamExtraVolume $value): static
+    {
+        return $this->set("extra_volume", $value);
+    }
+
+    /** @return LogStreamIncludedVolume|null */
+    public function getIncludedVolume(): ?LogStreamIncludedVolume
+    {
+        return $this->get("included_volume");
+    }
+
+    /** @param LogStreamIncludedVolume|null $value */
+    public function setIncludedVolume(?LogStreamIncludedVolume $value): static
+    {
+        return $this->set("included_volume", $value);
+    }
+
     /** @return string|null */
     public function getObjectValue(): ?string
     {
@@ -22849,6 +28506,131 @@ final class LogStreamList extends Model
     public function setObjectValue(?string $value): static
     {
         return $this->set("object", $value);
+    }
+}
+
+final class LogStreamUpdate extends Model
+{
+    public const NAME = "LogStreamUpdate";
+    public const FIELDS = [
+        "access_key_id" => "s",
+        "bucket" => "s",
+        "delivery_format" => "s",
+        "endpoint" => "s",
+        "prefix" => "s",
+        "region" => "s",
+        "secret_access_key" => "s",
+        "session_token" => "s",
+        "token" => "s",
+    ];
+    public const REQUIRED = [];
+
+    /** @return string|null */
+    public function getAccessKeyId(): ?string
+    {
+        return $this->get("access_key_id");
+    }
+
+    /** @param string|null $value */
+    public function setAccessKeyId(?string $value): static
+    {
+        return $this->set("access_key_id", $value);
+    }
+
+    /** @return string|null */
+    public function getBucket(): ?string
+    {
+        return $this->get("bucket");
+    }
+
+    /** @param string|null $value */
+    public function setBucket(?string $value): static
+    {
+        return $this->set("bucket", $value);
+    }
+
+    /** @return string|null */
+    public function getDeliveryFormat(): ?string
+    {
+        return $this->get("delivery_format");
+    }
+
+    /** @param string|null $value */
+    public function setDeliveryFormat(?string $value): static
+    {
+        return $this->set("delivery_format", $value);
+    }
+
+    /** @return string|null */
+    public function getEndpoint(): ?string
+    {
+        return $this->get("endpoint");
+    }
+
+    /** @param string|null $value */
+    public function setEndpoint(?string $value): static
+    {
+        return $this->set("endpoint", $value);
+    }
+
+    /** @return string|null */
+    public function getPrefix(): ?string
+    {
+        return $this->get("prefix");
+    }
+
+    /** @param string|null $value */
+    public function setPrefix(?string $value): static
+    {
+        return $this->set("prefix", $value);
+    }
+
+    /** @return string|null */
+    public function getRegion(): ?string
+    {
+        return $this->get("region");
+    }
+
+    /** @param string|null $value */
+    public function setRegion(?string $value): static
+    {
+        return $this->set("region", $value);
+    }
+
+    /** @return string|null */
+    public function getSecretAccessKey(): ?string
+    {
+        return $this->get("secret_access_key");
+    }
+
+    /** @param string|null $value */
+    public function setSecretAccessKey(?string $value): static
+    {
+        return $this->set("secret_access_key", $value);
+    }
+
+    /** @return string|null */
+    public function getSessionToken(): ?string
+    {
+        return $this->get("session_token");
+    }
+
+    /** @param string|null $value */
+    public function setSessionToken(?string $value): static
+    {
+        return $this->set("session_token", $value);
+    }
+
+    /** @return string|null */
+    public function getToken(): ?string
+    {
+        return $this->get("token");
+    }
+
+    /** @param string|null $value */
+    public function setToken(?string $value): static
+    {
+        return $this->set("token", $value);
     }
 }
 
@@ -23349,7 +29131,9 @@ final class Member extends Model
         "created_at" => "s",
         "email" => "s",
         "id" => "s",
+        "kept_keys" => "i",
         "object" => "s",
+        "revoked_keys" => "Ls",
         "role" => "s",
     ];
     public const REQUIRED = ["id", "object", "email", "role"];
@@ -23390,6 +29174,18 @@ final class Member extends Model
         return $this->set("id", $value);
     }
 
+    /** @return int|null */
+    public function getKeptKeys(): ?int
+    {
+        return $this->get("kept_keys");
+    }
+
+    /** @param int|null $value */
+    public function setKeptKeys(?int $value): static
+    {
+        return $this->set("kept_keys", $value);
+    }
+
     /** @return string|null */
     public function getObjectValue(): ?string
     {
@@ -23400,6 +29196,18 @@ final class Member extends Model
     public function setObjectValue(?string $value): static
     {
         return $this->set("object", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getRevokedKeys(): ?array
+    {
+        return $this->get("revoked_keys");
+    }
+
+    /** @param list<string>|null $value */
+    public function setRevokedKeys(?array $value): static
+    {
+        return $this->set("revoked_keys", $value);
     }
 
     /** @return string|null */
@@ -23479,9 +29287,22 @@ final class MemberUpdate extends Model
 {
     public const NAME = "MemberUpdate";
     public const FIELDS = [
+        "revoke_keys" => "Ls",
         "role" => "s",
     ];
     public const REQUIRED = ["role"];
+
+    /** @return list<string>|null */
+    public function getRevokeKeys(): ?array
+    {
+        return $this->get("revoke_keys");
+    }
+
+    /** @param list<string>|null $value */
+    public function setRevokeKeys(?array $value): static
+    {
+        return $this->set("revoke_keys", $value);
+    }
 
     /** @return string|null */
     public function getRole(): ?string
@@ -25159,6 +30980,7 @@ final class Organization extends Model
         "allowed_intents" => "Ls",
         "consent_screen" => "s",
         "created_at" => "s",
+        "domain_verified" => "b",
         "external_id" => "?s",
         "id" => "s",
         "legacy_ids" => "Ds",
@@ -25204,6 +31026,18 @@ final class Organization extends Model
     public function setCreatedAt(?string $value): static
     {
         return $this->set("created_at", $value);
+    }
+
+    /** @return bool|null */
+    public function getDomainVerified(): ?bool
+    {
+        return $this->get("domain_verified");
+    }
+
+    /** @param bool|null $value */
+    public function setDomainVerified(?bool $value): static
+    {
+        return $this->set("domain_verified", $value);
     }
 
     /** @return string|null */
@@ -28683,12 +34517,26 @@ final class PlanUsage extends Model
 {
     public const NAME = "PlanUsage";
     public const FIELDS = [
+        "api_rate" => "MPlanUsageAPIRate",
         "limits" => "LMPlanUsageLimit",
         "month" => "s",
         "object" => "s",
         "plan" => "s",
+        "project" => "MPlanUsageProject",
     ];
     public const REQUIRED = ["object", "plan", "month", "limits"];
+
+    /** @return PlanUsageAPIRate|null */
+    public function getApiRate(): ?PlanUsageAPIRate
+    {
+        return $this->get("api_rate");
+    }
+
+    /** @param PlanUsageAPIRate|null $value */
+    public function setApiRate(?PlanUsageAPIRate $value): static
+    {
+        return $this->set("api_rate", $value);
+    }
 
     /** @return list<PlanUsageLimit>|null */
     public function getLimits(): ?array
@@ -28736,6 +34584,159 @@ final class PlanUsage extends Model
     public function setPlan(?string $value): static
     {
         return $this->set("plan", $value);
+    }
+
+    /** @return PlanUsageProject|null */
+    public function getProject(): ?PlanUsageProject
+    {
+        return $this->get("project");
+    }
+
+    /** @param PlanUsageProject|null $value */
+    public function setProject(?PlanUsageProject $value): static
+    {
+        return $this->set("project", $value);
+    }
+}
+
+final class PlanUsageAPIRate extends Model
+{
+    public const NAME = "PlanUsageAPIRate";
+    public const FIELDS = [
+        "burst" => "i",
+        "requests_per_second" => "i",
+    ];
+    public const REQUIRED = ["requests_per_second", "burst"];
+
+    /** @return int|null */
+    public function getBurst(): ?int
+    {
+        return $this->get("burst");
+    }
+
+    /** @param int|null $value */
+    public function setBurst(?int $value): static
+    {
+        return $this->set("burst", $value);
+    }
+
+    /** @return int|null */
+    public function getRequestsPerSecond(): ?int
+    {
+        return $this->get("requests_per_second");
+    }
+
+    /** @param int|null $value */
+    public function setRequestsPerSecond(?int $value): static
+    {
+        return $this->set("requests_per_second", $value);
+    }
+}
+
+final class PlanUsageCustomDomains extends Model
+{
+    public const NAME = "PlanUsageCustomDomains";
+    public const FIELDS = [
+        "extra" => "i",
+        "included" => "i",
+        "used" => "i",
+    ];
+    public const REQUIRED = ["used", "included", "extra"];
+
+    /** @return int|null */
+    public function getExtra(): ?int
+    {
+        return $this->get("extra");
+    }
+
+    /** @param int|null $value */
+    public function setExtra(?int $value): static
+    {
+        return $this->set("extra", $value);
+    }
+
+    /** @return int|null */
+    public function getIncluded(): ?int
+    {
+        return $this->get("included");
+    }
+
+    /** @param int|null $value */
+    public function setIncluded(?int $value): static
+    {
+        return $this->set("included", $value);
+    }
+
+    /** @return int|null */
+    public function getUsed(): ?int
+    {
+        return $this->get("used");
+    }
+
+    /** @param int|null $value */
+    public function setUsed(?int $value): static
+    {
+        return $this->set("used", $value);
+    }
+}
+
+final class PlanUsageEmails extends Model
+{
+    public const NAME = "PlanUsageEmails";
+    public const FIELDS = [
+        "included" => "i",
+        "prepaid_full" => "i",
+        "prepaid_left" => "i",
+        "used" => "i",
+    ];
+    public const REQUIRED = ["used", "included", "prepaid_left", "prepaid_full"];
+
+    /** @return int|null */
+    public function getIncluded(): ?int
+    {
+        return $this->get("included");
+    }
+
+    /** @param int|null $value */
+    public function setIncluded(?int $value): static
+    {
+        return $this->set("included", $value);
+    }
+
+    /** @return int|null */
+    public function getPrepaidFull(): ?int
+    {
+        return $this->get("prepaid_full");
+    }
+
+    /** @param int|null $value */
+    public function setPrepaidFull(?int $value): static
+    {
+        return $this->set("prepaid_full", $value);
+    }
+
+    /** @return int|null */
+    public function getPrepaidLeft(): ?int
+    {
+        return $this->get("prepaid_left");
+    }
+
+    /** @param int|null $value */
+    public function setPrepaidLeft(?int $value): static
+    {
+        return $this->set("prepaid_left", $value);
+    }
+
+    /** @return int|null */
+    public function getUsed(): ?int
+    {
+        return $this->get("used");
+    }
+
+    /** @param int|null $value */
+    public function setUsed(?int $value): static
+    {
+        return $this->set("used", $value);
     }
 }
 
@@ -28809,6 +34810,87 @@ final class PlanUsageLimit extends Model
     public function setUsed(?int $value): static
     {
         return $this->set("used", $value);
+    }
+}
+
+final class PlanUsageProject extends Model
+{
+    public const NAME = "PlanUsageProject";
+    public const FIELDS = [
+        "custom_domains" => "MPlanUsageCustomDomains",
+        "emails" => "MPlanUsageEmails",
+        "vault_storage" => "MPlanUsageVaultStorage",
+    ];
+    public const REQUIRED = [];
+
+    /** @return PlanUsageCustomDomains|null */
+    public function getCustomDomains(): ?PlanUsageCustomDomains
+    {
+        return $this->get("custom_domains");
+    }
+
+    /** @param PlanUsageCustomDomains|null $value */
+    public function setCustomDomains(?PlanUsageCustomDomains $value): static
+    {
+        return $this->set("custom_domains", $value);
+    }
+
+    /** @return PlanUsageEmails|null */
+    public function getEmails(): ?PlanUsageEmails
+    {
+        return $this->get("emails");
+    }
+
+    /** @param PlanUsageEmails|null $value */
+    public function setEmails(?PlanUsageEmails $value): static
+    {
+        return $this->set("emails", $value);
+    }
+
+    /** @return PlanUsageVaultStorage|null */
+    public function getVaultStorage(): ?PlanUsageVaultStorage
+    {
+        return $this->get("vault_storage");
+    }
+
+    /** @param PlanUsageVaultStorage|null $value */
+    public function setVaultStorage(?PlanUsageVaultStorage $value): static
+    {
+        return $this->set("vault_storage", $value);
+    }
+}
+
+final class PlanUsageVaultStorage extends Model
+{
+    public const NAME = "PlanUsageVaultStorage";
+    public const FIELDS = [
+        "included_bytes" => "i",
+        "used_bytes" => "i",
+    ];
+    public const REQUIRED = ["used_bytes", "included_bytes"];
+
+    /** @return int|null */
+    public function getIncludedBytes(): ?int
+    {
+        return $this->get("included_bytes");
+    }
+
+    /** @param int|null $value */
+    public function setIncludedBytes(?int $value): static
+    {
+        return $this->set("included_bytes", $value);
+    }
+
+    /** @return int|null */
+    public function getUsedBytes(): ?int
+    {
+        return $this->get("used_bytes");
+    }
+
+    /** @param int|null $value */
+    public function setUsedBytes(?int $value): static
+    {
+        return $this->set("used_bytes", $value);
     }
 }
 
@@ -30750,6 +36832,217 @@ final class PortalLinkInfoList extends Model
     public function setNextCursor(?string $value): static
     {
         return $this->set("next_cursor", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+}
+
+final class PortalLogStream extends Model
+{
+    public const NAME = "PortalLogStream";
+    public const FIELDS = [
+        "bucket" => "s",
+        "created_at" => "s",
+        "delivered_bytes" => "s",
+        "delivery_format" => "s",
+        "endpoint" => "s",
+        "id" => "s",
+        "object" => "s",
+        "organization" => "s",
+        "prefix" => "s",
+        "region" => "s",
+        "state" => "s",
+        "type" => "s",
+        "usage_month" => "s",
+    ];
+    public const REQUIRED = ["id", "object", "type", "created_at", "usage_month", "delivered_bytes", "state"];
+
+    /** @return string|null */
+    public function getBucket(): ?string
+    {
+        return $this->get("bucket");
+    }
+
+    /** @param string|null $value */
+    public function setBucket(?string $value): static
+    {
+        return $this->set("bucket", $value);
+    }
+
+    /** @return string|null */
+    public function getCreatedAt(): ?string
+    {
+        return $this->get("created_at");
+    }
+
+    /** @param string|null $value */
+    public function setCreatedAt(?string $value): static
+    {
+        return $this->set("created_at", $value);
+    }
+
+    /** @return string|null */
+    public function getDeliveredBytes(): ?string
+    {
+        return $this->get("delivered_bytes");
+    }
+
+    /** @param string|null $value */
+    public function setDeliveredBytes(?string $value): static
+    {
+        return $this->set("delivered_bytes", $value);
+    }
+
+    /** @return string|null */
+    public function getDeliveryFormat(): ?string
+    {
+        return $this->get("delivery_format");
+    }
+
+    /** @param string|null $value */
+    public function setDeliveryFormat(?string $value): static
+    {
+        return $this->set("delivery_format", $value);
+    }
+
+    /** @return string|null */
+    public function getEndpoint(): ?string
+    {
+        return $this->get("endpoint");
+    }
+
+    /** @param string|null $value */
+    public function setEndpoint(?string $value): static
+    {
+        return $this->set("endpoint", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getOrganization(): ?string
+    {
+        return $this->get("organization");
+    }
+
+    /** @param string|null $value */
+    public function setOrganization(?string $value): static
+    {
+        return $this->set("organization", $value);
+    }
+
+    /** @return string|null */
+    public function getPrefix(): ?string
+    {
+        return $this->get("prefix");
+    }
+
+    /** @param string|null $value */
+    public function setPrefix(?string $value): static
+    {
+        return $this->set("prefix", $value);
+    }
+
+    /** @return string|null */
+    public function getRegion(): ?string
+    {
+        return $this->get("region");
+    }
+
+    /** @param string|null $value */
+    public function setRegion(?string $value): static
+    {
+        return $this->set("region", $value);
+    }
+
+    /** @return string|null */
+    public function getState(): ?string
+    {
+        return $this->get("state");
+    }
+
+    /** @param string|null $value */
+    public function setState(?string $value): static
+    {
+        return $this->set("state", $value);
+    }
+
+    /** @return string|null */
+    public function getType(): ?string
+    {
+        return $this->get("type");
+    }
+
+    /** @param string|null $value */
+    public function setType(?string $value): static
+    {
+        return $this->set("type", $value);
+    }
+
+    /** @return string|null */
+    public function getUsageMonth(): ?string
+    {
+        return $this->get("usage_month");
+    }
+
+    /** @param string|null $value */
+    public function setUsageMonth(?string $value): static
+    {
+        return $this->set("usage_month", $value);
+    }
+}
+
+final class PortalLogStreamList extends Model
+{
+    public const NAME = "PortalLogStreamList";
+    public const FIELDS = [
+        "data" => "LMPortalLogStream",
+        "object" => "s",
+    ];
+    public const REQUIRED = ["object", "data"];
+
+    /** @return list<PortalLogStream>|null */
+    public function getData(): ?array
+    {
+        return $this->get("data");
+    }
+
+    /** @param list<PortalLogStream>|null $value */
+    public function setData(?array $value): static
+    {
+        return $this->set("data", $value);
     }
 
     /** @return string|null */
@@ -34198,6 +40491,7 @@ final class SPKeyRotation extends Model
     public const FIELDS = [
         "acknowledged_at" => "s",
         "activated_at" => "s",
+        "cancelled_at" => "s",
         "confirmed_at" => "s",
         "connection" => "s",
         "created_at" => "s",
@@ -34208,6 +40502,7 @@ final class SPKeyRotation extends Model
         "object" => "s",
         "pending_reasons" => "Ls",
         "previous_key" => "MSPKeyRotationPublicKey",
+        "restart_required" => "b",
         "retired_at" => "s",
         "rolled_back_at" => "s",
         "state" => "s",
@@ -34240,6 +40535,18 @@ final class SPKeyRotation extends Model
     public function setActivatedAt(?string $value): static
     {
         return $this->set("activated_at", $value);
+    }
+
+    /** @return string|null */
+    public function getCancelledAt(): ?string
+    {
+        return $this->get("cancelled_at");
+    }
+
+    /** @param string|null $value */
+    public function setCancelledAt(?string $value): static
+    {
+        return $this->set("cancelled_at", $value);
     }
 
     /** @return string|null */
@@ -34362,6 +40669,18 @@ final class SPKeyRotation extends Model
         return $this->set("previous_key", $value);
     }
 
+    /** @return bool|null */
+    public function getRestartRequired(): ?bool
+    {
+        return $this->get("restart_required");
+    }
+
+    /** @param bool|null $value */
+    public function setRestartRequired(?bool $value): static
+    {
+        return $this->set("restart_required", $value);
+    }
+
     /** @return string|null */
     public function getRetiredAt(): ?string
     {
@@ -34468,6 +40787,53 @@ final class SPKeyRotationAction extends Model
     }
 }
 
+final class SPKeyRotationImport extends Model
+{
+    public const NAME = "SPKeyRotationImport";
+    public const FIELDS = [
+        "certificate" => "s",
+        "confirm_no_it_contact" => "b",
+        "private_key" => "s",
+    ];
+    public const REQUIRED = ["private_key", "certificate"];
+
+    /** @return string|null */
+    public function getCertificate(): ?string
+    {
+        return $this->get("certificate");
+    }
+
+    /** @param string|null $value */
+    public function setCertificate(?string $value): static
+    {
+        return $this->set("certificate", $value);
+    }
+
+    /** @return bool|null */
+    public function getConfirmNoItContact(): ?bool
+    {
+        return $this->get("confirm_no_it_contact");
+    }
+
+    /** @param bool|null $value */
+    public function setConfirmNoItContact(?bool $value): static
+    {
+        return $this->set("confirm_no_it_contact", $value);
+    }
+
+    /** @return string|null */
+    public function getPrivateKey(): ?string
+    {
+        return $this->get("private_key");
+    }
+
+    /** @param string|null $value */
+    public function setPrivateKey(?string $value): static
+    {
+        return $this->set("private_key", $value);
+    }
+}
+
 final class SPKeyRotationPublicKey extends Model
 {
     public const NAME = "SPKeyRotationPublicKey";
@@ -34512,6 +40878,27 @@ final class SPKeyRotationPublicKey extends Model
     public function setKeyId(?string $value): static
     {
         return $this->set("key_id", $value);
+    }
+}
+
+final class SPKeyRotationSchedule extends Model
+{
+    public const NAME = "SPKeyRotationSchedule";
+    public const FIELDS = [
+        "confirm_no_it_contact" => "b",
+    ];
+    public const REQUIRED = [];
+
+    /** @return bool|null */
+    public function getConfirmNoItContact(): ?bool
+    {
+        return $this->get("confirm_no_it_contact");
+    }
+
+    /** @param bool|null $value */
+    public function setConfirmNoItContact(?bool $value): static
+    {
+        return $this->set("confirm_no_it_contact", $value);
     }
 }
 
@@ -35861,6 +42248,131 @@ final class SearchResultList extends Model
     }
 }
 
+final class SenderDnsMissingRecord extends Model
+{
+    public const NAME = "SenderDnsMissingRecord";
+    public const FIELDS = [
+        "name" => "s",
+        "type" => "s",
+    ];
+    public const REQUIRED = ["type", "name"];
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getType(): ?string
+    {
+        return $this->get("type");
+    }
+
+    /** @param string|null $value */
+    public function setType(?string $value): static
+    {
+        return $this->set("type", $value);
+    }
+}
+
+final class SenderDnsStatus extends Model
+{
+    public const NAME = "SenderDnsStatus";
+    public const FIELDS = [
+        "checked_at" => "j",
+        "failing_since" => "j",
+        "failure" => "s",
+        "missing_records" => "LMSenderDnsMissingRecord",
+        "state" => "s",
+        "usable_until" => "j",
+        "verified_at" => "j",
+    ];
+    public const REQUIRED = ["state"];
+
+    public function getCheckedAt(): mixed
+    {
+        return $this->get("checked_at");
+    }
+
+    public function setCheckedAt(mixed $value): static
+    {
+        return $this->set("checked_at", $value);
+    }
+
+    public function getFailingSince(): mixed
+    {
+        return $this->get("failing_since");
+    }
+
+    public function setFailingSince(mixed $value): static
+    {
+        return $this->set("failing_since", $value);
+    }
+
+    /** @return string|null */
+    public function getFailure(): ?string
+    {
+        return $this->get("failure");
+    }
+
+    /** @param string|null $value */
+    public function setFailure(?string $value): static
+    {
+        return $this->set("failure", $value);
+    }
+
+    /** @return list<SenderDnsMissingRecord>|null */
+    public function getMissingRecords(): ?array
+    {
+        return $this->get("missing_records");
+    }
+
+    /** @param list<SenderDnsMissingRecord>|null $value */
+    public function setMissingRecords(?array $value): static
+    {
+        return $this->set("missing_records", $value);
+    }
+
+    /** @return string|null */
+    public function getState(): ?string
+    {
+        return $this->get("state");
+    }
+
+    /** @param string|null $value */
+    public function setState(?string $value): static
+    {
+        return $this->set("state", $value);
+    }
+
+    public function getUsableUntil(): mixed
+    {
+        return $this->get("usable_until");
+    }
+
+    public function setUsableUntil(mixed $value): static
+    {
+        return $this->set("usable_until", $value);
+    }
+
+    public function getVerifiedAt(): mixed
+    {
+        return $this->get("verified_at");
+    }
+
+    public function setVerifiedAt(mixed $value): static
+    {
+        return $this->set("verified_at", $value);
+    }
+}
+
 final class SessionMigrateRequest extends Model
 {
     public const NAME = "SessionMigrateRequest";
@@ -36184,11 +42696,17 @@ final class SignInHook extends Model
     public const NAME = "SignInHook";
     public const FIELDS = [
         "created_at" => "s",
+        "delivery" => "MSignInHookDeliveryStatus",
         "enabled" => "b",
         "fail_mode" => "s",
         "id" => "s",
+        "latency" => "MSignInHookLatency",
+        "name" => "s",
         "object" => "s",
+        "paused_until" => "j",
         "point" => "s",
+        "position" => "i",
+        "previous_secret_expires_at" => "j",
         "timeout_ms" => "i",
         "updated_at" => "s",
         "url" => "s",
@@ -36205,6 +42723,18 @@ final class SignInHook extends Model
     public function setCreatedAt(?string $value): static
     {
         return $this->set("created_at", $value);
+    }
+
+    /** @return SignInHookDeliveryStatus|null */
+    public function getDelivery(): ?SignInHookDeliveryStatus
+    {
+        return $this->get("delivery");
+    }
+
+    /** @param SignInHookDeliveryStatus|null $value */
+    public function setDelivery(?SignInHookDeliveryStatus $value): static
+    {
+        return $this->set("delivery", $value);
     }
 
     /** @return bool|null */
@@ -36243,6 +42773,30 @@ final class SignInHook extends Model
         return $this->set("id", $value);
     }
 
+    /** @return SignInHookLatency|null */
+    public function getLatency(): ?SignInHookLatency
+    {
+        return $this->get("latency");
+    }
+
+    /** @param SignInHookLatency|null $value */
+    public function setLatency(?SignInHookLatency $value): static
+    {
+        return $this->set("latency", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
     /** @return string|null */
     public function getObjectValue(): ?string
     {
@@ -36255,6 +42809,16 @@ final class SignInHook extends Model
         return $this->set("object", $value);
     }
 
+    public function getPausedUntil(): mixed
+    {
+        return $this->get("paused_until");
+    }
+
+    public function setPausedUntil(mixed $value): static
+    {
+        return $this->set("paused_until", $value);
+    }
+
     /** @return string|null */
     public function getPoint(): ?string
     {
@@ -36265,6 +42829,28 @@ final class SignInHook extends Model
     public function setPoint(?string $value): static
     {
         return $this->set("point", $value);
+    }
+
+    /** @return int|null */
+    public function getPosition(): ?int
+    {
+        return $this->get("position");
+    }
+
+    /** @param int|null $value */
+    public function setPosition(?int $value): static
+    {
+        return $this->set("position", $value);
+    }
+
+    public function getPreviousSecretExpiresAt(): mixed
+    {
+        return $this->get("previous_secret_expires_at");
+    }
+
+    public function setPreviousSecretExpiresAt(mixed $value): static
+    {
+        return $this->set("previous_secret_expires_at", $value);
     }
 
     /** @return int|null */
@@ -36310,7 +42896,9 @@ final class SignInHookCreate extends Model
     public const FIELDS = [
         "enabled" => "b",
         "fail_mode" => "s",
+        "name" => "s",
         "point" => "s",
+        "position" => "i",
         "timeout_ms" => "i",
         "url" => "s",
     ];
@@ -36341,6 +42929,18 @@ final class SignInHookCreate extends Model
     }
 
     /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
     public function getPoint(): ?string
     {
         return $this->get("point");
@@ -36350,6 +42950,18 @@ final class SignInHookCreate extends Model
     public function setPoint(?string $value): static
     {
         return $this->set("point", $value);
+    }
+
+    /** @return int|null */
+    public function getPosition(): ?int
+    {
+        return $this->get("position");
+    }
+
+    /** @param int|null $value */
+    public function setPosition(?int $value): static
+    {
+        return $this->set("position", $value);
     }
 
     /** @return int|null */
@@ -36382,6 +42994,7 @@ final class SignInHookDelivery extends Model
     public const NAME = "SignInHookDelivery";
     public const FIELDS = [
         "attempts" => "i",
+        "cause" => "s",
         "connection_id" => "s",
         "created_at" => "s",
         "duration_ms" => "?i",
@@ -36407,6 +43020,18 @@ final class SignInHookDelivery extends Model
     public function setAttempts(?int $value): static
     {
         return $this->set("attempts", $value);
+    }
+
+    /** @return string|null */
+    public function getCause(): ?string
+    {
+        return $this->get("cause");
+    }
+
+    /** @param string|null $value */
+    public function setCause(?string $value): static
+    {
+        return $this->set("cause", $value);
     }
 
     /** @return string|null */
@@ -36614,11 +43239,158 @@ final class SignInHookDeliveryList extends Model
     }
 }
 
+final class SignInHookDeliveryStatus extends Model
+{
+    public const NAME = "SignInHookDeliveryStatus";
+    public const FIELDS = [
+        "attempts" => "i",
+        "failing_since" => "s",
+        "last_cause" => "s",
+        "last_status_code" => "i",
+        "next_attempt_at" => "s",
+        "state" => "s",
+    ];
+    public const REQUIRED = ["state"];
+
+    /** @return int|null */
+    public function getAttempts(): ?int
+    {
+        return $this->get("attempts");
+    }
+
+    /** @param int|null $value */
+    public function setAttempts(?int $value): static
+    {
+        return $this->set("attempts", $value);
+    }
+
+    /** @return string|null */
+    public function getFailingSince(): ?string
+    {
+        return $this->get("failing_since");
+    }
+
+    /** @param string|null $value */
+    public function setFailingSince(?string $value): static
+    {
+        return $this->set("failing_since", $value);
+    }
+
+    /** @return string|null */
+    public function getLastCause(): ?string
+    {
+        return $this->get("last_cause");
+    }
+
+    /** @param string|null $value */
+    public function setLastCause(?string $value): static
+    {
+        return $this->set("last_cause", $value);
+    }
+
+    /** @return int|null */
+    public function getLastStatusCode(): ?int
+    {
+        return $this->get("last_status_code");
+    }
+
+    /** @param int|null $value */
+    public function setLastStatusCode(?int $value): static
+    {
+        return $this->set("last_status_code", $value);
+    }
+
+    /** @return string|null */
+    public function getNextAttemptAt(): ?string
+    {
+        return $this->get("next_attempt_at");
+    }
+
+    /** @param string|null $value */
+    public function setNextAttemptAt(?string $value): static
+    {
+        return $this->set("next_attempt_at", $value);
+    }
+
+    /** @return string|null */
+    public function getState(): ?string
+    {
+        return $this->get("state");
+    }
+
+    /** @param string|null $value */
+    public function setState(?string $value): static
+    {
+        return $this->set("state", $value);
+    }
+}
+
+final class SignInHookLatency extends Model
+{
+    public const NAME = "SignInHookLatency";
+    public const FIELDS = [
+        "calls" => "i",
+        "failures" => "i",
+        "p50_ms" => "i",
+        "p95_ms" => "i",
+    ];
+    public const REQUIRED = ["p50_ms", "p95_ms", "calls", "failures"];
+
+    /** @return int|null */
+    public function getCalls(): ?int
+    {
+        return $this->get("calls");
+    }
+
+    /** @param int|null $value */
+    public function setCalls(?int $value): static
+    {
+        return $this->set("calls", $value);
+    }
+
+    /** @return int|null */
+    public function getFailures(): ?int
+    {
+        return $this->get("failures");
+    }
+
+    /** @param int|null $value */
+    public function setFailures(?int $value): static
+    {
+        return $this->set("failures", $value);
+    }
+
+    /** @return int|null */
+    public function getP50Ms(): ?int
+    {
+        return $this->get("p50_ms");
+    }
+
+    /** @param int|null $value */
+    public function setP50Ms(?int $value): static
+    {
+        return $this->set("p50_ms", $value);
+    }
+
+    /** @return int|null */
+    public function getP95Ms(): ?int
+    {
+        return $this->get("p95_ms");
+    }
+
+    /** @param int|null $value */
+    public function setP95Ms(?int $value): static
+    {
+        return $this->set("p95_ms", $value);
+    }
+}
+
 final class SignInHookList extends Model
 {
     public const NAME = "SignInHookList";
     public const FIELDS = [
         "data" => "LMSignInHook",
+        "limit" => "i",
     ];
     public const REQUIRED = ["data"];
 
@@ -36632,6 +43404,18 @@ final class SignInHookList extends Model
     public function setData(?array $value): static
     {
         return $this->set("data", $value);
+    }
+
+    /** @return int|null */
+    public function getLimit(): ?int
+    {
+        return $this->get("limit");
+    }
+
+    /** @param int|null $value */
+    public function setLimit(?int $value): static
+    {
+        return $this->set("limit", $value);
     }
 }
 
@@ -36727,6 +43511,8 @@ final class SignInHookUpdate extends Model
     public const FIELDS = [
         "enabled" => "b",
         "fail_mode" => "s",
+        "name" => "s",
+        "position" => "i",
         "timeout_ms" => "i",
         "url" => "s",
     ];
@@ -36754,6 +43540,30 @@ final class SignInHookUpdate extends Model
     public function setFailMode(?string $value): static
     {
         return $this->set("fail_mode", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return int|null */
+    public function getPosition(): ?int
+    {
+        return $this->get("position");
+    }
+
+    /** @param int|null $value */
+    public function setPosition(?int $value): static
+    {
+        return $this->set("position", $value);
     }
 
     /** @return int|null */
@@ -36786,11 +43596,17 @@ final class SignInHookWithSecret extends Model
     public const NAME = "SignInHookWithSecret";
     public const FIELDS = [
         "created_at" => "s",
+        "delivery" => "MSignInHookDeliveryStatus",
         "enabled" => "b",
         "fail_mode" => "s",
         "id" => "s",
+        "latency" => "MSignInHookLatency",
+        "name" => "s",
         "object" => "s",
+        "paused_until" => "j",
         "point" => "s",
+        "position" => "i",
+        "previous_secret_expires_at" => "j",
         "secret" => "s",
         "timeout_ms" => "i",
         "updated_at" => "s",
@@ -36808,6 +43624,18 @@ final class SignInHookWithSecret extends Model
     public function setCreatedAt(?string $value): static
     {
         return $this->set("created_at", $value);
+    }
+
+    /** @return SignInHookDeliveryStatus|null */
+    public function getDelivery(): ?SignInHookDeliveryStatus
+    {
+        return $this->get("delivery");
+    }
+
+    /** @param SignInHookDeliveryStatus|null $value */
+    public function setDelivery(?SignInHookDeliveryStatus $value): static
+    {
+        return $this->set("delivery", $value);
     }
 
     /** @return bool|null */
@@ -36846,6 +43674,30 @@ final class SignInHookWithSecret extends Model
         return $this->set("id", $value);
     }
 
+    /** @return SignInHookLatency|null */
+    public function getLatency(): ?SignInHookLatency
+    {
+        return $this->get("latency");
+    }
+
+    /** @param SignInHookLatency|null $value */
+    public function setLatency(?SignInHookLatency $value): static
+    {
+        return $this->set("latency", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
     /** @return string|null */
     public function getObjectValue(): ?string
     {
@@ -36858,6 +43710,16 @@ final class SignInHookWithSecret extends Model
         return $this->set("object", $value);
     }
 
+    public function getPausedUntil(): mixed
+    {
+        return $this->get("paused_until");
+    }
+
+    public function setPausedUntil(mixed $value): static
+    {
+        return $this->set("paused_until", $value);
+    }
+
     /** @return string|null */
     public function getPoint(): ?string
     {
@@ -36868,6 +43730,28 @@ final class SignInHookWithSecret extends Model
     public function setPoint(?string $value): static
     {
         return $this->set("point", $value);
+    }
+
+    /** @return int|null */
+    public function getPosition(): ?int
+    {
+        return $this->get("position");
+    }
+
+    /** @param int|null $value */
+    public function setPosition(?int $value): static
+    {
+        return $this->set("position", $value);
+    }
+
+    public function getPreviousSecretExpiresAt(): mixed
+    {
+        return $this->get("previous_secret_expires_at");
+    }
+
+    public function setPreviousSecretExpiresAt(mixed $value): static
+    {
+        return $this->set("previous_secret_expires_at", $value);
     }
 
     /** @return string|null */
@@ -36976,6 +43860,235 @@ final class SignInList extends Model
     public function setObjectValue(?string $value): static
     {
         return $this->set("object", $value);
+    }
+}
+
+final class SignInMetrics extends Model
+{
+    public const NAME = "SignInMetrics";
+    public const FIELDS = [
+        "bucket_seconds" => "i",
+        "connection" => "?s",
+        "environment" => "s",
+        "from" => "s",
+        "object" => "s",
+        "organization" => "?s",
+        "own_share_ms" => "?i",
+        "p95_ms" => "?i",
+        "previous_from" => "s",
+        "previous_success_rate" => "?n",
+        "previous_total" => "i",
+        "range" => "s",
+        "series" => "LMDashboardCountBucket",
+        "succeeded" => "i",
+        "success_rate" => "?n",
+        "to" => "s",
+        "total" => "i",
+    ];
+    public const REQUIRED = ["object", "environment", "connection", "organization", "range", "bucket_seconds", "from", "to", "previous_from", "total", "succeeded", "previous_total", "success_rate", "previous_success_rate", "series", "p95_ms", "own_share_ms"];
+
+    /** @return int|null */
+    public function getBucketSeconds(): ?int
+    {
+        return $this->get("bucket_seconds");
+    }
+
+    /** @param int|null $value */
+    public function setBucketSeconds(?int $value): static
+    {
+        return $this->set("bucket_seconds", $value);
+    }
+
+    /** @return string|null */
+    public function getConnection(): ?string
+    {
+        return $this->get("connection");
+    }
+
+    /** @param string|null $value */
+    public function setConnection(?string $value): static
+    {
+        return $this->set("connection", $value);
+    }
+
+    /** @return string|null */
+    public function getEnvironment(): ?string
+    {
+        return $this->get("environment");
+    }
+
+    /** @param string|null $value */
+    public function setEnvironment(?string $value): static
+    {
+        return $this->set("environment", $value);
+    }
+
+    /** @return string|null */
+    public function getFrom(): ?string
+    {
+        return $this->get("from");
+    }
+
+    /** @param string|null $value */
+    public function setFrom(?string $value): static
+    {
+        return $this->set("from", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getOrganization(): ?string
+    {
+        return $this->get("organization");
+    }
+
+    /** @param string|null $value */
+    public function setOrganization(?string $value): static
+    {
+        return $this->set("organization", $value);
+    }
+
+    /** @return int|null */
+    public function getOwnShareMs(): ?int
+    {
+        return $this->get("own_share_ms");
+    }
+
+    /** @param int|null $value */
+    public function setOwnShareMs(?int $value): static
+    {
+        return $this->set("own_share_ms", $value);
+    }
+
+    /** @return int|null */
+    public function getP95Ms(): ?int
+    {
+        return $this->get("p95_ms");
+    }
+
+    /** @param int|null $value */
+    public function setP95Ms(?int $value): static
+    {
+        return $this->set("p95_ms", $value);
+    }
+
+    /** @return string|null */
+    public function getPreviousFrom(): ?string
+    {
+        return $this->get("previous_from");
+    }
+
+    /** @param string|null $value */
+    public function setPreviousFrom(?string $value): static
+    {
+        return $this->set("previous_from", $value);
+    }
+
+    /** @return float|null */
+    public function getPreviousSuccessRate(): ?float
+    {
+        return $this->get("previous_success_rate");
+    }
+
+    /** @param float|null $value */
+    public function setPreviousSuccessRate(?float $value): static
+    {
+        return $this->set("previous_success_rate", $value);
+    }
+
+    /** @return int|null */
+    public function getPreviousTotal(): ?int
+    {
+        return $this->get("previous_total");
+    }
+
+    /** @param int|null $value */
+    public function setPreviousTotal(?int $value): static
+    {
+        return $this->set("previous_total", $value);
+    }
+
+    /** @return string|null */
+    public function getRange(): ?string
+    {
+        return $this->get("range");
+    }
+
+    /** @param string|null $value */
+    public function setRange(?string $value): static
+    {
+        return $this->set("range", $value);
+    }
+
+    /** @return list<DashboardCountBucket>|null */
+    public function getSeries(): ?array
+    {
+        return $this->get("series");
+    }
+
+    /** @param list<DashboardCountBucket>|null $value */
+    public function setSeries(?array $value): static
+    {
+        return $this->set("series", $value);
+    }
+
+    /** @return int|null */
+    public function getSucceeded(): ?int
+    {
+        return $this->get("succeeded");
+    }
+
+    /** @param int|null $value */
+    public function setSucceeded(?int $value): static
+    {
+        return $this->set("succeeded", $value);
+    }
+
+    /** @return float|null */
+    public function getSuccessRate(): ?float
+    {
+        return $this->get("success_rate");
+    }
+
+    /** @param float|null $value */
+    public function setSuccessRate(?float $value): static
+    {
+        return $this->set("success_rate", $value);
+    }
+
+    /** @return string|null */
+    public function getTo(): ?string
+    {
+        return $this->get("to");
+    }
+
+    /** @param string|null $value */
+    public function setTo(?string $value): static
+    {
+        return $this->set("to", $value);
+    }
+
+    /** @return int|null */
+    public function getTotal(): ?int
+    {
+        return $this->get("total");
+    }
+
+    /** @param int|null $value */
+    public function setTotal(?int $value): static
+    {
+        return $this->set("total", $value);
     }
 }
 
@@ -37824,21 +44937,59 @@ final class SocialProviderUpdate extends Model
     }
 }
 
+final class SsfDeliveryError extends Model
+{
+    public const NAME = "SsfDeliveryError";
+    public const FIELDS = [
+        "code" => "s",
+        "http_status" => "i",
+    ];
+    public const REQUIRED = ["code"];
+
+    /** @return string|null */
+    public function getCode(): ?string
+    {
+        return $this->get("code");
+    }
+
+    /** @param string|null $value */
+    public function setCode(?string $value): static
+    {
+        return $this->set("code", $value);
+    }
+
+    /** @return int|null */
+    public function getHttpStatus(): ?int
+    {
+        return $this->get("http_status");
+    }
+
+    /** @param int|null $value */
+    public function setHttpStatus(?int $value): static
+    {
+        return $this->set("http_status", $value);
+    }
+}
+
 final class SsfStream extends Model
 {
     public const NAME = "SsfStream";
     public const FIELDS = [
         "audience" => "s",
         "created_at" => "s",
+        "delivery_error" => "MSsfDeliveryError",
+        "delivery_failing_since" => "s",
         "delivery_method" => "s",
         "delivery_url" => "s",
         "description" => "s",
         "events_delivered" => "Ls",
         "events_requested" => "Ls",
+        "events_set_aside" => "i",
         "has_authorization_header" => "b",
         "id" => "s",
         "object" => "s",
         "status" => "s",
+        "status_reason" => "s",
         "updated_at" => "s",
     ];
     public const REQUIRED = ["id", "object", "audience", "delivery_method", "delivery_url", "events_requested", "events_delivered", "status", "created_at", "updated_at"];
@@ -37865,6 +45016,30 @@ final class SsfStream extends Model
     public function setCreatedAt(?string $value): static
     {
         return $this->set("created_at", $value);
+    }
+
+    /** @return SsfDeliveryError|null */
+    public function getDeliveryError(): ?SsfDeliveryError
+    {
+        return $this->get("delivery_error");
+    }
+
+    /** @param SsfDeliveryError|null $value */
+    public function setDeliveryError(?SsfDeliveryError $value): static
+    {
+        return $this->set("delivery_error", $value);
+    }
+
+    /** @return string|null */
+    public function getDeliveryFailingSince(): ?string
+    {
+        return $this->get("delivery_failing_since");
+    }
+
+    /** @param string|null $value */
+    public function setDeliveryFailingSince(?string $value): static
+    {
+        return $this->set("delivery_failing_since", $value);
     }
 
     /** @return string|null */
@@ -37927,6 +45102,18 @@ final class SsfStream extends Model
         return $this->set("events_requested", $value);
     }
 
+    /** @return int|null */
+    public function getEventsSetAside(): ?int
+    {
+        return $this->get("events_set_aside");
+    }
+
+    /** @param int|null $value */
+    public function setEventsSetAside(?int $value): static
+    {
+        return $this->set("events_set_aside", $value);
+    }
+
     /** @return bool|null */
     public function getHasAuthorizationHeader(): ?bool
     {
@@ -37973,6 +45160,18 @@ final class SsfStream extends Model
     public function setStatus(?string $value): static
     {
         return $this->set("status", $value);
+    }
+
+    /** @return string|null */
+    public function getStatusReason(): ?string
+    {
+        return $this->get("status_reason");
+    }
+
+    /** @param string|null $value */
+    public function setStatusReason(?string $value): static
+    {
+        return $this->set("status_reason", $value);
     }
 
     /** @return string|null */
@@ -38376,9 +45575,10 @@ final class SsoToken extends Model
         "access_token" => "s",
         "expires_in" => "i",
         "profile" => "MProfile",
-        "token_type" => "s",
+        "sign_in_id" => "s",
+        "token_type" => "t",
     ];
-    public const REQUIRED = ["access_token", "token_type", "expires_in", "profile"];
+    public const REQUIRED = ["access_token", "token_type", "expires_in", "sign_in_id", "profile"];
 
     /** @return string|null */
     public function getAccessToken(): ?string
@@ -38414,6 +45614,18 @@ final class SsoToken extends Model
     public function setProfile(?Profile $value): static
     {
         return $this->set("profile", $value);
+    }
+
+    /** @return string|null */
+    public function getSignInId(): ?string
+    {
+        return $this->get("sign_in_id");
+    }
+
+    /** @param string|null $value */
+    public function setSignInId(?string $value): static
+    {
+        return $this->set("sign_in_id", $value);
     }
 
     /** @return string|null */
@@ -38567,6 +45779,1218 @@ final class SubprocessorNoticeSubscribe extends Model
     public function setTurnstileToken(?string $value): static
     {
         return $this->set("turnstile_token", $value);
+    }
+}
+
+final class SupportAuthor extends Model
+{
+    public const NAME = "SupportAuthor";
+    public const FIELDS = [
+        "member_id" => "s",
+        "name" => "s",
+        "type" => "s",
+    ];
+    public const REQUIRED = ["type", "name"];
+
+    /** @return string|null */
+    public function getMemberId(): ?string
+    {
+        return $this->get("member_id");
+    }
+
+    /** @param string|null $value */
+    public function setMemberId(?string $value): static
+    {
+        return $this->set("member_id", $value);
+    }
+
+    /** @return string|null */
+    public function getName(): ?string
+    {
+        return $this->get("name");
+    }
+
+    /** @param string|null $value */
+    public function setName(?string $value): static
+    {
+        return $this->set("name", $value);
+    }
+
+    /** @return string|null */
+    public function getType(): ?string
+    {
+        return $this->get("type");
+    }
+
+    /** @param string|null $value */
+    public function setType(?string $value): static
+    {
+        return $this->set("type", $value);
+    }
+}
+
+final class SupportConversation extends Model
+{
+    public const NAME = "SupportConversation";
+    public const FIELDS = [
+        "can_write" => "b",
+        "closed_at" => "s",
+        "closed_reason" => "s",
+        "closes_at" => "s",
+        "environment_id" => "s",
+        "first_answer_by" => "s",
+        "first_answered_at" => "s",
+        "id" => "s",
+        "last_message_at" => "s",
+        "last_seq" => "i",
+        "object" => "s",
+        "project_id" => "s",
+        "read_seq" => "i",
+        "reopen_until" => "s",
+        "sla_claim" => "MSupportSlaClaim",
+        "started_at" => "s",
+        "started_by" => "MSupportAuthor",
+        "status" => "s",
+        "subject" => "s",
+        "support_read_seq" => "i",
+        "topic" => "s",
+        "unread_count" => "i",
+        "urgent" => "b",
+    ];
+    public const REQUIRED = ["object", "id", "subject", "topic", "urgent", "status", "started_by", "started_at", "last_message_at", "last_seq", "unread_count", "read_seq", "support_read_seq", "can_write"];
+
+    /** @return bool|null */
+    public function getCanWrite(): ?bool
+    {
+        return $this->get("can_write");
+    }
+
+    /** @param bool|null $value */
+    public function setCanWrite(?bool $value): static
+    {
+        return $this->set("can_write", $value);
+    }
+
+    /** @return string|null */
+    public function getClosedAt(): ?string
+    {
+        return $this->get("closed_at");
+    }
+
+    /** @param string|null $value */
+    public function setClosedAt(?string $value): static
+    {
+        return $this->set("closed_at", $value);
+    }
+
+    /** @return string|null */
+    public function getClosedReason(): ?string
+    {
+        return $this->get("closed_reason");
+    }
+
+    /** @param string|null $value */
+    public function setClosedReason(?string $value): static
+    {
+        return $this->set("closed_reason", $value);
+    }
+
+    /** @return string|null */
+    public function getClosesAt(): ?string
+    {
+        return $this->get("closes_at");
+    }
+
+    /** @param string|null $value */
+    public function setClosesAt(?string $value): static
+    {
+        return $this->set("closes_at", $value);
+    }
+
+    /** @return string|null */
+    public function getEnvironmentId(): ?string
+    {
+        return $this->get("environment_id");
+    }
+
+    /** @param string|null $value */
+    public function setEnvironmentId(?string $value): static
+    {
+        return $this->set("environment_id", $value);
+    }
+
+    /** @return string|null */
+    public function getFirstAnswerBy(): ?string
+    {
+        return $this->get("first_answer_by");
+    }
+
+    /** @param string|null $value */
+    public function setFirstAnswerBy(?string $value): static
+    {
+        return $this->set("first_answer_by", $value);
+    }
+
+    /** @return string|null */
+    public function getFirstAnsweredAt(): ?string
+    {
+        return $this->get("first_answered_at");
+    }
+
+    /** @param string|null $value */
+    public function setFirstAnsweredAt(?string $value): static
+    {
+        return $this->set("first_answered_at", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getLastMessageAt(): ?string
+    {
+        return $this->get("last_message_at");
+    }
+
+    /** @param string|null $value */
+    public function setLastMessageAt(?string $value): static
+    {
+        return $this->set("last_message_at", $value);
+    }
+
+    /** @return int|null */
+    public function getLastSeq(): ?int
+    {
+        return $this->get("last_seq");
+    }
+
+    /** @param int|null $value */
+    public function setLastSeq(?int $value): static
+    {
+        return $this->set("last_seq", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getProjectId(): ?string
+    {
+        return $this->get("project_id");
+    }
+
+    /** @param string|null $value */
+    public function setProjectId(?string $value): static
+    {
+        return $this->set("project_id", $value);
+    }
+
+    /** @return int|null */
+    public function getReadSeq(): ?int
+    {
+        return $this->get("read_seq");
+    }
+
+    /** @param int|null $value */
+    public function setReadSeq(?int $value): static
+    {
+        return $this->set("read_seq", $value);
+    }
+
+    /** @return string|null */
+    public function getReopenUntil(): ?string
+    {
+        return $this->get("reopen_until");
+    }
+
+    /** @param string|null $value */
+    public function setReopenUntil(?string $value): static
+    {
+        return $this->set("reopen_until", $value);
+    }
+
+    /** @return SupportSlaClaim|null */
+    public function getSlaClaim(): ?SupportSlaClaim
+    {
+        return $this->get("sla_claim");
+    }
+
+    /** @param SupportSlaClaim|null $value */
+    public function setSlaClaim(?SupportSlaClaim $value): static
+    {
+        return $this->set("sla_claim", $value);
+    }
+
+    /** @return string|null */
+    public function getStartedAt(): ?string
+    {
+        return $this->get("started_at");
+    }
+
+    /** @param string|null $value */
+    public function setStartedAt(?string $value): static
+    {
+        return $this->set("started_at", $value);
+    }
+
+    /** @return SupportAuthor|null */
+    public function getStartedBy(): ?SupportAuthor
+    {
+        return $this->get("started_by");
+    }
+
+    /** @param SupportAuthor|null $value */
+    public function setStartedBy(?SupportAuthor $value): static
+    {
+        return $this->set("started_by", $value);
+    }
+
+    /** @return string|null */
+    public function getStatus(): ?string
+    {
+        return $this->get("status");
+    }
+
+    /** @param string|null $value */
+    public function setStatus(?string $value): static
+    {
+        return $this->set("status", $value);
+    }
+
+    /** @return string|null */
+    public function getSubject(): ?string
+    {
+        return $this->get("subject");
+    }
+
+    /** @param string|null $value */
+    public function setSubject(?string $value): static
+    {
+        return $this->set("subject", $value);
+    }
+
+    /** @return int|null */
+    public function getSupportReadSeq(): ?int
+    {
+        return $this->get("support_read_seq");
+    }
+
+    /** @param int|null $value */
+    public function setSupportReadSeq(?int $value): static
+    {
+        return $this->set("support_read_seq", $value);
+    }
+
+    /** @return string|null */
+    public function getTopic(): ?string
+    {
+        return $this->get("topic");
+    }
+
+    /** @param string|null $value */
+    public function setTopic(?string $value): static
+    {
+        return $this->set("topic", $value);
+    }
+
+    /** @return int|null */
+    public function getUnreadCount(): ?int
+    {
+        return $this->get("unread_count");
+    }
+
+    /** @param int|null $value */
+    public function setUnreadCount(?int $value): static
+    {
+        return $this->set("unread_count", $value);
+    }
+
+    /** @return bool|null */
+    public function getUrgent(): ?bool
+    {
+        return $this->get("urgent");
+    }
+
+    /** @param bool|null $value */
+    public function setUrgent(?bool $value): static
+    {
+        return $this->set("urgent", $value);
+    }
+}
+
+final class SupportConversationCreate extends Model
+{
+    public const NAME = "SupportConversationCreate";
+    public const FIELDS = [
+        "environment_id" => "s",
+        "project_id" => "s",
+        "sla_claim" => "MSupportSlaClaimCreate",
+        "subject" => "s",
+        "text" => "s",
+        "topic" => "s",
+    ];
+    public const REQUIRED = ["topic", "subject", "text"];
+
+    /** @return string|null */
+    public function getEnvironmentId(): ?string
+    {
+        return $this->get("environment_id");
+    }
+
+    /** @param string|null $value */
+    public function setEnvironmentId(?string $value): static
+    {
+        return $this->set("environment_id", $value);
+    }
+
+    /** @return string|null */
+    public function getProjectId(): ?string
+    {
+        return $this->get("project_id");
+    }
+
+    /** @param string|null $value */
+    public function setProjectId(?string $value): static
+    {
+        return $this->set("project_id", $value);
+    }
+
+    /** @return SupportSlaClaimCreate|null */
+    public function getSlaClaim(): ?SupportSlaClaimCreate
+    {
+        return $this->get("sla_claim");
+    }
+
+    /** @param SupportSlaClaimCreate|null $value */
+    public function setSlaClaim(?SupportSlaClaimCreate $value): static
+    {
+        return $this->set("sla_claim", $value);
+    }
+
+    /** @return string|null */
+    public function getSubject(): ?string
+    {
+        return $this->get("subject");
+    }
+
+    /** @param string|null $value */
+    public function setSubject(?string $value): static
+    {
+        return $this->set("subject", $value);
+    }
+
+    /** @return string|null */
+    public function getText(): ?string
+    {
+        return $this->get("text");
+    }
+
+    /** @param string|null $value */
+    public function setText(?string $value): static
+    {
+        return $this->set("text", $value);
+    }
+
+    /** @return string|null */
+    public function getTopic(): ?string
+    {
+        return $this->get("topic");
+    }
+
+    /** @param string|null $value */
+    public function setTopic(?string $value): static
+    {
+        return $this->set("topic", $value);
+    }
+}
+
+final class SupportConversationExport extends Model
+{
+    public const NAME = "SupportConversationExport";
+    public const FIELDS = [
+        "id" => "s",
+        "messages" => "LMSupportMessageExport",
+        "started_at" => "s",
+        "subject" => "s",
+    ];
+    public const REQUIRED = ["id", "subject", "started_at", "messages"];
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return list<SupportMessageExport>|null */
+    public function getMessages(): ?array
+    {
+        return $this->get("messages");
+    }
+
+    /** @param list<SupportMessageExport>|null $value */
+    public function setMessages(?array $value): static
+    {
+        return $this->set("messages", $value);
+    }
+
+    /** @return string|null */
+    public function getStartedAt(): ?string
+    {
+        return $this->get("started_at");
+    }
+
+    /** @param string|null $value */
+    public function setStartedAt(?string $value): static
+    {
+        return $this->set("started_at", $value);
+    }
+
+    /** @return string|null */
+    public function getSubject(): ?string
+    {
+        return $this->get("subject");
+    }
+
+    /** @param string|null $value */
+    public function setSubject(?string $value): static
+    {
+        return $this->set("subject", $value);
+    }
+}
+
+final class SupportConversationList extends Model
+{
+    public const NAME = "SupportConversationList";
+    public const FIELDS = [
+        "data" => "LMSupportConversation",
+        "has_more" => "b",
+        "next_cursor" => "?s",
+        "object" => "s",
+    ];
+    public const REQUIRED = ["object", "data", "has_more", "next_cursor"];
+
+    /** @return list<SupportConversation>|null */
+    public function getData(): ?array
+    {
+        return $this->get("data");
+    }
+
+    /** @param list<SupportConversation>|null $value */
+    public function setData(?array $value): static
+    {
+        return $this->set("data", $value);
+    }
+
+    /** @return bool|null */
+    public function getHasMore(): ?bool
+    {
+        return $this->get("has_more");
+    }
+
+    /** @param bool|null $value */
+    public function setHasMore(?bool $value): static
+    {
+        return $this->set("has_more", $value);
+    }
+
+    /** @return string|null */
+    public function getNextCursor(): ?string
+    {
+        return $this->get("next_cursor");
+    }
+
+    /** @param string|null $value */
+    public function setNextCursor(?string $value): static
+    {
+        return $this->set("next_cursor", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+}
+
+final class SupportDowntimePeriod extends Model
+{
+    public const NAME = "SupportDowntimePeriod";
+    public const FIELDS = [
+        "ended_at" => "s",
+        "started_at" => "s",
+    ];
+    public const REQUIRED = ["started_at", "ended_at"];
+
+    /** @return string|null */
+    public function getEndedAt(): ?string
+    {
+        return $this->get("ended_at");
+    }
+
+    /** @param string|null $value */
+    public function setEndedAt(?string $value): static
+    {
+        return $this->set("ended_at", $value);
+    }
+
+    /** @return string|null */
+    public function getStartedAt(): ?string
+    {
+        return $this->get("started_at");
+    }
+
+    /** @param string|null $value */
+    public function setStartedAt(?string $value): static
+    {
+        return $this->set("started_at", $value);
+    }
+}
+
+final class SupportMessage extends Model
+{
+    public const NAME = "SupportMessage";
+    public const FIELDS = [
+        "author" => "MSupportAuthor",
+        "conversation_id" => "s",
+        "id" => "s",
+        "object" => "s",
+        "sent_at" => "s",
+        "seq" => "i",
+        "text" => "s",
+    ];
+    public const REQUIRED = ["object", "id", "conversation_id", "seq", "author", "text", "sent_at"];
+
+    /** @return SupportAuthor|null */
+    public function getAuthor(): ?SupportAuthor
+    {
+        return $this->get("author");
+    }
+
+    /** @param SupportAuthor|null $value */
+    public function setAuthor(?SupportAuthor $value): static
+    {
+        return $this->set("author", $value);
+    }
+
+    /** @return string|null */
+    public function getConversationId(): ?string
+    {
+        return $this->get("conversation_id");
+    }
+
+    /** @param string|null $value */
+    public function setConversationId(?string $value): static
+    {
+        return $this->set("conversation_id", $value);
+    }
+
+    /** @return string|null */
+    public function getId(): ?string
+    {
+        return $this->get("id");
+    }
+
+    /** @param string|null $value */
+    public function setId(?string $value): static
+    {
+        return $this->set("id", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return string|null */
+    public function getSentAt(): ?string
+    {
+        return $this->get("sent_at");
+    }
+
+    /** @param string|null $value */
+    public function setSentAt(?string $value): static
+    {
+        return $this->set("sent_at", $value);
+    }
+
+    /** @return int|null */
+    public function getSeq(): ?int
+    {
+        return $this->get("seq");
+    }
+
+    /** @param int|null $value */
+    public function setSeq(?int $value): static
+    {
+        return $this->set("seq", $value);
+    }
+
+    /** @return string|null */
+    public function getText(): ?string
+    {
+        return $this->get("text");
+    }
+
+    /** @param string|null $value */
+    public function setText(?string $value): static
+    {
+        return $this->set("text", $value);
+    }
+}
+
+final class SupportMessageCreate extends Model
+{
+    public const NAME = "SupportMessageCreate";
+    public const FIELDS = [
+        "text" => "s",
+    ];
+    public const REQUIRED = ["text"];
+
+    /** @return string|null */
+    public function getText(): ?string
+    {
+        return $this->get("text");
+    }
+
+    /** @param string|null $value */
+    public function setText(?string $value): static
+    {
+        return $this->set("text", $value);
+    }
+}
+
+final class SupportMessageExport extends Model
+{
+    public const NAME = "SupportMessageExport";
+    public const FIELDS = [
+        "sent_at" => "s",
+        "text" => "s",
+    ];
+    public const REQUIRED = ["sent_at", "text"];
+
+    /** @return string|null */
+    public function getSentAt(): ?string
+    {
+        return $this->get("sent_at");
+    }
+
+    /** @param string|null $value */
+    public function setSentAt(?string $value): static
+    {
+        return $this->set("sent_at", $value);
+    }
+
+    /** @return string|null */
+    public function getText(): ?string
+    {
+        return $this->get("text");
+    }
+
+    /** @param string|null $value */
+    public function setText(?string $value): static
+    {
+        return $this->set("text", $value);
+    }
+}
+
+final class SupportMessageList extends Model
+{
+    public const NAME = "SupportMessageList";
+    public const FIELDS = [
+        "conversation" => "MSupportConversation",
+        "data" => "LMSupportMessage",
+        "has_more" => "b",
+        "object" => "s",
+    ];
+    public const REQUIRED = ["object", "data", "has_more", "conversation"];
+
+    /** @return SupportConversation|null */
+    public function getConversation(): ?SupportConversation
+    {
+        return $this->get("conversation");
+    }
+
+    /** @param SupportConversation|null $value */
+    public function setConversation(?SupportConversation $value): static
+    {
+        return $this->set("conversation", $value);
+    }
+
+    /** @return list<SupportMessage>|null */
+    public function getData(): ?array
+    {
+        return $this->get("data");
+    }
+
+    /** @param list<SupportMessage>|null $value */
+    public function setData(?array $value): static
+    {
+        return $this->set("data", $value);
+    }
+
+    /** @return bool|null */
+    public function getHasMore(): ?bool
+    {
+        return $this->get("has_more");
+    }
+
+    /** @param bool|null $value */
+    public function setHasMore(?bool $value): static
+    {
+        return $this->set("has_more", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+}
+
+final class SupportReadPosition extends Model
+{
+    public const NAME = "SupportReadPosition";
+    public const FIELDS = [
+        "seq" => "i",
+    ];
+    public const REQUIRED = ["seq"];
+
+    /** @return int|null */
+    public function getSeq(): ?int
+    {
+        return $this->get("seq");
+    }
+
+    /** @param int|null $value */
+    public function setSeq(?int $value): static
+    {
+        return $this->set("seq", $value);
+    }
+}
+
+final class SupportSlaClaim extends Model
+{
+    public const NAME = "SupportSlaClaim";
+    public const FIELDS = [
+        "claim_deadline" => "s",
+        "filed_in_time" => "b",
+        "month" => "s",
+        "periods" => "LMSupportDowntimePeriod",
+        "request_ids" => "Ls",
+        "review_due_at" => "s",
+        "service" => "s",
+    ];
+    public const REQUIRED = ["month", "periods", "request_ids", "claim_deadline", "filed_in_time", "review_due_at"];
+
+    /** @return string|null */
+    public function getClaimDeadline(): ?string
+    {
+        return $this->get("claim_deadline");
+    }
+
+    /** @param string|null $value */
+    public function setClaimDeadline(?string $value): static
+    {
+        return $this->set("claim_deadline", $value);
+    }
+
+    /** @return bool|null */
+    public function getFiledInTime(): ?bool
+    {
+        return $this->get("filed_in_time");
+    }
+
+    /** @param bool|null $value */
+    public function setFiledInTime(?bool $value): static
+    {
+        return $this->set("filed_in_time", $value);
+    }
+
+    /** @return string|null */
+    public function getMonth(): ?string
+    {
+        return $this->get("month");
+    }
+
+    /** @param string|null $value */
+    public function setMonth(?string $value): static
+    {
+        return $this->set("month", $value);
+    }
+
+    /** @return list<SupportDowntimePeriod>|null */
+    public function getPeriods(): ?array
+    {
+        return $this->get("periods");
+    }
+
+    /** @param list<SupportDowntimePeriod>|null $value */
+    public function setPeriods(?array $value): static
+    {
+        return $this->set("periods", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getRequestIds(): ?array
+    {
+        return $this->get("request_ids");
+    }
+
+    /** @param list<string>|null $value */
+    public function setRequestIds(?array $value): static
+    {
+        return $this->set("request_ids", $value);
+    }
+
+    /** @return string|null */
+    public function getReviewDueAt(): ?string
+    {
+        return $this->get("review_due_at");
+    }
+
+    /** @param string|null $value */
+    public function setReviewDueAt(?string $value): static
+    {
+        return $this->set("review_due_at", $value);
+    }
+
+    /** @return string|null */
+    public function getService(): ?string
+    {
+        return $this->get("service");
+    }
+
+    /** @param string|null $value */
+    public function setService(?string $value): static
+    {
+        return $this->set("service", $value);
+    }
+}
+
+final class SupportSlaClaimCreate extends Model
+{
+    public const NAME = "SupportSlaClaimCreate";
+    public const FIELDS = [
+        "month" => "s",
+        "periods" => "LMSupportDowntimePeriod",
+        "request_ids" => "Ls",
+        "service" => "s",
+    ];
+    public const REQUIRED = ["month", "periods"];
+
+    /** @return string|null */
+    public function getMonth(): ?string
+    {
+        return $this->get("month");
+    }
+
+    /** @param string|null $value */
+    public function setMonth(?string $value): static
+    {
+        return $this->set("month", $value);
+    }
+
+    /** @return list<SupportDowntimePeriod>|null */
+    public function getPeriods(): ?array
+    {
+        return $this->get("periods");
+    }
+
+    /** @param list<SupportDowntimePeriod>|null $value */
+    public function setPeriods(?array $value): static
+    {
+        return $this->set("periods", $value);
+    }
+
+    /** @return list<string>|null */
+    public function getRequestIds(): ?array
+    {
+        return $this->get("request_ids");
+    }
+
+    /** @param list<string>|null $value */
+    public function setRequestIds(?array $value): static
+    {
+        return $this->set("request_ids", $value);
+    }
+
+    /** @return string|null */
+    public function getService(): ?string
+    {
+        return $this->get("service");
+    }
+
+    /** @param string|null $value */
+    public function setService(?string $value): static
+    {
+        return $this->set("service", $value);
+    }
+}
+
+final class SupportSummary extends Model
+{
+    public const NAME = "SupportSummary";
+    public const FIELDS = [
+        "entitled" => "b",
+        "max_open_conversations" => "i",
+        "object" => "s",
+        "open_count" => "i",
+        "plan" => "s",
+        "reason" => "s",
+        "support_email" => "s",
+        "targets" => "MSupportTargets",
+        "unread_count" => "i",
+    ];
+    public const REQUIRED = ["object", "entitled", "plan", "support_email", "unread_count", "open_count", "max_open_conversations", "targets"];
+
+    /** @return bool|null */
+    public function getEntitled(): ?bool
+    {
+        return $this->get("entitled");
+    }
+
+    /** @param bool|null $value */
+    public function setEntitled(?bool $value): static
+    {
+        return $this->set("entitled", $value);
+    }
+
+    /** @return int|null */
+    public function getMaxOpenConversations(): ?int
+    {
+        return $this->get("max_open_conversations");
+    }
+
+    /** @param int|null $value */
+    public function setMaxOpenConversations(?int $value): static
+    {
+        return $this->set("max_open_conversations", $value);
+    }
+
+    /** @return string|null */
+    public function getObjectValue(): ?string
+    {
+        return $this->get("object");
+    }
+
+    /** @param string|null $value */
+    public function setObjectValue(?string $value): static
+    {
+        return $this->set("object", $value);
+    }
+
+    /** @return int|null */
+    public function getOpenCount(): ?int
+    {
+        return $this->get("open_count");
+    }
+
+    /** @param int|null $value */
+    public function setOpenCount(?int $value): static
+    {
+        return $this->set("open_count", $value);
+    }
+
+    /** @return string|null */
+    public function getPlan(): ?string
+    {
+        return $this->get("plan");
+    }
+
+    /** @param string|null $value */
+    public function setPlan(?string $value): static
+    {
+        return $this->set("plan", $value);
+    }
+
+    /** @return string|null */
+    public function getReason(): ?string
+    {
+        return $this->get("reason");
+    }
+
+    /** @param string|null $value */
+    public function setReason(?string $value): static
+    {
+        return $this->set("reason", $value);
+    }
+
+    /** @return string|null */
+    public function getSupportEmail(): ?string
+    {
+        return $this->get("support_email");
+    }
+
+    /** @param string|null $value */
+    public function setSupportEmail(?string $value): static
+    {
+        return $this->set("support_email", $value);
+    }
+
+    /** @return SupportTargets|null */
+    public function getTargets(): ?SupportTargets
+    {
+        return $this->get("targets");
+    }
+
+    /** @param SupportTargets|null $value */
+    public function setTargets(?SupportTargets $value): static
+    {
+        return $this->set("targets", $value);
+    }
+
+    /** @return int|null */
+    public function getUnreadCount(): ?int
+    {
+        return $this->get("unread_count");
+    }
+
+    /** @param int|null $value */
+    public function setUnreadCount(?int $value): static
+    {
+        return $this->set("unread_count", $value);
+    }
+}
+
+final class SupportTargets extends Model
+{
+    public const NAME = "SupportTargets";
+    public const FIELDS = [
+        "closes_at" => "s",
+        "first_answer_business_days" => "i",
+        "first_answer_by" => "s",
+        "opens_at" => "s",
+        "time_zone" => "s",
+        "urgent_first_answer_by" => "s",
+        "urgent_first_answer_hours" => "i",
+    ];
+    public const REQUIRED = ["first_answer_business_days", "urgent_first_answer_hours", "time_zone", "opens_at", "closes_at", "first_answer_by", "urgent_first_answer_by"];
+
+    /** @return string|null */
+    public function getClosesAt(): ?string
+    {
+        return $this->get("closes_at");
+    }
+
+    /** @param string|null $value */
+    public function setClosesAt(?string $value): static
+    {
+        return $this->set("closes_at", $value);
+    }
+
+    /** @return int|null */
+    public function getFirstAnswerBusinessDays(): ?int
+    {
+        return $this->get("first_answer_business_days");
+    }
+
+    /** @param int|null $value */
+    public function setFirstAnswerBusinessDays(?int $value): static
+    {
+        return $this->set("first_answer_business_days", $value);
+    }
+
+    /** @return string|null */
+    public function getFirstAnswerBy(): ?string
+    {
+        return $this->get("first_answer_by");
+    }
+
+    /** @param string|null $value */
+    public function setFirstAnswerBy(?string $value): static
+    {
+        return $this->set("first_answer_by", $value);
+    }
+
+    /** @return string|null */
+    public function getOpensAt(): ?string
+    {
+        return $this->get("opens_at");
+    }
+
+    /** @param string|null $value */
+    public function setOpensAt(?string $value): static
+    {
+        return $this->set("opens_at", $value);
+    }
+
+    /** @return string|null */
+    public function getTimeZone(): ?string
+    {
+        return $this->get("time_zone");
+    }
+
+    /** @param string|null $value */
+    public function setTimeZone(?string $value): static
+    {
+        return $this->set("time_zone", $value);
+    }
+
+    /** @return string|null */
+    public function getUrgentFirstAnswerBy(): ?string
+    {
+        return $this->get("urgent_first_answer_by");
+    }
+
+    /** @param string|null $value */
+    public function setUrgentFirstAnswerBy(?string $value): static
+    {
+        return $this->set("urgent_first_answer_by", $value);
+    }
+
+    /** @return int|null */
+    public function getUrgentFirstAnswerHours(): ?int
+    {
+        return $this->get("urgent_first_answer_hours");
+    }
+
+    /** @param int|null $value */
+    public function setUrgentFirstAnswerHours(?int $value): static
+    {
+        return $this->set("urgent_first_answer_hours", $value);
     }
 }
 
@@ -39140,7 +47564,7 @@ final class TrustedTokenProfile extends Model
         "object" => "s",
         "organization_id" => "?s",
         "subject" => "s",
-        "token_type" => "s",
+        "token_type" => "t",
     ];
     public const REQUIRED = ["object", "id", "issuer_id", "subject"];
 
@@ -42285,7 +50709,7 @@ final class WorkosToken extends Model
         "access_token" => "s",
         "expires_in" => "i",
         "profile" => "MWorkosProfile",
-        "token_type" => "s",
+        "token_type" => "t",
     ];
     public const REQUIRED = ["access_token", "token_type", "expires_in", "profile"];
 

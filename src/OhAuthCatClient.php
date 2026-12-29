@@ -13,19 +13,26 @@ use OhAuthCat\Generated\Routes;
  */
 final class OhAuthCatClient extends Resources
 {
-    public const VERSION = '0.0.5';
+    public const VERSION = '1.0.0';
 
     public readonly string $apiBaseUrl;
     public readonly string $authBaseUrl;
     public readonly SsoHelpers $ssoHelpers;
     public readonly PasskeyHelpers $passkeyHelpers;
-    /** Edge failover state (see Standby). */
+    /**
+     * Edge failover state (see Standby).
+     *
+     * @internal
+     */
     public readonly Standby $standby;
     private readonly HttpTransport $transport;
     /** @var \Closure(float): void */
     private readonly \Closure $sleeper;
 
-    /** @param (callable(float): void)|null $sleeper waits between retries (seconds). */
+    /**
+     * @param float $timeout seconds for the whole call, retries and waits included
+     * @param (callable(float): void)|null $sleeper waits between retries (seconds).
+     */
     public function __construct(
         public readonly string $apiKey,
         public readonly ?string $clientId = null,
@@ -45,16 +52,16 @@ final class OhAuthCatClient extends Resources
         ?callable $clock = null,
     ) {
         if (trim($apiKey) === '' || !self::headerText($apiKey)) {
-            throw new \InvalidArgumentException('apiKey is required');
+            throw OhAuthCatException::configuration('apiKey is required');
         }
         if ($clientId !== null && (!str_starts_with($clientId, 'pk_') || \strlen($clientId) <= 3 || !self::headerText($clientId))) {
-            throw new \InvalidArgumentException('clientId must be a publishable key (pk_...)');
+            throw OhAuthCatException::configuration('clientId must be a publishable key (pk_...)');
         }
         if ($apiVersion !== null && preg_match('/\A1\.[0-9]+\z/', $apiVersion) !== 1) {
-            throw new \InvalidArgumentException('apiVersion must look like 1.N');
+            throw OhAuthCatException::configuration('apiVersion must look like 1.N');
         }
         if ($timeout <= 0 || $maxRetries < 0 || $maxRetries > 10 || $maxPages < 1) {
-            throw new \InvalidArgumentException('timeout, maxRetries or maxPages out of range');
+            throw OhAuthCatException::configuration('timeout, maxRetries or maxPages out of range');
         }
         $this->apiBaseUrl = self::base($apiBaseUrl);
         $this->authBaseUrl = self::base($authBaseUrl);
@@ -66,6 +73,16 @@ final class OhAuthCatClient extends Resources
         $this->ssoHelpers = new SsoHelpers($this);
         $this->passkeyHelpers = new PasskeyHelpers($this);
         $this->initResources($this);
+    }
+
+    /**
+     * var_dump() and print_r() never show the API key.
+     *
+     * @return array<string, string>
+     */
+    public function __debugInfo(): array
+    {
+        return ['apiBaseUrl' => $this->apiBaseUrl, 'authBaseUrl' => $this->authBaseUrl];
     }
 
     /** Webhook verification helpers. */
@@ -122,8 +139,11 @@ final class OhAuthCatClient extends Resources
      */
     public function paginate(string $operation, array $path, array $query, ?RequestOptions $options = null, ?string $model = null): \Generator
     {
-        if (!self::route($operation)->list || \array_key_exists('before', $query)) {
-            throw OhAuthCatException::client('invalid_pagination');
+        if (!self::route($operation)->list) {
+            throw OhAuthCatException::client('request_invalid', 'operation');
+        }
+        if (\array_key_exists('before', $query)) {
+            throw OhAuthCatException::client('request_invalid', 'before');
         }
         return $this->pages($operation, $path, $query, $options, $model);
     }
@@ -141,7 +161,7 @@ final class OhAuthCatClient extends Resources
         }
         for ($page = 0; ; $page++) {
             if ($page >= $this->maxPages) {
-                throw OhAuthCatException::client('invalid_pagination');
+                throw OhAuthCatException::client('pagination_limit');
             }
             $result = $this->request($operation, $path, $query, null, $options);
             if (!\is_array($result) || !\is_array($result['data'] ?? null)) {
@@ -150,7 +170,7 @@ final class OhAuthCatClient extends Resources
             $more = ($result['has_more'] ?? false) === true;
             $cursor = $result['next_cursor'] ?? null;
             if ($more && (!\is_string($cursor) || $cursor === '' || $result['data'] === [] || isset($seen[$cursor]))) {
-                throw OhAuthCatException::client('invalid_pagination');
+                throw OhAuthCatException::client('pagination_invalid');
             }
             foreach ($result['data'] as $item) {
                 yield $model === null ? $item : $model::fromJson($item);
@@ -225,13 +245,20 @@ final class OhAuthCatClient extends Resources
         }
         $retries = $options->maxRetries ?? $this->maxRetries;
         $timeout = $options->timeout ?? $this->timeout;
-        $this->probe($timeout);
-        $primaryError = null;
-        for ($pass = 0; $pass < 2; $pass++) {
-            $snap = $this->standby->snapshot($route->server === 'auth');
+        $attempts = new Attempts($retries, $timeout, $this->standby->clock);
+        $this->probe($attempts->remaining());
+        $this->activate($attempts->remaining());
+        $authHost = $route->server === 'auth';
+        while (true) {
+            $snap = $this->standby->snapshot($authHost);
+            if ($attempts->standbyFailed && $snap['onStandby']) {
+                $snap['origin'] = $authHost ? $this->standby->auth : $this->standby->api;
+                $snap['onStandby'] = false;
+            }
             $url = $this->url($route, $path, $query, $snap['origin']);
+            $attempts->begin();
             try {
-                $result = $this->attempt($route, $url, $headers, $payload, $timeout, $retries, $retryable, $snap);
+                $result = $this->attempt($route, $url, $headers, $payload, $retryable, $snap, $attempts);
                 if (!$snap['onStandby']) {
                     $this->standby->success($snap['revision']);
                 }
@@ -243,19 +270,30 @@ final class OhAuthCatClient extends Resources
                     }
                     throw $e;
                 }
+                $repeatable = $attempts->remaining() > 0
+                    && ($retryable || ($attempts->unreached && $operation !== 'exchangeSsoCode'));
                 if ($snap['onStandby']) {
                     $this->standby->unavailable($snap['revision']);
-                    throw $primaryError ?? $snap['retained'] ?? $e;
+                    $attempts->standbyFailed = true;
+                    if (!$repeatable) {
+                        throw $attempts->primaryError ?? $snap['retained'] ?? $e;
+                    }
+                } else {
+                    $attempts->primaryFailed($e);
+                    $this->standby->edge($snap['revision'], $e);
+                    if (!$repeatable) {
+                        throw $e;
+                    }
+                    if (!$attempts->standbyFailed && $this->activate($attempts->remaining())) {
+                        continue;
+                    }
                 }
-                $switched = $this->standby->edge($snap['revision'], $e);
-                if ($primaryError === null && $switched && $retryable) {
-                    $primaryError = $e;
-                    continue;
-                }
-                throw $e;
+            }
+            $delay = $attempts->next();
+            if ($delay > 0) {
+                ($this->sleeper)($delay);
             }
         }
-        throw new ConnectionException('The request could not be sent', 'transport_error');
     }
 
     /**
@@ -263,17 +301,17 @@ final class OhAuthCatClient extends Resources
      * @param array{origin: string, onStandby: bool, revision: int, retained: ?OhAuthCatException} $snap
      * @return array{status: int, value: mixed, requestId: ?string}
      */
-    private function attempt(Route $route, string $url, array $headers, ?string $payload, float $timeout, int $retries, bool $retryable, array $snap): array
+    private function attempt(Route $route, string $url, array $headers, ?string $payload, bool $retryable, array $snap, Attempts $attempts): array
     {
-        for ($attempt = 0; ; $attempt++) {
+        while (true) {
+            $timeout = $attempts->remaining();
+            if ($timeout <= 0) {
+                throw new ConnectionException('The request timed out', 'request_timeout');
+            }
             try {
                 $response = $this->transport->send($route->method, $url, $headers, $payload, $timeout);
             } catch (TransportException $e) {
-                // With standby enabled, edge failures go to the standby switch instead, so retries never stack.
-                if (!$this->standby->enabled && $route->name !== 'exchangeSsoCode' && $attempt < $retries && ($retryable || $e->neverSent)) {
-                    ($this->sleeper)((float) self::retryDelay(null, $attempt));
-                    continue;
-                }
+                $attempts->unreached = $e->neverSent;
                 throw $e->timedOut
                     ? new ConnectionException('The request timed out', 'request_timeout')
                     : new ConnectionException('The request could not be sent', 'transport_error');
@@ -283,12 +321,15 @@ final class OhAuthCatClient extends Resources
                 $this->standby->success($snap['revision']);
             }
             $edgeStatus = $status >= 520 && $status <= 539;
-            if ($retryable && $attempt < $retries && self::retryableStatus($status, $response->body) && !($edgeStatus && $this->standby->enabled)) {
-                $delay = self::retryDelay($response->header('Retry-After'), $attempt);
-                if ($delay !== null) {
-                    ($this->sleeper)($delay);
-                    continue;
+            $attempts->retryAfter = $response->header('Retry-After');
+            if ($retryable && !$edgeStatus && $attempts->spent < $attempts->retries && self::retryableStatus($status, $response->body)) {
+                $delay = self::retryDelay($attempts->retryAfter, $attempts->spent);
+                if ($delay >= $attempts->remaining()) {
+                    throw new OhAuthCatException('The wait before the next try does not fit in the timeout', 'request_timeout', $status, requestId: $response->header('Request-Id'));
                 }
+                $attempts->spent++;
+                ($this->sleeper)($delay);
+                continue;
             }
             $requestId = $response->header('Request-Id');
             if ($status < 200 || $status > 299) {
@@ -309,37 +350,64 @@ final class OhAuthCatClient extends Resources
         }
     }
 
-    /** Re-probes the primary origins while on standby: both must answer /healthz with {"status":"ok"}. */
-    private function probe(float $timeout): void
+    /** Returns to the primary once both of its hosts are healthy again. */
+    private function probe(float $remaining): void
     {
         $revision = $this->standby->beginProbe();
-        if ($revision === null) {
-            return;
+        if ($revision !== null) {
+            $healthy = $this->healthy([$this->standby->api, $this->standby->auth], min($remaining, 1.0));
+            $this->standby->finishProbe($revision, $healthy);
         }
-        $healthy = false;
+    }
+
+    /** Switches to the standby when that is due and both standby hosts answer. */
+    private function activate(float $remaining): bool
+    {
+        $revision = $remaining > 0 ? $this->standby->beginSwitch() : null;
+        if ($revision === null) {
+            return false;
+        }
+        // Two far hosts need time; keep at least half for the request itself.
+        $healthy = $this->healthy([$this->standby->fallbackApi, $this->standby->fallbackAuth], min($remaining / 2, 2.0));
+        return $this->standby->finishSwitch($revision, $healthy);
+    }
+
+    /**
+     * Whether every origin answers /healthz with {"status":"ok"}, within the limit in all.
+     *
+     * @param list<string> $origins
+     */
+    private function healthy(array $origins, float $limit): bool
+    {
+        $end = hrtime(true) / 1e9 + $limit;
         try {
-            $healthy = true;
-            foreach ([$this->standby->api, $this->standby->auth] as $origin) {
-                $response = $this->transport->send('GET', $origin . '/healthz', ['Accept' => 'application/json'], null, min($timeout, 1.0));
+            foreach ($origins as $origin) {
+                $cap = $end - hrtime(true) / 1e9;
+                if ($cap <= 0) {
+                    return false;
+                }
+                $response = $this->transport->send('GET', $origin . '/healthz', ['Accept' => 'application/json'], null, $cap);
                 $body = $response->status === 200 && \strlen($response->body) <= 1024
                     ? json_decode($response->body, true, 4, JSON_THROW_ON_ERROR)
                     : null;
                 if ($body !== ['status' => 'ok']) {
-                    $healthy = false;
-                    break;
+                    return false;
                 }
             }
+            return true;
         } catch (\Throwable) {
-            $healthy = false;
-        } finally {
-            $this->standby->finishProbe($revision, $healthy);
+            return false;
         }
     }
 
     /** Longest single wait between attempts in seconds, including a server's Retry-After. */
     public const MAX_RETRY_WAIT = 30.0;
 
-    /** Transient statuses worth another attempt; callers only retry safe methods and keyed writes. */
+    /**
+     * Transient statuses worth another attempt; callers only retry safe methods and keyed writes.
+     *
+     * @internal
+     */
     public static function retryableStatus(int $status, ?string $body): bool
     {
         if ($status === 409) {
@@ -350,8 +418,12 @@ final class OhAuthCatClient extends Resources
         return \in_array($status, [408, 429, 500, 502, 503, 504, 520, 522, 524], true);
     }
 
-    /** Retry-After seconds or HTTP date (capped at 30 s), else jittered exponential backoff from 300 ms. */
-    public static function retryDelay(?string $header, int $attempt): ?float
+    /**
+     * Retry-After seconds or HTTP date (capped at 30 s), else jittered exponential backoff from 300 ms.
+     *
+     * @internal
+     */
+    public static function retryDelay(?string $header, int $attempt): float
     {
         if ($header !== null) {
             $value = trim($header);
@@ -373,7 +445,7 @@ final class OhAuthCatClient extends Resources
 
     private static function route(string $operation): Route
     {
-        return Routes::all()[$operation] ?? throw OhAuthCatException::client('unknown_operation');
+        return Routes::all()[$operation] ?? throw OhAuthCatException::client('request_invalid', 'operation');
     }
 
     /**
@@ -414,7 +486,7 @@ final class OhAuthCatClient extends Resources
     {
         $parts = parse_url($url);
         if ($parts === false || !\in_array($parts['scheme'] ?? '', ['http', 'https'], true) || ($parts['host'] ?? '') === '' || isset($parts['query']) || isset($parts['fragment'])) {
-            throw new \InvalidArgumentException('invalid base URL');
+            throw OhAuthCatException::configuration('invalid base URL');
         }
         return rtrim($url, '/');
     }

@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace OhAuthCat;
 
-/** One API operation from the pinned spec. */
+/**
+ * One API operation from the pinned spec.
+ *
+ * @internal
+ */
 final class Route
 {
     public function __construct(

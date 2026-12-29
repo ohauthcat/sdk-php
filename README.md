@@ -6,7 +6,7 @@ PHP 8.2+, no Composer runtime dependencies (uses ext-curl when available, PHP st
 ## Install
 
 ```sh
-composer require ohauthcat/ohauthcat-php:0.0.5
+composer require ohauthcat/ohauthcat-php:1.0.0
 ```
 
 Documentation: https://docs.ohauthcat.com. Licensed under the OhAuthCat SDK Licence (see `LICENSE`); third-party notices are in `THIRD_PARTY_LICENSES`.
@@ -55,11 +55,14 @@ if ($expected === '' || $verifier === '' || !is_string($state) || !hash_equals($
 }
 try {
     $result = $client->ssoHelpers->getProfileAndToken((string) ($_GET['code'] ?? ''), $verifier, REDIRECT_URI);
-    // $result->getProfile(): create your session for this user
+    // Find or create your user by the ID of $result->getProfile() together with
+    // its organization ID, then create your session.
 } catch (RestartSignInException) {
     header('Location: /login', true, 302); // the code was used or expired; start again
 }
 ```
+
+Sign-out: keep `$result->getSignInId()` with your session. When a company signs somebody out, the `sso.logout` event lists the ended sign-ins in `sign_in_ids`: end the sessions with one of them.
 
 Guests: a sign-in admitted under the organization's guest policy (an email domain outside its verified domains) has `AccessPolicy::isGuest($result->getProfile())` true (`getAccessPolicy()` is `AccessPolicy::Guest->value`); for every other sign-in the field is absent. `email_domain_verified` stays true for guests, so check this field when guests must get less access.
 
@@ -72,21 +75,29 @@ $link = $client->portal->createPortalLink(['organization' => 'org_...', 'intents
 $link->getUrl();
 ```
 
-- Every v1 operation is generated from the pinned spec. Responses are typed models
+- Every v1 operation is generated from the OpenAPI specification. Responses are typed models
   (`OhAuthCat\Models\*`, for example `$org->getName()`), validated against the spec; `toArray()` is the
   raw JSON escape hatch. Request bodies take a model or an array.
-- Standby failover: after 3 consecutive edge failures the client moves to `api.oauthcat.com` /
-  `auth.oauthcat.com` and re-probes the primary every 60 s, for the client's lifetime (`standby`,
+- Standby failover: after 3 consecutive edge failures the client checks `api.oauthcat.com` /
+  `auth.oauthcat.com` and uses them only while they answer. It re-probes the primary every 60 s, for the
+  client's lifetime. Retries on the primary work the same either way (`standby`,
   `standbyApiBaseUrl`, `standbyAuthBaseUrl`, `standbyThreshold`, `standbyCooldown`).
   Request bodies are JSON objects: pass `new \stdClass()` for an empty object nested in a body.
 - Errors are `OhAuthCatException` subclasses by type (`NotFoundException`, `RateLimitedException`, ...)
   with the stable `$errorCode` (see `Generated\ErrorCodes`).
 - To use a PSR-18 client such as Guzzle, install `psr/http-client`, `psr/http-factory` and the client,
   then pass `transport: new OhAuthCat\Psr18Transport($client, $factory, $factory)`. Set timeouts on the
-  client itself. Any other client can implement `OhAuthCat\HttpTransport`.
+  client itself: PSR-18 has no timeout per request, so the SDK can't shorten a try or a standby check. Any other client can implement `OhAuthCat\HttpTransport`.
 - Writes carry an `Idempotency-Key` (generated, or `new RequestOptions(idempotencyKey: ...)`). GETs
   and keyed writes retry transient failures (network errors, 408, 409 `idempotency_key_in_progress`, 429,
   500, 502, 503, 504, 520, 522, 524) up to 4 attempts by default (`maxRetries`), with 300 ms exponential
   backoff, jitter and Retry-After capped at 30 s; other writes retry only connection failures that never
-  reached the server; the SSO code exchange is never retried.
+  reached the server; the SSO code exchange is never retried. `timeout` limits the whole call, retries
+  included.
+
+## Versions
+
+From 1.0.0 on, a change that breaks your code comes only in a new major version. The API can add
+fields, values and error codes at any time. That is not a breaking change, and this version keeps
+them: have a default case for a value that you don't know.
 

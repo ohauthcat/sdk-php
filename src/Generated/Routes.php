@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 0bedd4820307). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -24,6 +24,7 @@ final class Routes
             "checkAuthorizationBulk" => new Route("checkAuthorizationBulk", "POST", "/v1/authorization/check/bulk", "api", "secretKey", "application/json", 200, false, false),
             "chooseDirectorySourceOAuthCompany" => new Route("chooseDirectorySourceOAuthCompany", "POST", "/v1/directories/{dir}/source/oauth/company", "api", "secretKey", "application/json", 200, false, false),
             "clearEndUserPassword" => new Route("clearEndUserPassword", "DELETE", "/v1/users/{user}/password", "api", "secretKey", "", 204, false, false),
+            "confirmDirectoryFile" => new Route("confirmDirectoryFile", "POST", "/v1/directories/{dir}/file/confirm", "api", "secretKey", "application/json", 200, false, false),
             "createAuditLogEvent" => new Route("createAuditLogEvent", "POST", "/v1/audit_log_events", "api", "secretKey", "application/json", 201, true, false),
             "createAuditLogExport" => new Route("createAuditLogExport", "POST", "/v1/audit_logs/exports", "api", "secretKey", "application/json", 202, true, false),
             "createAuditLogSchema" => new Route("createAuditLogSchema", "POST", "/v1/audit_log_schemas", "api", "secretKey", "application/json", 201, true, false),
@@ -33,7 +34,9 @@ final class Routes
             "createConnectionShare" => new Route("createConnectionShare", "POST", "/v1/connections/{conn}/shares", "api", "secretKey", "application/json", 201, true, false),
             "createCustomDomain" => new Route("createCustomDomain", "POST", "/v1/custom_domains", "api", "secretKey", "application/json", 201, true, false),
             "createDirectory" => new Route("createDirectory", "POST", "/v1/directories", "api", "secretKey", "application/json", 201, true, false),
+            "createDirectorySFTPKey" => new Route("createDirectorySFTPKey", "POST", "/v1/directories/{dir}/sftp/keys", "api", "secretKey", "application/json", 201, false, false),
             "createDirectorySourceSSHKey" => new Route("createDirectorySourceSSHKey", "POST", "/v1/directories/{dir}/source/ssh_key", "api", "secretKey", "application/json", 201, false, false),
+            "createDirectoryUploadToken" => new Route("createDirectoryUploadToken", "POST", "/v1/directories/{dir}/upload_token", "api", "secretKey", "application/json", 201, false, false),
             "createDomain" => new Route("createDomain", "POST", "/v1/organizations/{org}/domains", "api", "secretKey", "application/json", 201, true, false),
             "createEncryptionKey" => new Route("createEncryptionKey", "POST", "/v1/encryption_keys", "api", "secretKey", "application/json", 201, false, false),
             "createEndUser" => new Route("createEndUser", "POST", "/v1/users", "api", "secretKey", "application/json", 201, true, false),
@@ -73,6 +76,9 @@ final class Routes
             "deleteConnectionSCIMBinding" => new Route("deleteConnectionSCIMBinding", "DELETE", "/v1/connections/{conn}/scim_binding", "api", "secretKey", "", 204, false, false),
             "deleteCustomDomain" => new Route("deleteCustomDomain", "DELETE", "/v1/custom_domains/{custom_domain}", "api", "secretKey", "application/json", 200, true, false),
             "deleteDirectory" => new Route("deleteDirectory", "DELETE", "/v1/directories/{dir}", "api", "secretKey", "application/json", 200, true, false),
+            "deleteDirectoryCSVMapping" => new Route("deleteDirectoryCSVMapping", "DELETE", "/v1/directories/{dir}/csv_mapping", "api", "secretKey", "application/json", 200, false, false),
+            "deleteDirectorySFTPKey" => new Route("deleteDirectorySFTPKey", "DELETE", "/v1/directories/{dir}/sftp/keys/{sftp_key}", "api", "secretKey", "application/json", 200, false, false),
+            "deleteDirectoryUploadToken" => new Route("deleteDirectoryUploadToken", "DELETE", "/v1/directories/{dir}/upload_token", "api", "secretKey", "application/json", 200, false, false),
             "deleteDomain" => new Route("deleteDomain", "DELETE", "/v1/organizations/{org}/domains/{domain}", "api", "secretKey", "application/json", 200, true, false),
             "deleteEndUser" => new Route("deleteEndUser", "DELETE", "/v1/users/{user}", "api", "secretKey", "", 204, false, false),
             "deleteEndUserFactor" => new Route("deleteEndUserFactor", "DELETE", "/v1/users/{user}/factors/{factor}", "api", "secretKey", "", 204, false, false),
@@ -128,10 +134,15 @@ final class Routes
             "getCustomDomain" => new Route("getCustomDomain", "GET", "/v1/custom_domains/{custom_domain}", "api", "secretKey", "application/json", 200, false, false),
             "getDirectory" => new Route("getDirectory", "GET", "/v1/directories/{dir}", "api", "secretKey", "application/json", 200, false, false),
             "getDirectoryAttributeMap" => new Route("getDirectoryAttributeMap", "GET", "/v1/directories/{dir}/attribute_map", "api", "secretKey", "application/json", 200, false, false),
+            "getDirectoryCSVMapping" => new Route("getDirectoryCSVMapping", "GET", "/v1/directories/{dir}/csv_mapping", "api", "secretKey", "application/json", 200, false, false),
+            "getDirectoryFile" => new Route("getDirectoryFile", "GET", "/v1/directories/{dir}/file", "api", "secretKey", "application/json", 200, false, false),
+            "getDirectoryFileAffected" => new Route("getDirectoryFileAffected", "GET", "/v1/directories/{dir}/file/affected", "api", "secretKey", "application/json", 200, false, false),
             "getDirectoryGroup" => new Route("getDirectoryGroup", "GET", "/v1/directory_groups/{group}", "api", "secretKey", "application/json", 200, false, false),
+            "getDirectorySFTP" => new Route("getDirectorySFTP", "GET", "/v1/directories/{dir}/sftp", "api", "secretKey", "application/json", 200, false, false),
             "getDirectorySource" => new Route("getDirectorySource", "GET", "/v1/directories/{dir}/source", "api", "secretKey", "application/json", 200, false, false),
             "getDirectorySourceOAuth" => new Route("getDirectorySourceOAuth", "GET", "/v1/directories/{dir}/source/oauth", "api", "secretKey", "application/json", 200, false, false),
             "getDirectorySourceSSHKey" => new Route("getDirectorySourceSSHKey", "GET", "/v1/directories/{dir}/source/ssh_key", "api", "secretKey", "application/json", 200, false, false),
+            "getDirectoryUploadToken" => new Route("getDirectoryUploadToken", "GET", "/v1/directories/{dir}/upload_token", "api", "secretKey", "application/json", 200, false, false),
             "getDirectoryUser" => new Route("getDirectoryUser", "GET", "/v1/directory_users/{user}", "api", "secretKey", "application/json", 200, false, false),
             "getEncryptionKey" => new Route("getEncryptionKey", "GET", "/v1/encryption_keys/{key}", "api", "secretKey", "application/json", 200, false, false),
             "getEncryptionKeySetup" => new Route("getEncryptionKeySetup", "GET", "/v1/encryption_keys/setup", "api", "secretKey", "application/json", 200, false, false),
@@ -242,8 +253,10 @@ final class Routes
             "listWebhookEndpoints" => new Route("listWebhookEndpoints", "GET", "/v1/webhook_endpoints", "api", "secretKey", "application/json", 200, false, true),
             "migrateSession" => new Route("migrateSession", "POST", "/v1/sessions/migrate", "api", "secretKey", "application/json", 200, true, false),
             "previewAttributes" => new Route("previewAttributes", "POST", "/v1/attribute_catalogue/preview", "api", "secretKey", "application/json", 200, false, false),
+            "previewDirectoryCSVMapping" => new Route("previewDirectoryCSVMapping", "POST", "/v1/directories/{dir}/csv_mapping/preview", "api", "secretKey", "application/json", 200, false, false),
             "previewDirectorySource" => new Route("previewDirectorySource", "POST", "/v1/directories/{dir}/source/preview", "api", "secretKey", "application/json", 200, false, false),
             "previewRoleRules" => new Route("previewRoleRules", "POST", "/v1/role_rules/preview", "api", "secretKey", "application/json", 200, false, false),
+            "putDirectoryCSVMapping" => new Route("putDirectoryCSVMapping", "PUT", "/v1/directories/{dir}/csv_mapping", "api", "secretKey", "application/json", 200, false, false),
             "putDirectorySource" => new Route("putDirectorySource", "PUT", "/v1/directories/{dir}/source", "api", "secretKey", "application/json", 200, false, false),
             "putITEmailConfiguration" => new Route("putITEmailConfiguration", "PUT", "/v1/it_email_configuration", "api", "secretKey", "application/json", 200, false, false),
             "putOAuthScope" => new Route("putOAuthScope", "PUT", "/v1/oauth/scopes/{scope}", "api", "secretKey", "application/json", 200, false, false),
@@ -252,6 +265,7 @@ final class Routes
             "putSignInRiskPolicy" => new Route("putSignInRiskPolicy", "PUT", "/v1/sign_in_risk_policy", "api", "secretKey", "application/json", 200, false, false),
             "putVaultObject" => new Route("putVaultObject", "PUT", "/v1/vault/objects/{name}", "api", "secretKey", "application/json", 200, false, false),
             "registerEndUserPasskey" => new Route("registerEndUserPasskey", "POST", "/v1/users/{user}/passkeys", "api", "secretKey", "application/json", 201, false, false),
+            "rejectDirectoryFile" => new Route("rejectDirectoryFile", "POST", "/v1/directories/{dir}/file/reject", "api", "secretKey", "application/json", 200, false, false),
             "replaceAttributeCatalogue" => new Route("replaceAttributeCatalogue", "PUT", "/v1/attribute_catalogue", "api", "secretKey", "application/json", 200, true, false),
             "replaceConnectionAttributeMap" => new Route("replaceConnectionAttributeMap", "PUT", "/v1/connections/{conn}/attribute_map", "api", "secretKey", "application/json", 200, false, false),
             "replaceDirectoryAttributeMap" => new Route("replaceDirectoryAttributeMap", "PUT", "/v1/directories/{dir}/attribute_map", "api", "secretKey", "application/json", 200, false, false),
@@ -307,6 +321,7 @@ final class Routes
             "updateEnvironment" => new Route("updateEnvironment", "PATCH", "/v1/environment", "api", "secretKey", "application/json", 200, true, false),
             "updateFeatureFlag" => new Route("updateFeatureFlag", "PATCH", "/v1/feature_flags/{feature_flag}", "api", "secretKey", "application/json", 200, false, false),
             "updateItContact" => new Route("updateItContact", "PATCH", "/v1/organizations/{org}/it_contacts/{contact}", "api", "secretKey", "application/json", 200, true, false),
+            "updateLogStream" => new Route("updateLogStream", "PATCH", "/v1/log_streams/{stream}", "api", "secretKey", "application/json", 200, false, false),
             "updateM2MClient" => new Route("updateM2MClient", "PATCH", "/v1/m2m_clients/{client}", "api", "secretKey", "application/json", 200, false, false),
             "updateMembership" => new Route("updateMembership", "PATCH", "/v1/organizations/{org}/memberships/{membership}", "api", "secretKey", "application/json", 200, false, false),
             "updateOAuthClient" => new Route("updateOAuthClient", "PUT", "/v1/oauth/clients/{client}", "api", "secretKey", "application/json", 200, false, false),

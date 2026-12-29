@@ -69,6 +69,7 @@ abstract class Model implements \JsonSerializable
         return new OhAuthCatException('The response does not match the API schema at ' . $path, 'response_invalid');
     }
 
+    /** @internal */
     public static function validate(mixed $value, string $desc, string $path, bool $present): void
     {
         $nullable = str_starts_with($desc, '?');
@@ -82,6 +83,12 @@ abstract class Model implements \JsonSerializable
         switch ($d[0]) {
             case 's':
                 if (!\is_string($value)) {
+                    throw self::invalid($path);
+                }
+                return;
+            case 't':
+                // RFC 6749 section 5.1: the token type is compared without regard to case.
+                if (!\is_string($value) || strcasecmp($value, 'Bearer') !== 0) {
                     throw self::invalid($path);
                 }
                 return;
@@ -143,6 +150,7 @@ abstract class Model implements \JsonSerializable
         throw self::invalid($path);
     }
 
+    /** @internal */
     public static function decode(mixed $value, string $desc): mixed
     {
         if ($value === null) {
@@ -169,7 +177,11 @@ abstract class Model implements \JsonSerializable
         return $value;
     }
 
-    /** Converts typed values (models, arrays) back into plain JSON values. */
+    /**
+     * Converts typed values (models, arrays) back into plain JSON values.
+     *
+     * @internal
+     */
     public static function encode(mixed $value): mixed
     {
         if ($value instanceof self) {

@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 0bedd4820307). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -31,5 +31,11 @@ final class LogStreamsResource
     public function listLogStreams(array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\LogStreamList
     {
         return \OhAuthCat\Models\LogStreamList::fromJson($this->client->request("listLogStreams", [], $query, null, $options));
+    }
+
+    /** PATCH /v1/log_streams/{stream} */
+    public function updateLogStream(string $stream, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\LogStream
+    {
+        return \OhAuthCat\Models\LogStream::fromJson($this->client->request("updateLogStream", [$stream], $query, $body, $options));
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 0bedd4820307). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -86,12 +86,15 @@ final class ErrorCodes
     public const SLOW_DOWN = "slow_down";
     public const EXPIRED_TOKEN = "expired_token";
     public const ACCESS_DENIED = "access_denied";
+    public const CLI_LOGIN_REQUIRED = "cli_login_required";
+    public const CLI_KEY_LIMIT_REACHED = "cli_key_limit_reached";
     public const CLI_REQUEST_STALE = "cli_request_stale";
     public const STEP_UP_REQUIRED = "step_up_required";
     public const SIGN_UP_PAUSED = "sign_up_paused";
     public const SANDBOX_CREATION_UNAVAILABLE = "sandbox_creation_unavailable";
     public const SANDBOX_HANDOFF_EXPIRED = "sandbox_handoff_expired";
     public const DEBUG_BUNDLES_UNAVAILABLE = "debug_bundles_unavailable";
+    public const EMAIL_ALLOWANCE_REACHED = "email_allowance_reached";
     public const EMAIL_DISPOSABLE = "email_disposable";
     public const SSO_REQUIRED = "sso_required";
     public const ROLE_INSUFFICIENT = "role_insufficient";
@@ -102,31 +105,6 @@ final class ErrorCodes
     public const SSO_NOT_READY = "sso_not_ready";
     public const BREAK_GLASS_LIMIT = "break_glass_limit";
     public const API_KEY_SCOPE_MISSING = "api_key_scope_missing";
-    public const STAFF_ROLE_INSUFFICIENT = "staff_role_insufficient";
-    public const BUFFER_ENTRY_CONFLICT = "buffer_entry_conflict";
-    public const STAFF_MEMBER_DISABLED = "staff_member_disabled";
-    public const STAFF_LAST_ADMIN = "staff_last_admin";
-    public const STAFF_ORIGIN_REFUSED = "staff_origin_refused";
-    public const STAFF_UNSUPPORTED_MEDIA_TYPE = "staff_unsupported_media_type";
-    public const STAFF_ROLE_IMMUTABLE = "staff_role_immutable";
-    public const STAFF_ROLE_HELD = "staff_role_held";
-    public const STAFF_ROLE_IN_USE = "staff_role_in_use";
-    public const STAFF_ACCOUNT_PROTECTED = "staff_account_protected";
-    public const STAFF_SELF_CHANGE = "staff_self_change";
-    public const STAFF_GRANT_EXCEEDS_OWN = "staff_grant_exceeds_own";
-    public const STAFF_SESSION_REQUIRED = "staff_session_required";
-    public const STAFF_SESSION_DEVICE_CHANGED = "staff_session_device_changed";
-    public const STAFF_PASSKEY_MINIMUM = "staff_passkey_minimum";
-    public const STAFF_STEP_UP_REQUIRED = "staff_step_up_required";
-    public const STAFF_PASSKEY_ENROLMENT_CLOSED = "staff_passkey_enrolment_closed";
-    public const STAFF_TOTP_INVALID = "staff_totp_invalid";
-    public const STAFF_SIGN_IN_REFUSED = "staff_sign_in_refused";
-    public const STAFF_PASSWORD_REJECTED = "staff_password_rejected";
-    public const STAFF_PASSWORD_CURRENT_INVALID = "staff_password_current_invalid";
-    public const STAFF_TOTP_REPLAYED = "staff_totp_replayed";
-    public const STAFF_TOTP_REQUIRED_FOR_ROOT = "staff_totp_required_for_root";
-    public const STAFF_TOTP_ENROLMENT_REQUIRED = "staff_totp_enrolment_required";
-    public const STAFF_TOTP_NOT_ENROLLED = "staff_totp_not_enrolled";
     public const IP_NOT_ALLOWED = "ip_not_allowed";
     public const RESOURCE_NOT_FOUND = "resource_not_found";
     public const ROUTE_NOT_FOUND = "route_not_found";
@@ -134,6 +112,8 @@ final class ErrorCodes
     public const UNSUPPORTED_MEDIA_TYPE = "unsupported_media_type";
     public const CUSTOM_HOSTNAME_RECENTLY_RELEASED = "custom_hostname_recently_released";
     public const RESOURCE_ALREADY_EXISTS = "resource_already_exists";
+    public const RESOURCE_IN_USE = "resource_in_use";
+    public const PORTAL_INVITE_NOT_PENDING = "portal_invite_not_pending";
     public const PARAMETER_INVALID = "parameter_invalid";
     public const PARAMETER_MISSING = "parameter_missing";
     public const IDEMPOTENCY_KEY_REUSED = "idempotency_key_reused";
@@ -182,6 +162,7 @@ final class ErrorCodes
     public const CUSTOM_ATTRIBUTE_IN_USE = "custom_attribute_in_use";
     public const SP_KEY_ROTATION_CONFLICT = "sp_key_rotation_conflict";
     public const SP_KEY_ROTATION_NOT_READY = "sp_key_rotation_not_ready";
+    public const SP_KEY_ROTATION_NO_CONTACT = "sp_key_rotation_no_contact";
     public const SP_KEY_ROTATION_KEY_IN_USE = "sp_key_rotation_key_in_use";
     public const SP_KEY_ROTATION_UNSUPPORTED = "sp_key_rotation_unsupported";
     public const SP_KEY_ROTATION_RETIREMENT_WARNING = "sp_key_rotation_retirement_warning";
@@ -192,15 +173,13 @@ final class ErrorCodes
     public const BILLING_WEBHOOK_SIGNATURE_INVALID = "billing_webhook_signature_invalid";
     public const BILLING_SUBSCRIPTION_REQUIRED = "billing_subscription_required";
     public const BILLING_HANDOVER_UNSUPPORTED = "billing_handover_unsupported";
+    public const BILLING_PLAN_CHANGE_REFUSED = "billing_plan_change_refused";
+    public const BILLING_AMOUNT_TOO_LARGE = "billing_amount_too_large";
+    public const BILLING_PLAN_CHANGE_NEEDS_PAYMENT = "billing_plan_change_needs_payment";
+    public const BILLING_REPLACEMENT_TERMS_CHANGED = "billing_replacement_terms_changed";
     public const BILLING_UNAVAILABLE_IN_SANDBOX = "billing_unavailable_in_sandbox";
     public const BILLING_PROFILE_REQUIRED = "billing_profile_required";
     public const GSTIN_INVALID = "gstin_invalid";
-    public const STAFF_APPROVAL_REQUIRED = "staff_approval_required";
-    public const STAFF_APPROVAL_SELF = "staff_approval_self";
-    public const STAFF_APPROVAL_EXPIRED = "staff_approval_expired";
-    public const STAFF_APPROVAL_NOT_PENDING = "staff_approval_not_pending";
-    public const STAFF_APPROVAL_DUPLICATE = "staff_approval_duplicate";
-    public const STAFF_APPROVAL_STALE = "staff_approval_stale";
     public const OIDC_TENANT_MISMATCH = "oidc_tenant_mismatch";
     public const OIDC_TENANT_CLAIM_MISSING = "oidc_tenant_claim_missing";
     public const OIDC_PERSONAL_ACCOUNT_REFUSED = "oidc_personal_account_refused";
@@ -221,6 +200,15 @@ final class ErrorCodes
     public const DIRECTORY_SOURCE_ADMIN_REQUIRED = "directory_source_admin_required";
     public const DIRECTORY_SOURCE_SCOPE_MISSING = "directory_source_scope_missing";
     public const DIRECTORY_SOURCE_UNAVAILABLE = "directory_source_unavailable";
+    public const DIRECTORY_SOURCE_TOO_SLOW = "directory_source_too_slow";
+    public const DIRECTORY_BUSY = "directory_busy";
+    public const DIRECTORY_FILE_NOT_HELD = "directory_file_not_held";
+    public const DIRECTORY_UPLOAD_TOKEN_INVALID = "directory_upload_token_invalid";
+    public const DIRECTORY_SFTP_UNAVAILABLE = "directory_sftp_unavailable";
+    public const DIRECTORY_SFTP_KEY_INVALID = "directory_sftp_key_invalid";
+    public const DIRECTORY_SFTP_KEYS_LIMIT = "directory_sftp_keys_limit";
+    public const DIRECTORY_FILE_TOO_SLOW = "directory_file_too_slow";
+    public const DIRECTORY_SOURCE_APPROVAL_INVALID = "directory_source_approval_invalid";
     public const DIRECTORY_SOURCE_MASS_DELETE_REFUSED = "directory_source_mass_delete_refused";
     public const SIGN_IN_HOOK_DENIED = "sign_in_hook_denied";
     public const SIGN_IN_HOOK_UNAVAILABLE = "sign_in_hook_unavailable";
@@ -278,4 +266,12 @@ final class ErrorCodes
     public const SIGN_UP_NOT_PENDING = "sign_up_not_pending";
     public const PROVIDER_COMING_SOON = "provider_coming_soon";
     public const PROVIDER_NOT_COMING_SOON = "provider_not_coming_soon";
+    public const ENTERPRISE_LINK_INVALID = "enterprise_link_invalid";
+    public const ENTERPRISE_ESTIMATE_NOT_OPEN = "enterprise_estimate_not_open";
+    public const ENTERPRISE_AGREEMENT_NOT_OPEN = "enterprise_agreement_not_open";
+    public const ENTERPRISE_DOCUMENT_CHANGED = "enterprise_document_changed";
+    public const ENTERPRISE_CODE_INVALID = "enterprise_code_invalid";
+    public const SUPPORT_MESSAGE_CONTAINS_SECRET = "support_message_contains_secret";
+    public const SUPPORT_CONVERSATION_LIMIT_REACHED = "support_conversation_limit_reached";
+    public const SUPPORT_CONVERSATION_CLOSED = "support_conversation_closed";
 }

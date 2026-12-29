@@ -6,10 +6,12 @@ namespace OhAuthCat;
 
 /**
  * Edge failover to the standby hosts (api./auth.oauthcat.com). After $threshold consecutive edge
- * failures (timeouts, transport errors, HTTP 520-539) requests go to the standby origins; the
- * primary is re-probed at most every 60 s and used again once healthy. A failure on the standby
- * path switches back and blocks failover for the cooldown. State lives for the client's lifetime
- * (one PHP request in most deployments).
+ * failures (timeouts, transport errors, HTTP 520-539) the client checks the standby origins and
+ * uses them only when they answer; the primary is re-probed at most every 60 s and used again once
+ * healthy. A standby that does not answer is left alone for the cooldown. State lives for the
+ * client's lifetime (one PHP request in most deployments).
+ *
+ * @internal
  */
 final class Standby
 {
@@ -23,7 +25,7 @@ final class Standby
     public readonly string $fallbackAuth;
     public readonly bool $enabled;
     /** @var \Closure(): float */
-    private readonly \Closure $clock;
+    public readonly \Closure $clock;
     private bool $active = false;
     private int $failures = 0;
     private float $blockedUntil;
@@ -48,17 +50,17 @@ final class Standby
         $custom = $api !== self::DEFAULT_API || $auth !== self::DEFAULT_AUTH;
         $explicit = $fallbackApi !== null && $fallbackAuth !== null;
         if ($enabled === true && $custom && !$explicit) {
-            throw new \InvalidArgumentException('custom primary origins require both standby origins');
+            throw OhAuthCatException::configuration('custom primary origins require both standby origins');
         }
         $this->enabled = $enabled !== false && (!$custom || $explicit);
         if ($threshold < 1 || $threshold > 100) {
-            throw new \InvalidArgumentException('standbyThreshold must be 1..100');
+            throw OhAuthCatException::configuration('standbyThreshold must be 1..100');
         }
         if ($cooldown < 0.001 || $cooldown > 3600) {
-            throw new \InvalidArgumentException('standbyCooldown must be 0.001..3600 s');
+            throw OhAuthCatException::configuration('standbyCooldown must be 0.001..3600 s');
         }
         if ($this->enabled && ($api === $this->fallbackApi || $auth === $this->fallbackAuth)) {
-            throw new \InvalidArgumentException('standby origins must differ from primary origins');
+            throw OhAuthCatException::configuration('standby origins must differ from primary origins');
         }
         $this->clock = $clock === null ? static fn (): float => hrtime(true) / 1e9 : \Closure::fromCallable($clock);
         $this->blockedUntil = $this->probeAfter = ($this->clock)();
@@ -72,7 +74,7 @@ final class Standby
         $local = $scheme === 'http' && \in_array($host, ['localhost', '127.0.0.1', '[::1]'], true);
         if (!\is_array($parts) || !($scheme === 'https' || $local) || $host === '' || isset($parts['user']) || isset($parts['query'])
             || isset($parts['fragment']) || !\in_array($parts['path'] ?? '', ['', '/'], true) || ($parts['port'] ?? null) === 0) {
-            throw new \InvalidArgumentException('invalid standby origin');
+            throw OhAuthCatException::configuration('invalid standby origin');
         }
         return rtrim($value, '/');
     }
@@ -98,20 +100,48 @@ final class Standby
         }
     }
 
+    private function due(): bool
+    {
+        return $this->enabled && !$this->active && $this->failures >= $this->threshold && ($this->clock)() >= $this->blockedUntil;
+    }
+
+    /** Counts one edge failure of the primary; true when a switch is due. */
     public function edge(int $revision, OhAuthCatException $error): bool
     {
         if ($revision !== $this->revision || !$this->enabled || $this->active) {
             return false;
         }
         $this->failures++;
-        if ($this->failures < $this->threshold || ($this->clock)() < $this->blockedUntil) {
-            return false;
-        }
-        $this->active = true;
         $this->primaryFailure = $error;
-        $this->probeAfter = ($this->clock)() + self::PROBE_INTERVAL;
+        return $this->due();
+    }
+
+    /** The revision to check the standby with, or null when no switch is due. */
+    public function beginSwitch(): ?int
+    {
+        if ($this->probing || !$this->due()) {
+            return null;
+        }
+        $this->probing = true;
+        return $this->revision;
+    }
+
+    /** Uses the standby only when it answered; otherwise leaves it for the cooldown. */
+    public function finishSwitch(int $revision, bool $healthy): bool
+    {
+        $this->probing = false;
+        if ($revision !== $this->revision) {
+            return $this->active;
+        }
         $this->revision++;
-        return true;
+        $this->active = $healthy;
+        if ($healthy) {
+            $this->probeAfter = ($this->clock)() + self::PROBE_INTERVAL;
+        } else {
+            $this->failures = 0;
+            $this->blockedUntil = ($this->clock)() + $this->cooldown;
+        }
+        return $healthy;
     }
 
     public function unavailable(int $revision): void

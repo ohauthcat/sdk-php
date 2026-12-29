@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core 522c0ad4b7a6). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 0bedd4820307). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -21,10 +21,22 @@ final class DirectoriesResource
         return \OhAuthCat\Models\DirectorySourceOAuth::fromJson($this->client->request("chooseDirectorySourceOAuthCompany", [$dir], $query, $body, $options));
     }
 
+    /** POST /v1/directories/{dir}/file/confirm */
+    public function confirmDirectoryFile(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryFile
+    {
+        return \OhAuthCat\Models\DirectoryFile::fromJson($this->client->request("confirmDirectoryFile", [$dir], $query, $body, $options));
+    }
+
     /** POST /v1/directories */
     public function createDirectory(mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryCredentials
     {
         return \OhAuthCat\Models\DirectoryCredentials::fromJson($this->client->request("createDirectory", [], $query, $body, $options));
+    }
+
+    /** POST /v1/directories/{dir}/sftp/keys */
+    public function createDirectorySFTPKey(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySFTP
+    {
+        return \OhAuthCat\Models\DirectorySFTP::fromJson($this->client->request("createDirectorySFTPKey", [$dir], $query, $body, $options));
     }
 
     /** POST /v1/directories/{dir}/source/ssh_key */
@@ -33,10 +45,34 @@ final class DirectoriesResource
         return \OhAuthCat\Models\DirectorySourceSSHKey::fromJson($this->client->request("createDirectorySourceSSHKey", [$dir], $query, null, $options));
     }
 
+    /** POST /v1/directories/{dir}/upload_token */
+    public function createDirectoryUploadToken(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryUploadToken
+    {
+        return \OhAuthCat\Models\DirectoryUploadToken::fromJson($this->client->request("createDirectoryUploadToken", [$dir], $query, null, $options));
+    }
+
     /** DELETE /v1/directories/{dir} */
     public function deleteDirectory(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\Deleted
     {
         return \OhAuthCat\Models\Deleted::fromJson($this->client->request("deleteDirectory", [$dir], $query, null, $options));
+    }
+
+    /** DELETE /v1/directories/{dir}/csv_mapping */
+    public function deleteDirectoryCSVMapping(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryCSVMapping
+    {
+        return \OhAuthCat\Models\DirectoryCSVMapping::fromJson($this->client->request("deleteDirectoryCSVMapping", [$dir], $query, null, $options));
+    }
+
+    /** DELETE /v1/directories/{dir}/sftp/keys/{sftp_key} */
+    public function deleteDirectorySFTPKey(string $dir, string $sftpKey, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySFTP
+    {
+        return \OhAuthCat\Models\DirectorySFTP::fromJson($this->client->request("deleteDirectorySFTPKey", [$dir, $sftpKey], $query, null, $options));
+    }
+
+    /** DELETE /v1/directories/{dir}/upload_token */
+    public function deleteDirectoryUploadToken(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryUploadToken
+    {
+        return \OhAuthCat\Models\DirectoryUploadToken::fromJson($this->client->request("deleteDirectoryUploadToken", [$dir], $query, null, $options));
     }
 
     /** GET /v1/directories/{dir} */
@@ -49,6 +85,30 @@ final class DirectoriesResource
     public function getDirectoryAttributeMap(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\CustomAttributeMap
     {
         return \OhAuthCat\Models\CustomAttributeMap::fromJson($this->client->request("getDirectoryAttributeMap", [$dir], $query, null, $options));
+    }
+
+    /** GET /v1/directories/{dir}/csv_mapping */
+    public function getDirectoryCSVMapping(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryCSVMapping
+    {
+        return \OhAuthCat\Models\DirectoryCSVMapping::fromJson($this->client->request("getDirectoryCSVMapping", [$dir], $query, null, $options));
+    }
+
+    /** GET /v1/directories/{dir}/file */
+    public function getDirectoryFile(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryFile
+    {
+        return \OhAuthCat\Models\DirectoryFile::fromJson($this->client->request("getDirectoryFile", [$dir], $query, null, $options));
+    }
+
+    /** GET /v1/directories/{dir}/file/affected */
+    public function getDirectoryFileAffected(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryAffected
+    {
+        return \OhAuthCat\Models\DirectoryAffected::fromJson($this->client->request("getDirectoryFileAffected", [$dir], $query, null, $options));
+    }
+
+    /** GET /v1/directories/{dir}/sftp */
+    public function getDirectorySFTP(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySFTP
+    {
+        return \OhAuthCat\Models\DirectorySFTP::fromJson($this->client->request("getDirectorySFTP", [$dir], $query, null, $options));
     }
 
     /** GET /v1/directories/{dir}/source */
@@ -67,6 +127,12 @@ final class DirectoriesResource
     public function getDirectorySourceSSHKey(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySourceSSHKey
     {
         return \OhAuthCat\Models\DirectorySourceSSHKey::fromJson($this->client->request("getDirectorySourceSSHKey", [$dir], $query, null, $options));
+    }
+
+    /** GET /v1/directories/{dir}/upload_token */
+    public function getDirectoryUploadToken(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryUploadToken
+    {
+        return \OhAuthCat\Models\DirectoryUploadToken::fromJson($this->client->request("getDirectoryUploadToken", [$dir], $query, null, $options));
     }
 
     /** POST /v1/directories/{dir}/csv_imports */
@@ -123,16 +189,34 @@ final class DirectoriesResource
         return $this->client->paginate("listScimRequests", [$dir], $query, $options, \OhAuthCat\Models\ScimRequest::class);
     }
 
+    /** POST /v1/directories/{dir}/csv_mapping/preview */
+    public function previewDirectoryCSVMapping(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryCSVMappingPreview
+    {
+        return \OhAuthCat\Models\DirectoryCSVMappingPreview::fromJson($this->client->request("previewDirectoryCSVMapping", [$dir], $query, $body, $options));
+    }
+
     /** POST /v1/directories/{dir}/source/preview */
     public function previewDirectorySource(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySyncResult
     {
         return \OhAuthCat\Models\DirectorySyncResult::fromJson($this->client->request("previewDirectorySource", [$dir], $query, null, $options));
     }
 
+    /** PUT /v1/directories/{dir}/csv_mapping */
+    public function putDirectoryCSVMapping(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryCSVMapping
+    {
+        return \OhAuthCat\Models\DirectoryCSVMapping::fromJson($this->client->request("putDirectoryCSVMapping", [$dir], $query, $body, $options));
+    }
+
     /** PUT /v1/directories/{dir}/source */
     public function putDirectorySource(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySource
     {
         return \OhAuthCat\Models\DirectorySource::fromJson($this->client->request("putDirectorySource", [$dir], $query, $body, $options));
+    }
+
+    /** POST /v1/directories/{dir}/file/reject */
+    public function rejectDirectoryFile(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryFile
+    {
+        return \OhAuthCat\Models\DirectoryFile::fromJson($this->client->request("rejectDirectoryFile", [$dir], $query, $body, $options));
     }
 
     /** PUT /v1/directories/{dir}/attribute_map */
@@ -148,9 +232,9 @@ final class DirectoriesResource
     }
 
     /** POST /v1/directories/{dir}/rotate_token */
-    public function rotateDirectoryToken(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryCredentials
+    public function rotateDirectoryToken(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectoryCredentials
     {
-        return \OhAuthCat\Models\DirectoryCredentials::fromJson($this->client->request("rotateDirectoryToken", [$dir], $query, null, $options));
+        return \OhAuthCat\Models\DirectoryCredentials::fromJson($this->client->request("rotateDirectoryToken", [$dir], $query, $body, $options));
     }
 
     /** POST /v1/directories/{dir}/source/oauth/start */
@@ -160,9 +244,9 @@ final class DirectoriesResource
     }
 
     /** POST /v1/directories/{dir}/source/sync */
-    public function syncDirectorySource(string $dir, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySource
+    public function syncDirectorySource(string $dir, mixed $body, array $query = [], ?RequestOptions $options = null): \OhAuthCat\Models\DirectorySource
     {
-        return \OhAuthCat\Models\DirectorySource::fromJson($this->client->request("syncDirectorySource", [$dir], $query, null, $options));
+        return \OhAuthCat\Models\DirectorySource::fromJson($this->client->request("syncDirectorySource", [$dir], $query, $body, $options));
     }
 
     /** PATCH /v1/directories/{dir} */

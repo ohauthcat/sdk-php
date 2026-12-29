@@ -23,16 +23,31 @@ class OhAuthCatException extends \RuntimeException
         'unavailable' => UnavailableException::class,
     ];
 
+    /** The codes this SDK gives to its own errors; each has a documentation page. */
+    private const SDK_CODES = [
+        'configuration_invalid',
+        'pagination_invalid',
+        'pagination_limit',
+        'passkey_session_missing',
+        'request_invalid',
+        'request_timeout',
+        'response_invalid',
+        'transport_error',
+    ];
+
+    public readonly ?string $docUrl;
+
     final public function __construct(
         string $message,
         public readonly string $errorCode,
         public readonly int $status = 0,
         public readonly ?string $type = null,
         public readonly ?string $param = null,
-        public readonly ?string $docUrl = null,
+        ?string $docUrl = null,
         public readonly ?string $requestId = null,
     ) {
         parent::__construct($message);
+        $this->docUrl = $docUrl ?? (\in_array($errorCode, self::SDK_CODES, true) ? self::docUrlFor($errorCode) : null);
     }
 
     /** Error catalogue page for a code. */
@@ -41,14 +56,34 @@ class OhAuthCatException extends \RuntimeException
         return 'https://docs.ohauthcat.com/errors/' . $code;
     }
 
-    /** A refusal raised by the SDK before any request; $param names the argument that was wrong. */
+    /**
+     * A refusal raised by the SDK before any request; $param names the argument that was wrong.
+     *
+     * @internal
+     */
     public static function client(string $code, ?string $param = null): self
     {
         $message = 'OhAuthCat SDK error: ' . $code . ($param !== null ? ' (' . $param . ' is missing or invalid)' : '');
         return new self($message, $code, param: $param, docUrl: self::docUrlFor($code));
     }
 
-    /** Builds the typed error from a raw error body. Never throws. */
+    /**
+     * A wrong or missing setting of the client. The message never contains a value.
+     *
+     * @internal
+     */
+    public static function configuration(string $message): self
+    {
+        $code = 'configuration_invalid';
+
+        return new self('OhAuthCat SDK error: ' . $message, $code, docUrl: self::docUrlFor($code));
+    }
+
+    /**
+     * Builds the typed error from a raw error body. Never throws.
+     *
+     * @internal
+     */
     public static function fromResponse(int $status, string $body, ?string $requestIdHeader = null): self
     {
         $headerId = self::trimmed($requestIdHeader);
