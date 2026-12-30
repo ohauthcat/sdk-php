@@ -6,7 +6,7 @@ PHP 8.2+, no Composer runtime dependencies (uses ext-curl when available, PHP st
 ## Install
 
 ```sh
-composer require ohauthcat/ohauthcat-php:1.0.0
+composer require ohauthcat/ohauthcat-php:1.0.1
 ```
 
 Documentation: https://docs.ohauthcat.com. Licensed under the OhAuthCat SDK Licence (see `LICENSE`); third-party notices are in `THIRD_PARTY_LICENSES`.
@@ -75,7 +75,7 @@ $link = $client->portal->createPortalLink(['organization' => 'org_...', 'intents
 $link->getUrl();
 ```
 
-- Every v1 operation is generated from the OpenAPI specification. Responses are typed models
+- Every v1 operation that an API key or an OAuth token can call is generated from the OpenAPI specification. Responses are typed models
   (`OhAuthCat\Models\*`, for example `$org->getName()`), validated against the spec; `toArray()` is the
   raw JSON escape hatch. Request bodies take a model or an array.
 - Standby failover: after 3 consecutive edge failures the client checks `api.oauthcat.com` /

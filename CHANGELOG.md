@@ -3,6 +3,13 @@
 All notable changes to the `ohauthcat/ohauthcat-php` package are recorded here.
 The package follows [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 (2026-12-31)
+
+### Fixed
+
+- Events whose data holds an empty (`null`) value, such as `user.created` for a user without an
+  external ID, no longer fail with "The response does not match the API schema".
+
 ## 1.0.0 (2026-12-28)
 
 ### Removed

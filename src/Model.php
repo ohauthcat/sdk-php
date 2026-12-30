@@ -75,7 +75,8 @@ abstract class Model implements \JsonSerializable
         $nullable = str_starts_with($desc, '?');
         $d = $nullable ? substr($desc, 1) : $desc;
         if ($value === null) {
-            if ($nullable || !$present) {
+            // "j" is any JSON value, null included (free-form objects such as event data).
+            if ($nullable || !$present || $d === 'j') {
                 return;
             }
             throw self::invalid($path);
