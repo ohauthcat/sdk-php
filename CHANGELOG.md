@@ -3,6 +3,13 @@
 All notable changes to the `ohauthcat/ohauthcat-php` package are recorded here.
 The package follows [Semantic Versioning](https://semver.org/).
 
+## 1.0.3 (2026-12-31)
+
+### Fixed
+
+- An ID of `.` or `..` is refused with `request_invalid` before anything is sent, like an empty ID.
+  Before, such an ID could address the parent resource.
+
 ## 1.0.1 (2026-12-31)
 
 ### Fixed

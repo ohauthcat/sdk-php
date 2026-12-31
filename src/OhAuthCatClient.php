@@ -13,7 +13,7 @@ use OhAuthCat\Generated\Routes;
  */
 final class OhAuthCatClient extends Resources
 {
-    public const VERSION = '1.0.1';
+    public const VERSION = '1.0.3';
 
     public readonly string $apiBaseUrl;
     public readonly string $authBaseUrl;
@@ -458,7 +458,8 @@ final class OhAuthCatClient extends Resources
         $index = 0;
         $built = preg_replace_callback('/\{[^}]+\}/', static function () use (&$index, $values): string {
             $value = $values[$index++] ?? null;
-            if (!\is_string($value) || trim($value) === '') {
+            // HTTP libraries fold "." and ".." into the parent path.
+            if (!\is_string($value) || \in_array(trim($value), ['', '.', '..'], true)) {
                 throw OhAuthCatException::client('request_invalid');
             }
             return rawurlencode($value);

@@ -6,7 +6,7 @@ PHP 8.2+, no Composer runtime dependencies (uses ext-curl when available, PHP st
 ## Install
 
 ```sh
-composer require ohauthcat/ohauthcat-php:1.0.1
+composer require ohauthcat/ohauthcat-php:1.0.3
 ```
 
 Documentation: https://docs.ohauthcat.com. Licensed under the OhAuthCat SDK Licence (see `LICENSE`); third-party notices are in `THIRD_PARTY_LICENSES`.

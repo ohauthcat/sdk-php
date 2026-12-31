@@ -1,6 +1,6 @@
 <?php
 
-// Generated from spec/openapi-v1.yaml (core 0bedd4820307). Regenerate; do not edit.
+// Generated from spec/openapi-v1.yaml (core 292e7d4d1ed7). Regenerate; do not edit.
 
 declare(strict_types=1);
 
@@ -70,6 +70,7 @@ final class Registry
         "BillingCheckoutStart" => BillingCheckoutStart::class,
         "BillingEmailPackStart" => BillingEmailPackStart::class,
         "BillingEntitlements" => BillingEntitlements::class,
+        "BillingNextSubscription" => BillingNextSubscription::class,
         "BillingOneTimePrice" => BillingOneTimePrice::class,
         "BillingPendingChange" => BillingPendingChange::class,
         "BillingPlan" => BillingPlan::class,
@@ -4282,6 +4283,7 @@ final class BillingCheckout extends Model
         "provider_session" => "j",
         "redirect_url" => "?s",
         "replacement" => "MBillingReplacement",
+        "starts_at" => "s",
         "status" => "s",
     ];
     public const REQUIRED = ["id", "status", "provider", "item", "plan", "interval", "redirect_url", "created_at"];
@@ -4402,6 +4404,18 @@ final class BillingCheckout extends Model
     public function setReplacement(?BillingReplacement $value): static
     {
         return $this->set("replacement", $value);
+    }
+
+    /** @return string|null */
+    public function getStartsAt(): ?string
+    {
+        return $this->get("starts_at");
+    }
+
+    /** @param string|null $value */
+    public function setStartsAt(?string $value): static
+    {
+        return $this->set("starts_at", $value);
     }
 
     /** @return string|null */
@@ -4709,6 +4723,53 @@ final class BillingEntitlements extends Model
     }
 }
 
+final class BillingNextSubscription extends Model
+{
+    public const NAME = "BillingNextSubscription";
+    public const FIELDS = [
+        "interval" => "s",
+        "plan" => "s",
+        "starts_at" => "s",
+    ];
+    public const REQUIRED = ["plan", "interval", "starts_at"];
+
+    /** @return string|null */
+    public function getInterval(): ?string
+    {
+        return $this->get("interval");
+    }
+
+    /** @param string|null $value */
+    public function setInterval(?string $value): static
+    {
+        return $this->set("interval", $value);
+    }
+
+    /** @return string|null */
+    public function getPlan(): ?string
+    {
+        return $this->get("plan");
+    }
+
+    /** @param string|null $value */
+    public function setPlan(?string $value): static
+    {
+        return $this->set("plan", $value);
+    }
+
+    /** @return string|null */
+    public function getStartsAt(): ?string
+    {
+        return $this->get("starts_at");
+    }
+
+    /** @param string|null $value */
+    public function setStartsAt(?string $value): static
+    {
+        return $this->set("starts_at", $value);
+    }
+}
+
 final class BillingOneTimePrice extends Model
 {
     public const NAME = "BillingOneTimePrice";
@@ -4842,6 +4903,7 @@ final class BillingPlan extends Model
         "final_notice_at" => "s",
         "grace_until" => "?s",
         "interval" => "s",
+        "next_subscription" => "MBillingNextSubscription",
         "pay_url" => "s",
         "pending_change" => "MBillingPendingChange",
         "plan" => "s",
@@ -4958,6 +5020,18 @@ final class BillingPlan extends Model
     public function setInterval(?string $value): static
     {
         return $this->set("interval", $value);
+    }
+
+    /** @return BillingNextSubscription|null */
+    public function getNextSubscription(): ?BillingNextSubscription
+    {
+        return $this->get("next_subscription");
+    }
+
+    /** @param BillingNextSubscription|null $value */
+    public function setNextSubscription(?BillingNextSubscription $value): static
+    {
+        return $this->set("next_subscription", $value);
     }
 
     /** @return string|null */
@@ -5627,6 +5701,7 @@ final class BillingReplacement extends Model
     public const FIELDS = [
         "carried_days" => "i",
         "currency" => "s",
+        "due_now_minor" => "i",
         "first_charge_minor" => "i",
         "interval" => "s",
         "next_charge_at" => "s",
@@ -5635,7 +5710,7 @@ final class BillingReplacement extends Model
         "quoted_at" => "s",
         "unused_minor" => "i",
     ];
-    public const REQUIRED = ["plan", "interval", "currency", "first_charge_minor", "unused_minor", "carried_days", "next_charge_at", "pay_by", "quoted_at"];
+    public const REQUIRED = ["plan", "interval", "currency", "due_now_minor", "first_charge_minor", "unused_minor", "carried_days", "next_charge_at", "pay_by", "quoted_at"];
 
     /** @return int|null */
     public function getCarriedDays(): ?int
@@ -5659,6 +5734,18 @@ final class BillingReplacement extends Model
     public function setCurrency(?string $value): static
     {
         return $this->set("currency", $value);
+    }
+
+    /** @return int|null */
+    public function getDueNowMinor(): ?int
+    {
+        return $this->get("due_now_minor");
+    }
+
+    /** @param int|null $value */
+    public function setDueNowMinor(?int $value): static
+    {
+        return $this->set("due_now_minor", $value);
     }
 
     /** @return int|null */
@@ -8946,6 +9033,7 @@ final class CliOrganizationKey extends Model
         "created_at" => "s",
         "environment" => "MCliOrganizationKeyEnvironment",
         "expires_at" => "?s",
+        "extra_secret" => "b",
         "id" => "s",
         "last_used_at" => "?s",
         "made_by" => "s",
@@ -8955,7 +9043,7 @@ final class CliOrganizationKey extends Model
         "prefix" => "s",
         "session" => "s",
     ];
-    public const REQUIRED = ["object", "id", "name", "prefix", "organization", "environment", "made_by", "session", "created_at", "last_used_at", "expires_at"];
+    public const REQUIRED = ["object", "id", "name", "prefix", "organization", "environment", "made_by", "session", "extra_secret", "created_at", "last_used_at", "expires_at"];
 
     /** @return string|null */
     public function getCreatedAt(): ?string
@@ -8991,6 +9079,18 @@ final class CliOrganizationKey extends Model
     public function setExpiresAt(?string $value): static
     {
         return $this->set("expires_at", $value);
+    }
+
+    /** @return bool|null */
+    public function getExtraSecret(): ?bool
+    {
+        return $this->get("extra_secret");
+    }
+
+    /** @param bool|null $value */
+    public function setExtraSecret(?bool $value): static
+    {
+        return $this->set("extra_secret", $value);
     }
 
     /** @return string|null */
@@ -18278,6 +18378,7 @@ final class DoctorOutput extends Model
         "fix_guide_id" => "s",
         "idp" => "s",
         "it_admin_message" => "s",
+        "replaced_certificate_until" => "s",
         "steps" => "Ls",
     ];
     public const REQUIRED = ["error_code", "idp", "cause", "it_admin_message", "fix_guide_id", "steps"];
@@ -18340,6 +18441,18 @@ final class DoctorOutput extends Model
     public function setItAdminMessage(?string $value): static
     {
         return $this->set("it_admin_message", $value);
+    }
+
+    /** @return string|null */
+    public function getReplacedCertificateUntil(): ?string
+    {
+        return $this->get("replaced_certificate_until");
+    }
+
+    /** @param string|null $value */
+    public function setReplacedCertificateUntil(?string $value): static
+    {
+        return $this->set("replaced_certificate_until", $value);
     }
 
     /** @return list<string>|null */
@@ -42575,6 +42688,7 @@ final class SignInExplanation extends Model
         "model" => "?s",
         "plan_included" => "b",
         "provider" => "?s",
+        "replaced_certificate_until" => "s",
         "sign_in_id" => "?s",
         "source" => "s",
         "text" => "s",
@@ -42640,6 +42754,18 @@ final class SignInExplanation extends Model
     public function setProvider(?string $value): static
     {
         return $this->set("provider", $value);
+    }
+
+    /** @return string|null */
+    public function getReplacedCertificateUntil(): ?string
+    {
+        return $this->get("replaced_certificate_until");
+    }
+
+    /** @param string|null $value */
+    public function setReplacedCertificateUntil(?string $value): static
+    {
+        return $this->set("replaced_certificate_until", $value);
     }
 
     /** @return string|null */
